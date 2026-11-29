@@ -7,41 +7,92 @@ struct Auswertung: View {
 
     var body: some View {
         let z = test.zusammenfassung
-        VStack(spacing: 12) {
+        VStack(spacing: 10) {
             Text(z.offen > 0 ? "⏰ Die Zeit ist um!" : "🎉 Geschafft!")
-                .font(.system(size: 36, weight: .bold, design: .rounded))
+                .font(.system(size: 30, weight: .heavy, design: .rounded))
+                .foregroundStyle(Farben.schullila)
             Text("\(z.richtig) von \(z.aufgaben) richtig")
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
+                .font(.system(size: 42, weight: .black, design: .rounded))
+                .foregroundStyle(Farben.schullila)
             Text(z.richtig > 0 ? String(repeating: "🧀", count: z.richtig) : "🐭")
                 .font(.title)
                 .multilineTextAlignment(.center)
-            Text("✅ \(z.richtig) richtig · ❌ \(z.falsch) falsch · ⏰ \(z.offen) offen")
+            HStack(spacing: 12) {
+                Text("✅ \(z.richtig) richtig").foregroundStyle(Farben.richtig)
+                Text("❌ \(z.falsch) falsch").foregroundStyle(Farben.falsch)
+                Text("⏰ \(z.offen) offen").foregroundStyle(Farben.offen)
+            }
+            .font(.system(size: 17, weight: .bold, design: .rounded))
             Text("\(test.rechenart.name) bis \(test.zahlenraum) · ⏱️ \(Markdown.minutenText(test.dauerSekunden)) von \(Markdown.minutenText(test.zeitSekunden)) Minuten")
-                .foregroundStyle(.secondary)
+                .font(.subheadline)
+                .foregroundStyle(Farben.lavendel)
 
-            List(Array(test.eintraege.enumerated()), id: \.offset) { i, e in
-                HStack {
-                    Text("\(i + 1).").frame(minWidth: 32, alignment: .leading)
-                    Text("\(e.aufgabe.a) \(e.aufgabe.rechenart.zeichen) \(e.aufgabe.b) = \(e.aufgabe.ergebnis)")
-                    Spacer()
-                    Text(e.antwort.map(String.init) ?? "–")
-                    Text(e.bewertung.zeichen)
+            Tabelle(spalten: ["Nr.", "Aufgabe", "Antwort", ""]) {
+                ForEach(Array(test.eintraege.enumerated()), id: \.offset) { i, e in
+                    Tabellenzeile(nr: i, zellen: [
+                        "\(i + 1)",
+                        "\(e.aufgabe.a) \(e.aufgabe.rechenart.zeichen) \(e.aufgabe.b) = \(e.aufgabe.ergebnis)",
+                        e.antwort.map(String.init) ?? "–",
+                        e.bewertung.zeichen,
+                    ])
                 }
-                .font(.title3)
             }
-            .listStyle(.plain)
-            .frame(maxWidth: 520)
 
-            Button(action: fertig) {
-                Text("Fertig ✔️")
-                    .font(.title.weight(.semibold))
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 12)
-                    .background(.teal, in: .rect(cornerRadius: 20))
-                    .foregroundStyle(.white)
-            }
-            .buttonStyle(.plain)
+            Losknopf(titel: "Fertig ✔️", aktion: fertig)
         }
         .padding()
+    }
+}
+
+private let spaltenbreiten: [CGFloat] = [0.12, 0.48, 0.25, 0.15]
+
+/// Weiße Karte mit lila Kopfzeile und abwechselnd getönten Zeilen.
+struct Tabelle<Zeilen: View>: View {
+    let spalten: [String]
+    @ViewBuilder let zeilen: Zeilen
+
+    var body: some View {
+        VStack(spacing: 0) {
+            GeometryReader { geo in
+                HStack(spacing: 0) {
+                    ForEach(Array(spalten.enumerated()), id: \.offset) { i, titel in
+                        Text(titel).frame(width: geo.size.width * spaltenbreiten[i], alignment: .leading)
+                    }
+                }
+                .frame(maxHeight: .infinity)
+            }
+            .frame(height: 40)
+            .padding(.horizontal, 14)
+            .font(.system(size: 16, weight: .bold, design: .rounded))
+            .foregroundStyle(.white)
+            .background(Farben.schullila)
+            ScrollView { VStack(spacing: 0) { zeilen } }
+        }
+        .frame(maxWidth: 520)
+        .background(Farben.karte)
+        .clipShape(.rect(cornerRadius: 28))
+        .shadow(color: Farben.schullila.opacity(0.1), radius: 12, y: 4)
+    }
+}
+
+struct Tabellenzeile: View {
+    let nr: Int
+    let zellen: [String]
+
+    var body: some View {
+        GeometryReader { geo in
+            HStack(spacing: 0) {
+                ForEach(Array(zellen.enumerated()), id: \.offset) { i, zelle in
+                    Text(zelle).frame(width: geo.size.width * spaltenbreiten[i], alignment: .leading)
+                }
+            }
+            .frame(maxHeight: .infinity)
+        }
+        .frame(height: 44)
+        .padding(.horizontal, 14)
+        .font(.system(size: 18, design: .rounded))
+        .monospacedDigit()
+        .foregroundStyle(Farben.text)
+        .background(nr % 2 == 1 ? Farben.lavendelHell : Farben.karte)
     }
 }

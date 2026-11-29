@@ -29,7 +29,7 @@ function Wahl<T extends string | number>({
   return (
     <div className="antworten">
       {werte.map((w) => (
-        <button key={w} className={w === gewaehlt ? 'gewaehlt' : ''} aria-pressed={w === gewaehlt} onClick={() => waehle(w)}>
+        <button key={w} className={w === gewaehlt ? 'wahl gewaehlt' : 'wahl'} aria-pressed={w === gewaehlt} onClick={() => waehle(w)}>
           {oben(w)}
           <span className="jahrgang">{unten(w)}</span>
         </button>
@@ -47,7 +47,10 @@ export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (ein
 
   return (
     <main className="anmeldung">
-      <h1>🐭 Hallo {profil.anzeigename}!</h1>
+      <header className="kopf">
+        <img className="logo-klein" src="/kgs-logo-weiss-512.png" alt="Logo der KGS Mainzer Straße" />
+        <h1>Hallo {profil.anzeigename}! 🐭</h1>
+      </header>
 
       <Wahl<Modus>
         werte={['ueben', 'test']}
@@ -57,19 +60,21 @@ export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (ein
         unten={(m) => (m === 'ueben' ? 'Üben' : 'Test')}
       />
 
+      <section className="karte">
       <p className="frage">🧮 Was möchtest du rechnen?</p>
       <Wahl werte={RECHENARTEN} gewaehlt={rechenart} waehle={setRechenart} oben={(r) => ZEICHEN[r]} unten={(r) => NAME[r]} />
 
       <p className="frage">🔢 Bis zu welcher Zahl?</p>
       <Wahl werte={ZAHLENRAEUME} gewaehlt={zahlenraum} waehle={setZahlenraum} oben={String} unten={() => 'bis'} />
+      </section>
 
       {modus === 'test' && (
-        <>
+        <section className="karte">
           <p className="frage">📋 Wie viele Aufgaben?</p>
           <Wahl werte={ANZAHLEN} gewaehlt={anzahl} waehle={setAnzahl} oben={String} unten={() => 'Aufgaben'} />
           <p className="frage">⏱️ Wie viel Zeit?</p>
           <Wahl werte={ZEITEN_MINUTEN} gewaehlt={minuten} waehle={setMinuten} oben={String} unten={() => 'Minuten'} />
-        </>
+        </section>
       )}
 
       <button className="los" onClick={() => los({ modus, rechenart, zahlenraum, anzahl, minuten })}>

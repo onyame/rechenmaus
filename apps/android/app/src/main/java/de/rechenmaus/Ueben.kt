@@ -4,13 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,37 +48,42 @@ fun Ueben(rechenart: Rechenart, zahlenraum: Int, zurueck: () -> Unit, modifier: 
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = zurueck) { Text("⬅️", fontSize = 32.sp) }
-            Text("🧀 $kaese", fontSize = 28.sp)
+            Zurueckknopf("Zurück zur Auswahl", zurueck)
+            Pille("🧀 $kaese")
         }
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(aufgabe.text, fontSize = 52.sp, fontWeight = FontWeight.Bold)
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Aufgabentext(aufgabe.text)
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 antworten.forEach { antwort ->
-                    Button(
-                        onClick = {
-                            if (geloest) return@Button
-                            if (aufgabe.istRichtig(antwort)) {
-                                rueckmeldung = "Super! 🧀"
-                                kaese++
-                                geloest = true
-                            } else {
-                                rueckmeldung = "Versuch es noch mal!"
-                            }
-                        },
-                        modifier = Modifier.size(width = 100.dp, height = 80.dp),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Kaese),
-                    ) {
-                        Text("$antwort", fontSize = if (antwort >= 1000) 22.sp else 28.sp, maxLines = 1)
+                    Antwortknopf(antwort) {
+                        if (geloest) return@Antwortknopf
+                        if (aufgabe.istRichtig(antwort)) {
+                            rueckmeldung = "Super! 🧀"
+                            kaese++
+                            geloest = true
+                        } else {
+                            rueckmeldung = "Versuch es noch mal!"
+                        }
                     }
                 }
             }
-            Text(rueckmeldung, fontSize = 22.sp)
+            Text(
+                rueckmeldung,
+                fontSize = 26.sp,
+                fontWeight = FontWeight.ExtraBold,
+                color = if (geloest) Farben.Richtig else Farben.Falsch,
+                modifier = Modifier.heightIn(min = 36.dp),
+            )
         }
     }
+}
+
+/** Große lila Aufgabe, z. B. „3 + 4 = ?“. */
+@Composable
+fun Aufgabentext(text: String) {
+    Text(text, fontSize = 56.sp, fontWeight = FontWeight.Black, color = Farben.Schullila, maxLines = 1)
 }

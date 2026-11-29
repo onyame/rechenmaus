@@ -20,14 +20,19 @@ struct RechenmausApp: App {
 
     var body: some Scene {
         WindowGroup {
-            if let profil {
-                inhalt(profil)
-            } else {
-                Anmeldung { neu in
-                    try? speicher.profilSpeichern(neu)
-                    profil = neu
+            ZStack {
+                Farben.hintergrund.ignoresSafeArea()
+                if let profil {
+                    inhalt(profil)
+                } else {
+                    Anmeldung { neu in
+                        try? speicher.profilSpeichern(neu)
+                        profil = neu
+                    }
                 }
             }
+            .foregroundStyle(Farben.text)
+            .tint(Farben.schullila)
         }
     }
 

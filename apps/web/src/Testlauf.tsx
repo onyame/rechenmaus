@@ -70,22 +70,22 @@ export function Testlauf({ profil, rechenart, zahlenraum, anzahl, minuten, ferti
   }
 
   return (
-    <main>
+    <main className="ueben">
       <div className="leiste">
         <button className="zurueck" onClick={abbrechen} aria-label="Test abbrechen">
           ⬅️
         </button>
-        <span>
+        <span className="pille">
           {nr + 1} / {anzahl}
         </span>
-        <span className={restSekunden <= 10 ? 'uhr knapp' : 'uhr'} aria-label="verbleibende Zeit">
+        <span className={restSekunden <= 10 ? 'pille uhr knapp' : 'pille uhr'} aria-label="verbleibende Zeit">
           ⏱️ {minutenText(restSekunden)}
         </span>
       </div>
       <p className="aufgabe">{aufgabenText(aktuell.aufgabe)}</p>
       <div className="antworten">
         {aktuell.antworten.map((antwort) => (
-          <button key={antwort} onClick={() => waehle(antwort)}>
+          <button key={antwort} className="antwort" onClick={() => waehle(antwort)}>
             {antwort}
           </button>
         ))}

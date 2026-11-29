@@ -260,6 +260,39 @@ Geprüft:
 > [!note] Push-Anmeldung
 > Git selbst hat keine gespeicherten GitHub-Zugangsdaten. Gepusht wurde mit der Anmeldung der GitHub-CLI (`gh`). Für dauerhaft einfaches `git push` einmal `gh auth setup-git` ausführen.
 
+## Schritt 13 – Visuelles Design und Installation auf dem Moto (2026-11-29)
+
+- **Design** kindgerecht und an der KGS Mainzer Straße orientiert, Beschreibung in [[Design]]:
+  - Schul-Lila `#332565` aus dem Logo, dazu Käse-Gelb, warmes Papier als Hintergrund und Signalfarben für richtig, falsch und offen
+  - große runde Knöpfe mit Sockel, weiße Karten, lila Kopfleiste
+  - alle Textfarben mit mindestens 4,5 : 1 Kontrast geprüft
+- **Farben** gemeinsam festgelegt in `shared/design/farben.json`.
+- **Logo:** Zuerst war ein anderes Logo (Schulgebäude) vorgesehen. Auf Wunsch ersetzt durch das Logo **„Mainzig Artig – KGS“**. Es wurde zugeschnitten, der Hintergrund durchsichtig gemacht, und es gibt eine lila und eine weiße Fassung (`shared/design/logo/`). Groß auf der Anmeldeseite, klein in der Kopfleiste.
+- **Web:** neues Stylesheet mit CSS-Variablen, Karten, Kopfleiste. PWA-Farbe jetzt Lila.
+  - Mit Chrome ohne Fenster über das DevTools-Protokoll durchgeklickt (Handy 390 px und Tablet 1024 px): Anmeldung, Auswahl, Üben, Test, Auswertung, Meine Tests.
+  - Gefundene Mängel behoben: vier Knöpfe pro Reihe auf dem Handy, Rückmeldung näher an den Antworten, Tabellen ohne Umbruch in der Rechnung, Namensfeld unter der Frage, Testaufgabe mittig.
+  - Der gespeicherte Test im Browser-Speicher hatte das erwartete Markdown-Format.
+- **Android:** neue Datei `Design.kt` mit Farben, Theme und Bausteinen. Alle Seiten umgestellt, Logo als Bild-Ressource.
+  - Statusleiste mit dunklen Symbolen.
+  - Statt ✅ und ❌ zeigt die Auswertung farbige Zeichen ✓ und ✗, weil die Emoji-Schrift von Android 9 ✅ nur blass grau zeigt.
+- **Installiert auf dem Moto g6 plus** (Android 9) per USB. Durchgeklickt: Anmeldung, Auswahl, Üben (falsch und richtig), Test mit Uhr, Auswertung, Meine Tests. Danach die App-Daten gelöscht, damit die App mit der leeren Anmeldeseite startet.
+- **iOS:** neue Datei `Design.swift` mit Farben und Bausteinen (Knöpfe mit Sockel, Karte, Kopf, Pille), Logo im Asset-Katalog. Alle Seiten umgestellt.
+- Screenshots in `docs/bilder/`.
+
+Geprüft:
+
+| Plattform | Build | Tests | Angesehen |
+|---|---|---|---|
+| Web | ✅, Lint ohne Hinweise | ✅ 57 | ✅ Chrome, Handy und Tablet |
+| Android | ✅ | ✅ 12 | ✅ Moto g6 plus |
+| Apple | ✅ iOS mit Watch-App | – (Kern unverändert) | ❌ keine Simulatoren |
+
+> [!warning] Nutzungsrechte am Logo
+> Das Logo gehört der KGS Mainzer Straße. Vor einer Veröffentlichung die Erlaubnis der Schule einholen.
+
+> [!note] Apple Watch
+> Die Watch-App hat das neue Design noch nicht.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -277,6 +310,7 @@ Geprüft:
 
 > [!question] Recht
 > - Ist „Rechenmaus“ als Name in den App-Stores und als Marke noch frei (DPMA, EUIPO)?
+> - Erlaubt die KGS Mainzer Straße die Nutzung ihres Logos in der App?
 
 ### Zurückgestellt bis zu den Grundfunktionen
 
@@ -297,7 +331,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [x] Technik festlegen
 - [x] Mindestversionen festlegen
 - [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
-- [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten
+- [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten (Design auf iPhone und iPad prüfen)
+- [ ] Design auf die Apple Watch übertragen
 - [ ] App-IDs und Signatur festlegen
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
 - [ ] Anmeldeseiten im Browser, Emulator und Simulator ausprobieren

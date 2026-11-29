@@ -9,37 +9,51 @@ struct Testuebersicht: View {
     @State private var tests: [Zusammenfassung] = []
 
     var body: some View {
-        VStack {
+        VStack(spacing: 12) {
             HStack {
-                Button("⬅️", action: zurueck)
-                    .font(.system(size: 36))
-                    .accessibilityLabel("Zurück zur Auswahl")
+                Zurueckknopf(beschreibung: "Zurück zur Auswahl", aktion: zurueck)
                 Spacer()
             }
             Text("📊 Meine Tests")
-                .font(.system(size: 36, weight: .bold, design: .rounded))
+                .font(.system(size: 34, weight: .heavy, design: .rounded))
+                .foregroundStyle(Farben.schullila)
             if tests.isEmpty {
                 Spacer()
-                Text("Noch keine Tests. 🐭").font(.title2)
+                Text("Noch keine Tests. 🐭")
+                    .font(.title2)
+                    .foregroundStyle(Farben.schullila)
                 Spacer()
             } else {
-                List(tests) { t in
-                    HStack {
-                        VStack(alignment: .leading) {
-                            Text(Zusammenfassung.datumText(t.beginn))
-                            Text("\(t.rechenart.name) bis \(t.zahlenraum)")
-                                .font(.subheadline)
-                                .foregroundStyle(.secondary)
+                ScrollView {
+                    VStack(spacing: 0) {
+                        ForEach(Array(tests.enumerated()), id: \.element.id) { i, t in
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading) {
+                                    Text(Zusammenfassung.datumText(t.beginn))
+                                        .foregroundStyle(Farben.text)
+                                    Text("\(t.rechenart.name) bis \(t.zahlenraum)")
+                                        .font(.subheadline)
+                                        .foregroundStyle(Farben.lavendel)
+                                }
+                                Spacer()
+                                Text("\(t.richtig) / \(t.aufgaben)")
+                                    .font(.system(size: 24, weight: .black, design: .rounded))
+                                    .foregroundStyle(Farben.schullila)
+                                Text("⏱️ \(Markdown.minutenText(t.dauerSekunden))")
+                                    .monospacedDigit()
+                                    .foregroundStyle(Farben.text)
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 12)
+                            .background(i % 2 == 1 ? Farben.lavendelHell : Farben.karte)
                         }
-                        Spacer()
-                        Text("\(t.richtig) / \(t.aufgaben)")
-                            .font(.title2.weight(.bold))
-                        Text("⏱️ \(Markdown.minutenText(t.dauerSekunden))")
-                            .monospacedDigit()
                     }
+                    .background(Farben.karte)
+                    .clipShape(.rect(cornerRadius: 28))
+                    .shadow(color: Farben.schullila.opacity(0.1), radius: 12, y: 4)
+                    .frame(maxWidth: 560)
+                    .padding(.vertical, 4)
                 }
-                .listStyle(.plain)
-                .frame(maxWidth: 560)
             }
         }
         .padding()

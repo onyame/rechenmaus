@@ -24,31 +24,22 @@ struct Ueben: View {
     var body: some View {
         VStack {
             HStack {
-                Button("⬅️", action: zurueck)
-                    .font(.system(size: 36))
-                    .accessibilityLabel("Zurück zur Auswahl")
+                Zurueckknopf(beschreibung: "Zurück zur Auswahl", aktion: zurueck)
                 Spacer()
-                Text("🧀 \(kaese)")
-                    .font(.system(size: 28, weight: .semibold, design: .rounded))
+                Pille(text: "🧀 \(kaese)")
             }
             Spacer()
             VStack(spacing: 24) {
-                Text(aufgabe.text)
-                    .font(.system(size: 60, weight: .bold, design: .rounded))
-                    .minimumScaleFactor(0.5)
-                    .lineLimit(1)
-                HStack(spacing: 16) {
+                Aufgabentext(text: aufgabe.text)
+                HStack(spacing: 14) {
                     ForEach(antworten, id: \.self) { antwort in
-                        Button("\(antwort)") { waehle(antwort) }
-                            .font(.system(size: antwort >= 1000 ? 26 : 32, weight: .semibold, design: .rounded))
-                            .frame(width: 100, height: 88)
-                            .background(.orange, in: .rect(cornerRadius: 20))
-                            .foregroundStyle(.white)
+                        Antwortknopf(antwort: antwort) { waehle(antwort) }
                     }
                 }
                 Text(rueckmeldung)
-                    .font(.title2)
-                    .frame(minHeight: 32)
+                    .font(.system(size: 28, weight: .heavy, design: .rounded))
+                    .foregroundStyle(geloest ? Farben.richtig : Farben.falsch)
+                    .frame(minHeight: 36)
             }
             Spacer()
         }

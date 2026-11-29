@@ -33,33 +33,20 @@ struct Testlauf: View {
             let rest = max(0, zeitSekunden - Int(kontext.date.timeIntervalSince(start)))
             VStack {
                 HStack {
-                    Button("⬅️", action: abbrechen)
-                        .font(.system(size: 36))
-                        .accessibilityLabel("Test abbrechen")
+                    Zurueckknopf(beschreibung: "Test abbrechen", aktion: abbrechen)
                     Spacer()
-                    Text("\(min(eintraege.count + 1, einstellung.anzahl)) / \(einstellung.anzahl)")
-                        .font(.title2)
+                    Pille(text: "\(min(eintraege.count + 1, einstellung.anzahl)) / \(einstellung.anzahl)")
                     Spacer()
-                    Text("⏱️ \(Markdown.minutenText(rest))")
-                        .font(.system(size: 24, weight: rest <= 10 ? .bold : .regular, design: .rounded))
-                        .foregroundStyle(rest <= 10 ? .red : .primary)
-                        .monospacedDigit()
+                    Pille(text: "⏱️ \(Markdown.minutenText(rest))", farbe: rest <= 10 ? Farben.falsch : Farben.schullila)
                 }
                 Spacer()
                 if eintraege.count < aufgaben.count {
                     let aktuell = aufgaben[eintraege.count]
                     VStack(spacing: 24) {
-                        Text(aktuell.aufgabe.text)
-                            .font(.system(size: 60, weight: .bold, design: .rounded))
-                            .minimumScaleFactor(0.5)
-                            .lineLimit(1)
-                        HStack(spacing: 16) {
+                        Aufgabentext(text: aktuell.aufgabe.text)
+                        HStack(spacing: 14) {
                             ForEach(aktuell.antworten, id: \.self) { antwort in
-                                Button("\(antwort)") { waehle(antwort, fuer: aktuell.aufgabe) }
-                                    .font(.system(size: antwort >= 1000 ? 26 : 32, weight: .semibold, design: .rounded))
-                                    .frame(width: 100, height: 88)
-                                    .background(.orange, in: .rect(cornerRadius: 20))
-                                    .foregroundStyle(.white)
+                                Antwortknopf(antwort: antwort) { waehle(antwort, fuer: aktuell.aufgabe) }
                             }
                         }
                     }

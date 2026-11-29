@@ -22,7 +22,7 @@ export function Testuebersicht({ profil, zurueck }: { profil: Profil; zurueck: (
       <h1>📊 Meine Tests</h1>
       {tests?.length === 0 && <p className="frage">Noch keine Tests. 🐭</p>}
       {tests && tests.length > 0 && (
-        <table className="liste">
+        <table className="liste karte">
           <thead>
             <tr>
               <th>Wann</th>
@@ -38,12 +38,12 @@ export function Testuebersicht({ profil, zurueck }: { profil: Profil; zurueck: (
                 <td>
                   {NAME[t.rechenart]} bis {t.zahlenraum}
                 </td>
-                <td>
-                  {t.richtig} / {t.aufgaben}
+                <td className="rechnung">
+                  <strong>
+                    {t.richtig} / {t.aufgaben}
+                  </strong>
                 </td>
-                <td>
-                  {minutenText(t.dauerSekunden)} / {minutenText(t.zeitSekunden)}
-                </td>
+                <td className="rechnung">⏱️ {minutenText(t.dauerSekunden)}</td>
               </tr>
             ))}
           </tbody>

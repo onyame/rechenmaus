@@ -88,35 +88,23 @@ fun Testlauf(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = abbrechen) { Text("⬅️", fontSize = 32.sp) }
-            Text("${nr + 1} / $anzahl", fontSize = 24.sp)
-            Text(
-                "⏱️ ${minutenText(restSekunden)}",
-                fontSize = 24.sp,
-                color = if (restSekunden <= 10) Color(0xFFE63946) else Color.Unspecified,
-                fontWeight = if (restSekunden <= 10) FontWeight.Bold else null,
-            )
+            Zurueckknopf("Test abbrechen", abbrechen)
+            Pille("${nr + 1} / $anzahl")
+            Pille("⏱️ ${minutenText(restSekunden)}", if (restSekunden <= 10) Farben.Falsch else Farben.Schullila)
         }
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(aufgabe.text, fontSize = 52.sp, fontWeight = FontWeight.Bold)
-            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            Aufgabentext(aufgabe.text)
+            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                 antworten.forEach { antwort ->
-                    Button(
-                        onClick = {
-                            val jetzt = System.currentTimeMillis()
-                            eintraege.add(Eintrag(aufgabe, antwort, ((jetzt - aufgabeSeit + 500) / 1000).toInt()))
-                            aufgabeSeit = jetzt
-                            if (eintraege.size == anzahl) beenden()
-                        },
-                        modifier = Modifier.size(width = 100.dp, height = 80.dp),
-                        shape = RoundedCornerShape(20.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Kaese),
-                    ) {
-                        Text("$antwort", fontSize = if (antwort >= 1000) 22.sp else 28.sp, maxLines = 1)
+                    Antwortknopf(antwort) {
+                        val jetzt = System.currentTimeMillis()
+                        eintraege.add(Eintrag(aufgabe, antwort, ((jetzt - aufgabeSeit + 500) / 1000).toInt()))
+                        aufgabeSeit = jetzt
+                        if (eintraege.size == anzahl) beenden()
                     }
                 }
             }

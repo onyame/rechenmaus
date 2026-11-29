@@ -32,48 +32,49 @@ struct Auswahl: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Text("🐭 Hallo \(profil.anzeigename)!")
-                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                Kopf(text: "Hallo \(profil.anzeigename)! 🐭")
 
-                HStack(spacing: 8) {
+                HStack(spacing: 6) {
                     Wahlknopf(oben: "🏋️", unten: "Üben", gewaehlt: e.modus == .ueben) { e.modus = .ueben }
                     Wahlknopf(oben: "📝", unten: "Test", gewaehlt: e.modus == .test) { e.modus = .test }
                 }
 
-                Text("🧮 Was möchtest du rechnen?").font(.title2)
-                HStack(spacing: 8) {
+                Karte {
+                Frage("🧮 Was möchtest du rechnen?")
+                HStack(spacing: 6) {
                     ForEach(Rechenart.allCases, id: \.self) { r in
                         Wahlknopf(oben: r.zeichen, unten: r.name, gewaehlt: r == e.rechenart) { e.rechenart = r }
                     }
                 }
 
-                Text("🔢 Bis zu welcher Zahl?").font(.title2)
-                HStack(spacing: 8) {
+                Frage("🔢 Bis zu welcher Zahl?")
+                HStack(spacing: 6) {
                     ForEach(Zahlenraum.alle, id: \.self) { n in
                         Wahlknopf(oben: "\(n)", unten: "bis", gewaehlt: n == e.zahlenraum) { e.zahlenraum = n }
                     }
                 }
 
+                }
+
                 if e.modus == .test {
-                    Text("📋 Wie viele Aufgaben?").font(.title2)
-                    HStack(spacing: 8) {
+                    Karte {
+                    Frage("📋 Wie viele Aufgaben?")
+                    HStack(spacing: 6) {
                         ForEach(Testoptionen.anzahlen, id: \.self) { n in
                             Wahlknopf(oben: "\(n)", unten: "Aufgaben", gewaehlt: n == e.anzahl) { e.anzahl = n }
                         }
                     }
-                    Text("⏱️ Wie viel Zeit?").font(.title2)
-                    HStack(spacing: 8) {
+                    Frage("⏱️ Wie viel Zeit?")
+                    HStack(spacing: 6) {
                         ForEach(Testoptionen.zeitenMinuten, id: \.self) { m in
                             Wahlknopf(oben: "\(m)", unten: "Minuten", gewaehlt: m == e.minuten) { e.minuten = m }
                         }
                     }
+                    }
                 }
 
                 Losknopf { los(e) }
-                Button("📊 Meine Tests", action: meineTests)
-                    .font(.title3.weight(.semibold))
-                    .tint(.teal)
-                    .buttonStyle(.bordered)
+                Nebenknopf(titel: "📊 Meine Tests", aktion: meineTests)
             }
             .padding()
             .frame(maxWidth: .infinity)

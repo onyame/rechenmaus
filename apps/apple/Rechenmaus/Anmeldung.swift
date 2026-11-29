@@ -12,30 +12,38 @@ struct Anmeldung: View {
     }
 
     var body: some View {
-        VStack(spacing: 20) {
-            Text("🐭 Hallo!")
-                .font(.system(size: 44, weight: .bold, design: .rounded))
+        ScrollView {
+        VStack(spacing: 18) {
+            Image("KGSLogoLila")
+                .resizable()
+                .scaledToFit()
+                .frame(height: 170)
+                .accessibilityLabel("Logo der KGS Mainzer Straße")
+            Text("Hallo! 🐭")
+                .font(.system(size: 40, weight: .heavy, design: .rounded))
+                .foregroundStyle(Farben.schullila)
 
-            Text("✏️ Wie heißt du?")
-                .font(.title)
+            Karte {
+            Frage("✏️ Wie heißt du?")
             TextField("", text: $name)
-                .font(.system(size: 32, design: .rounded))
+                .font(.system(size: 32, weight: .bold, design: .rounded))
+                .foregroundStyle(Farben.schullila)
                 .multilineTextAlignment(.center)
                 .textInputAutocapitalization(.words)
                 .autocorrectionDisabled()
                 .padding(12)
-                .frame(maxWidth: 320)
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(.orange, lineWidth: 3))
+                .overlay(RoundedRectangle(cornerRadius: 20).strokeBorder(Farben.lavendel, lineWidth: 3))
                 .onChange(of: name) {
                     if name.count > Profil.maxNamenslaenge { name = String(name.prefix(Profil.maxNamenslaenge)) }
                 }
 
-            Text("🎒 In welche Klasse gehst du?")
-                .font(.title)
-            HStack(spacing: 8) {
+            Frage("🎒 In welche Klasse gehst du?")
+            HStack(spacing: 6) {
                 ForEach(Array(Profil.jahrgangsstufen), id: \.self) { s in
                     Wahlknopf(oben: "\(s)", unten: Profil.jahrgangsname(s), gewaehlt: s == stufe) { stufe = s }
                 }
+            }
+
             }
 
             Losknopf(aktiv: bereit) {
@@ -45,6 +53,8 @@ struct Anmeldung: View {
             }
         }
         .padding()
+        .frame(maxWidth: .infinity)
+        }
     }
 }
 

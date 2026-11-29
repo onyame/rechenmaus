@@ -1,0 +1,22 @@
+{
+  "beschreibung": "Farben der Rechenmaus, abgeleitet vom Lila im Logo der KGS Mainzer Straße. Alle Plattformen nutzen diese Werte. Erklärung in docs/Design.md.",
+  "farben": {
+    "schullila": { "wert": "#332565", "einsatz": "Logo, Überschriften, Aufgaben, gewählte Knöpfe, Hauptknopf" },
+    "schullilaDunkel": { "wert": "#1F1640", "einsatz": "Schatten unter lila Knöpfen, Text" },
+    "lavendel": { "wert": "#6A5BB0", "einsatz": "Rahmen nicht gewählter Knöpfe, Nebentexte" },
+    "lavendelHell": { "wert": "#ECE8F7", "einsatz": "Flächen, Tabellenzeilen" },
+    "kaese": { "wert": "#FFC233", "einsatz": "Antwortknöpfe, Käse, Hervorhebung" },
+    "kaeseDunkel": { "wert": "#D99A00", "einsatz": "Schatten unter Antwortknöpfen" },
+    "hintergrund": { "wert": "#FFF8EC", "einsatz": "Seitenhintergrund (warmes Papier)" },
+    "karte": { "wert": "#FFFFFF", "einsatz": "Karten und Eingabefelder" },
+    "text": { "wert": "#2A2140", "einsatz": "Fließtext" },
+    "richtig": { "wert": "#1A7A43", "einsatz": "Richtig ✅" },
+    "falsch": { "wert": "#C42F36", "einsatz": "Falsch ❌, Uhr in den letzten 10 Sekunden" },
+    "offen": { "wert": "#A85607", "einsatz": "Offen ⏰" }
+  },
+  "formen": {
+    "eckenKnopf": 20,
+    "eckenKarte": 28,
+    "schattenKnopf": 6
+  }
+}

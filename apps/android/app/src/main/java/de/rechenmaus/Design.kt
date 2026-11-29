@@ -1,0 +1,231 @@
+package de.rechenmaus
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+/** Farben aus shared/design/farben.json, abgeleitet vom Logo der KGS Mainzer Straße. */
+object Farben {
+    val Schullila = Color(0xFF332565)
+    val SchullilaDunkel = Color(0xFF1F1640)
+    val Lavendel = Color(0xFF6A5BB0)
+    val LavendelHell = Color(0xFFECE8F7)
+    val Kaese = Color(0xFFFFC233)
+    val KaeseDunkel = Color(0xFFD99A00)
+    val Hintergrund = Color(0xFFFFF8EC)
+    val Karte = Color(0xFFFFFFFF)
+    val Text = Color(0xFF2A2140)
+    val Richtig = Color(0xFF1A7A43)
+    val Falsch = Color(0xFFC42F36)
+    val Offen = Color(0xFFA85607)
+}
+
+private val EckenKnopf = RoundedCornerShape(20.dp)
+private val EckenKarte = RoundedCornerShape(28.dp)
+
+@Composable
+fun RechenmausTheme(content: @Composable () -> Unit) {
+    MaterialTheme(
+        colorScheme = lightColorScheme(
+            primary = Farben.Schullila,
+            onPrimary = Color.White,
+            secondary = Farben.Kaese,
+            onSecondary = Farben.Schullila,
+            background = Farben.Hintergrund,
+            onBackground = Farben.Text,
+            surface = Farben.Karte,
+            onSurface = Farben.Text,
+            error = Farben.Falsch,
+        ),
+        content = content,
+    )
+}
+
+/** Fläche mit farbigem „Sockel“ darunter, damit Knöpfe wie zum Drücken aussehen. */
+@Composable
+private fun MitSockel(sockel: Color, hoehe: Dp, modifier: Modifier = Modifier, inhalt: @Composable () -> Unit) {
+    Box(modifier.background(sockel, EckenKnopf).padding(bottom = hoehe)) { inhalt() }
+}
+
+/** Auswahlknopf mit großer Hauptzeile und kleiner Beschriftung. Gewählt: lila mit gelbem Ring. */
+@Composable
+fun Wahlknopf(oben: String, unten: String, gewaehlt: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val ring = if (gewaehlt) Modifier.background(Farben.Kaese, RoundedCornerShape(24.dp)).padding(3.dp) else Modifier.padding(3.dp)
+    Box(modifier.then(ring)) {
+        MitSockel(if (gewaehlt) Farben.SchullilaDunkel else Farben.LavendelHell, 4.dp) {
+            Surface(
+                onClick = onClick,
+                shape = EckenKnopf,
+                color = if (gewaehlt) Farben.Schullila else Farben.Karte,
+                contentColor = if (gewaehlt) Color.White else Farben.Schullila,
+                border = BorderStroke(3.dp, if (gewaehlt) Farben.Schullila else Farben.Lavendel),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp).semantics {
+                    selected = gewaehlt
+                    role = Role.RadioButton
+                },
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                    modifier = Modifier.padding(vertical = 6.dp, horizontal = 2.dp),
+                ) {
+                    Text(oben, fontSize = if (oben.length > 3) 22.sp else 28.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+                    Text(unten, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                }
+            }
+        }
+    }
+}
+
+/** Reihe aus bis zu vier gleich breiten Wahlknöpfen. */
+@Composable
+fun Wahlreihe(inhalt: @Composable RowScope.() -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth().widthIn(max = 440.dp),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
+        content = inhalt,
+    )
+}
+
+/** Gelber Antwortknopf mit großer Zahl. */
+@Composable
+fun Antwortknopf(antwort: Int, onClick: () -> Unit) {
+    MitSockel(Farben.KaeseDunkel, 6.dp) {
+        Surface(
+            onClick = onClick,
+            shape = EckenKnopf,
+            color = Farben.Kaese,
+            contentColor = Farben.Schullila,
+            modifier = Modifier.size(width = 100.dp, height = 88.dp),
+        ) {
+            Box(contentAlignment = Alignment.Center) {
+                Text("$antwort", fontSize = if (antwort >= 1000) 26.sp else 34.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+            }
+        }
+    }
+}
+
+/** Lila Hauptknopf, z. B. „Los geht's!“. */
+@Composable
+fun Hauptknopf(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Box(Modifier.background(if (enabled) Farben.SchullilaDunkel else Color.Transparent, CircleShape).padding(bottom = 6.dp)) {
+        Button(
+            onClick = onClick,
+            enabled = enabled,
+            shape = CircleShape,
+            contentPadding = PaddingValues(horizontal = 32.dp, vertical = 14.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Farben.Schullila, disabledContainerColor = Farben.Schullila.copy(alpha = 0.35f), disabledContentColor = Color.White),
+        ) {
+            Text(text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+        }
+    }
+}
+
+@Composable
+fun Nebenknopf(text: String, onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, shape = CircleShape, border = BorderStroke(3.dp, Farben.Schullila)) {
+        Text(text, fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Farben.Schullila)
+    }
+}
+
+/** Runder Zurück-Knopf. */
+@Composable
+fun Zurueckknopf(beschreibung: String, onClick: () -> Unit) {
+    Surface(
+        onClick = onClick,
+        shape = CircleShape,
+        color = Farben.Karte,
+        border = BorderStroke(3.dp, Farben.Lavendel),
+        modifier = Modifier.size(56.dp).semantics { role = Role.Button },
+    ) {
+        Box(contentAlignment = Alignment.Center) { Text("⬅️", fontSize = 24.sp) }
+    }
+}
+
+/** Lila Kapsel für Zähler und Uhr. */
+@Composable
+fun Pille(text: String, farbe: Color = Farben.Schullila) {
+    Text(
+        text,
+        color = Color.White,
+        fontSize = 20.sp,
+        fontWeight = FontWeight.ExtraBold,
+        modifier = Modifier.clip(CircleShape).background(farbe).padding(horizontal = 16.dp, vertical = 6.dp),
+    )
+}
+
+/** Weiße Karte mit runden Ecken. */
+@Composable
+fun Karte(modifier: Modifier = Modifier, inhalt: @Composable ColumnScope.() -> Unit) {
+    Surface(shape = EckenKarte, color = Farben.Karte, shadowElevation = 3.dp, modifier = modifier.fillMaxWidth().widthIn(max = 520.dp)) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            content = inhalt,
+        )
+    }
+}
+
+/** Frage über einer Knopfreihe. */
+@Composable
+fun Frage(text: String) {
+    Text(text, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Farben.Schullila, textAlign = TextAlign.Center)
+}
+
+/** Lila Kopfleiste mit weißem Schullogo und Begrüßung. */
+@Composable
+fun Kopf(text: String) {
+    MitSockel(Farben.SchullilaDunkel, 6.dp, Modifier.fillMaxWidth().widthIn(max = 520.dp)) {
+        Row(
+            modifier = Modifier.fillMaxWidth().background(Farben.Schullila, EckenKnopf).padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Image(painterResource(R.drawable.kgs_logo_weiss), contentDescription = "Logo der KGS Mainzer Straße", modifier = Modifier.size(64.dp))
+            Text(text, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+        }
+    }
+}
+
+/** Großes lila Schullogo für die Anmeldung. */
+@Composable
+fun GrossesLogo() {
+    Image(painterResource(R.drawable.kgs_logo_lila), contentDescription = "Logo der KGS Mainzer Straße", modifier = Modifier.size(180.dp))
+}

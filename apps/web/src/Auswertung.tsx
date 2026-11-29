@@ -12,19 +12,22 @@ export function Auswertung({ test, fertig }: { test: Testergebnis; fertig: () =>
       <p className="aufgabe">
         {z.richtig} von {z.aufgaben} richtig
       </p>
-      <p className="frage">{'🧀'.repeat(z.richtig) || '🐭'}</p>
-      <p>
-        ✅ {z.richtig} richtig · ❌ {z.falsch} falsch · ⏰ {z.offen} offen
-        <br />
+      <p className="kaesereihe">{'🧀'.repeat(z.richtig) || '🐭'}</p>
+      <p className="zaehler">
+        <span className="richtig">✅ {z.richtig} richtig</span>
+        <span className="falsch">❌ {z.falsch} falsch</span>
+        <span className="offen">⏰ {z.offen} offen</span>
+      </p>
+      <p className="nebentext">
         {NAME[test.rechenart]} bis {test.zahlenraum} · ⏱️ {minutenText(test.dauerSekunden)} von {minutenText(test.zeitSekunden)} Minuten
       </p>
 
-      <table className="liste">
+      <table className="liste karte">
         <thead>
           <tr>
             <th>Nr.</th>
             <th>Aufgabe</th>
-            <th>Deine Antwort</th>
+            <th>Antwort</th>
             <th></th>
           </tr>
         </thead>
@@ -32,7 +35,7 @@ export function Auswertung({ test, fertig }: { test: Testergebnis; fertig: () =>
           {test.eintraege.map((e, i) => (
             <tr key={i}>
               <td>{i + 1}</td>
-              <td>
+              <td className="rechnung">
                 {e.aufgabe.a} {ZEICHEN[e.aufgabe.rechenart]} {e.aufgabe.b} = {ergebnis(e.aufgabe)}
               </td>
               <td>{e.antwort ?? '–'}</td>

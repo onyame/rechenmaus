@@ -11,7 +11,7 @@ Plattformen: Web (Desktop und mobil), Android, iOS (iPhone und iPad) und watchOS
 - `apps/apple/`: iOS- und watchOS-App
 - `shared/inhalte/`: Aufgaben und Lernziele, die alle Plattformen gemeinsam nutzen
 - `shared/design/`: Farben, Maskottchen, Icons
-- `docs/`: Konzepte, u. a. `docs/Technologie.md`, `docs/Datenspeicherung.md`, `docs/Aufgaben.md` (Regeln für Aufgaben) und `docs/User-Stories.md`
+- `docs/`: Konzepte, u. a. `docs/Technologie.md`, `docs/Datenspeicherung.md`, `docs/Aufgaben.md` (Regeln für Aufgaben), `docs/Design.md` (Farben, Bausteine, Logo) und `docs/User-Stories.md`
 - `Dokumentation.md`: laufendes Arbeitsprotokoll
 
 ## Technologie
@@ -30,6 +30,12 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 - Eine Datei pro Test bzw. Übungseinheit und Gerät (`Kinder/<id>/Einheiten/<JJJJ-MM-TT-hhmmss>-<plattform>.md`), nach dem Speichern nicht mehr ändern. Pfade nur mit ASCII.
 - Neue Dateiformate zuerst als gemeinsame Testfälle in `shared/inhalte/testfaelle/` festlegen, dann auf allen Plattformen dagegen testen.
 - Später: Synchronisation zwischen den Plattformen und ein Obsidian-Vault als Dashboard für Eltern, Lehrkräfte und Kinder.
+
+## Design
+
+- Farben nur aus `shared/design/farben.json` (Schul-Lila `#332565`, Käse-Gelb, Signalfarben). Je Plattform: `index.css` (CSS-Variablen), `Design.kt` (`Farben`), `Design.swift` (`Farben`).
+- Bausteine wiederverwenden: Wahlknopf, Antwortknopf, Hauptknopf, Nebenknopf, Pille, Karte, Kopf.
+- Textfarben brauchen mindestens 4,5 : 1 Kontrast.
 
 ## Befehle
 
