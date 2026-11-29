@@ -9,7 +9,7 @@ tags:
 
 # Rechenmaus – Dokumentation
 
-Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule, die mit der 1. Klasse (Mäuseklasse) beginnt.
+Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule, die mit der 1. Klasse (Erstis) beginnt.
 
 > [!info] Plattformen
 > Web (Desktop und mobil), Android, iOS (iPhone und iPad), watchOS.
@@ -168,6 +168,21 @@ Geprüft:
 
 > [!note] Apple Watch
 > Die Watch-App fragt nicht selbst nach dem Namen, denn Tippen auf der Uhr ist für Kinder zu mühsam. Sie soll Name und Klasse vom iPhone übernehmen. Das kommt später.
+
+## Schritt 9 – Jahrgänge Ersti bis Vierti (2026-11-29)
+
+- Bezeichnungen der Jahrgänge wie an der KGS Mainzer Straße übernommen: **1 Ersti, 2 Zweiti, 3 Dritti, 4 Vierti**.
+- Die Knöpfe auf der Anmeldeseite zeigen groß die Zahl und darunter die Bezeichnung (Web, Android, iOS).
+- **Mäuseklasse** ist der Name einer einzelnen Klasse im Jahrgang Ersti, nicht des ganzen Jahrgangs. Das automatische `klassenname: "Mäuseklasse"` im Profil entfällt deshalb.
+- Profil-Format: Neu ist `jahrgangsname` (z. B. `"Ersti"`). Der Text lautet jetzt z. B. „Mia gehört zu den Erstis (1. Klasse).“ Gemeinsame Testfälle, [[Datenspeicherung]], [[User-Stories]], README, [[CLAUDE|CLAUDE.md]] und die PWA-Beschreibung angepasst.
+- Android: Die gemeinsamen Testfälle sind jetzt als Eingabe der Gradle-Tests eingetragen. Ändert sich die JSON-Datei, laufen die Tests neu.
+- Geprüft: Web ✅ (10 Tests), Android ✅ (5 Tests), Apple ✅ (5 Tests, iOS-Build).
+
+> [!info] Quelle der Bezeichnungen
+> Die Bezeichnungen stammen vom Nutzer. Online ließen sie sich nicht nachprüfen.
+
+> [!note] Format-Version bleibt 1
+> Es gibt noch keine gespeicherten Profile außerhalb der Entwicklung. Deshalb bleibt `format_version: 1`.
 
 ## Offene Fragen
 

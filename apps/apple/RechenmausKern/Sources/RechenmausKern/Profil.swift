@@ -22,12 +22,19 @@ public struct Profil: Sendable, Equatable {
         self.init(id: Profil.idAusName(anzeigename), anzeigename: anzeigename, jahrgangsstufe: jahrgangsstufe, erstellt: erstellt)
     }
 
-    public var klassenname: String? {
-        Profil.klassenname(jahrgangsstufe)
+    public var jahrgangsname: String {
+        Profil.jahrgangsname(jahrgangsstufe)
     }
 
-    public static func klassenname(_ stufe: Int) -> String? {
-        stufe == 1 ? "Mäuseklasse" : nil
+    /// Bezeichnungen der Jahrgänge wie an der KGS Mainzer Straße.
+    public static func jahrgangsname(_ stufe: Int) -> String {
+        switch stufe {
+        case 1: "Ersti"
+        case 2: "Zweiti"
+        case 3: "Dritti"
+        case 4: "Vierti"
+        default: preconditionFailure("Jahrgangsstufe \(stufe) gibt es nicht")
+        }
     }
 
     /// Entfernt Leerzeichen am Rand und fasst mehrere Leerzeichen zusammen.
@@ -60,16 +67,14 @@ public struct Profil: Sendable, Equatable {
     }
 
     public var alsMarkdown: String {
-        var zeilen = [
+        let zeilen = [
             "---",
             "typ: kind",
             "format_version: 1",
             "id: \(id)",
             "anzeigename: \(Profil.yamlText(anzeigename))",
             "jahrgangsstufe: \(jahrgangsstufe)",
-        ]
-        if let klassenname { zeilen.append("klassenname: \(Profil.yamlText(klassenname))") }
-        zeilen += [
+            "jahrgangsname: \(Profil.yamlText(jahrgangsname))",
             "erstellt: \(erstellt)",
             "tags:",
             "  - rechenmaus/kind",
@@ -77,8 +82,7 @@ public struct Profil: Sendable, Equatable {
             "",
             "# 🐭 \(anzeigename)",
             "",
-            klassenname.map { "\(anzeigename) ist in der \($0) (\(jahrgangsstufe). Klasse)." }
-                ?? "\(anzeigename) ist in der \(jahrgangsstufe). Klasse.",
+            "\(anzeigename) gehört zu den \(jahrgangsname)s (\(jahrgangsstufe). Klasse).",
         ]
         return zeilen.joined(separator: "\n") + "\n"
     }

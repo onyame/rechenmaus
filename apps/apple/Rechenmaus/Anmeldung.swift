@@ -34,9 +34,15 @@ struct Anmeldung: View {
                 .font(.title)
             HStack(spacing: 16) {
                 ForEach(Array(Profil.jahrgangsstufen), id: \.self) { s in
-                    Button("\(s)") { stufe = s }
-                        .font(.system(size: 32, weight: .semibold, design: .rounded))
-                        .frame(width: 76, height: 76)
+                    Button { stufe = s } label: {
+                        VStack(spacing: 2) {
+                            Text("\(s)")
+                                .font(.system(size: 32, weight: .semibold, design: .rounded))
+                            Text(Profil.jahrgangsname(s))
+                                .font(.system(size: 14, weight: .medium, design: .rounded))
+                        }
+                    }
+                        .frame(width: 88, height: 88)
                         .background(s == stufe ? Color.red.opacity(0.8) : .orange, in: .rect(cornerRadius: 20))
                         .overlay(RoundedRectangle(cornerRadius: 20).stroke(.primary, lineWidth: s == stufe ? 4 : 0))
                         .foregroundStyle(.white)

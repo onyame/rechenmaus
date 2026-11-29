@@ -15,7 +15,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 
 | Rolle | Beschreibung |
 |---|---|
-| **Kind** | Schülerin oder Schüler der 1. Klasse (Mäuseklasse), 6–7 Jahre alt, liest noch wenig |
+| **Kind** | Schülerin oder Schüler der 1. Klasse (Ersti), 6–7 Jahre alt, liest noch wenig |
 | **Eltern** | begleiten das Üben zu Hause |
 | **Lehrkraft** | setzt die App im Unterricht ein |
 
@@ -206,7 +206,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 **Als** Kind **möchte ich** beim ersten Start meinen Namen und meine Klasse angeben, **damit** die App mich ab da mit meinem Namen anspricht und passende Aufgaben zeigt.
 
 **Akzeptanzkriterien**
-- [x] Beim ersten Start fragt die App „Wie heißt du?“ und „In welche Klasse gehst du?“ (1 bis 4).
+- [x] Beim ersten Start fragt die App „Wie heißt du?“ und „In welche Klasse gehst du?“. Die Knöpfe zeigen die Zahl und die Bezeichnung: 1 Ersti, 2 Zweiti, 3 Dritti, 4 Vierti.
 - [x] „Los geht's!“ geht erst, wenn ein Name eingegeben und eine Klasse gewählt ist. Der Name hat höchstens 20 Zeichen.
 - [x] Die Angaben werden als `Kinder/<id>/Profil.md` gespeichert (Format in [[Datenspeicherung]]).
 - [x] Bei jedem weiteren Start wird nicht mehr gefragt. Die App begrüßt das Kind mit „Hallo <Name>!“.

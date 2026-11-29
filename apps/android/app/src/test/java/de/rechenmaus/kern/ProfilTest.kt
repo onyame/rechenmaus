@@ -26,6 +26,7 @@ class ProfilTest {
             val profil = Profil.erstellen(eingabe, fall["jahrgangsstufe"]!!.jsonPrimitive.int, erstellt)
             assertEquals(eingabe, fall["anzeigename"]!!.jsonPrimitive.content, profil.anzeigename)
             assertEquals(eingabe, fall["id"]!!.jsonPrimitive.content, profil.id)
+            assertEquals(eingabe, fall["jahrgangsname"]!!.jsonPrimitive.content, profil.jahrgangsname)
             assertEquals(eingabe, fall["markdown"]!!.jsonPrimitive.content, profil.alsMarkdown())
             assertEquals(eingabe, profil, Profil.ausMarkdown(fall["markdown"]!!.jsonPrimitive.content))
         }

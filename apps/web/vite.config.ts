@@ -11,7 +11,7 @@ export default defineConfig({
       manifest: {
         name: 'Rechenmaus',
         short_name: 'Rechenmaus',
-        description: 'Mathe für die Mäuseklasse',
+        description: 'Mathe für die Grundschule',
         lang: 'de',
         theme_color: '#f4a261',
         background_color: '#fff8ee',

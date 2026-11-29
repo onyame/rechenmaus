@@ -3,6 +3,7 @@ package de.rechenmaus
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +31,7 @@ import de.rechenmaus.kern.JAHRGANGSSTUFEN
 import de.rechenmaus.kern.MAX_NAMENSLAENGE
 import de.rechenmaus.kern.Profil
 import de.rechenmaus.kern.bereinigeName
+import de.rechenmaus.kern.jahrgangsname
 import java.time.LocalDate
 
 private val Gewaehlt = Color(0xFFE76F51)
@@ -61,12 +63,16 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
             JAHRGANGSSTUFEN.forEach { s ->
                 Button(
                     onClick = { stufe = s },
-                    modifier = Modifier.size(72.dp),
+                    modifier = Modifier.size(width = 88.dp, height = 88.dp),
+                    contentPadding = PaddingValues(4.dp),
                     shape = RoundedCornerShape(20.dp),
                     border = if (s == stufe) BorderStroke(4.dp, Color(0xFF3D2C1E)) else null,
                     colors = ButtonDefaults.buttonColors(containerColor = if (s == stufe) Gewaehlt else Kaese),
                 ) {
-                    Text("$s", fontSize = 28.sp)
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text("$s", fontSize = 28.sp)
+                        Text(jahrgangsname(s), fontSize = 13.sp, maxLines = 1)
+                    }
                 }
             }
         }

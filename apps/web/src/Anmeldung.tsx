@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { bereinigeName, erstelleProfil, JAHRGANGSSTUFEN, MAX_NAMENSLAENGE, type Jahrgangsstufe, type Profil } from './kern/profil'
+import { bereinigeName, erstelleProfil, jahrgangsname, JAHRGANGSSTUFEN, MAX_NAMENSLAENGE, type Jahrgangsstufe, type Profil } from './kern/profil'
 
 const heute = () => new Date().toLocaleDateString('sv-SE')
 
@@ -29,6 +29,7 @@ export function Anmeldung({ fertig }: { fertig: (profil: Profil) => void }) {
         {JAHRGANGSSTUFEN.map((s) => (
           <button key={s} className={s === stufe ? 'gewaehlt' : ''} aria-pressed={s === stufe} onClick={() => setStufe(s)}>
             {s}
+            <span className="jahrgang">{jahrgangsname(s)}</span>
           </button>
         ))}
       </div>

@@ -12,11 +12,10 @@ data class Profil(
     /** Datum im Format JJJJ-MM-TT */
     val erstellt: String,
 ) {
-    val klassenname: String?
-        get() = klassenname(jahrgangsstufe)
+    val jahrgangsname: String
+        get() = jahrgangsname(jahrgangsstufe)
 
     fun alsMarkdown(): String {
-        val name = klassenname
         val zeilen = buildList {
             add("---")
             add("typ: kind")
@@ -24,7 +23,7 @@ data class Profil(
             add("id: $id")
             add("anzeigename: ${yamlText(anzeigename)}")
             add("jahrgangsstufe: $jahrgangsstufe")
-            if (name != null) add("klassenname: ${yamlText(name)}")
+            add("jahrgangsname: ${yamlText(jahrgangsname)}")
             add("erstellt: $erstellt")
             add("tags:")
             add("  - rechenmaus/kind")
@@ -32,10 +31,7 @@ data class Profil(
             add("")
             add("# 🐭 $anzeigename")
             add("")
-            add(
-                if (name != null) "$anzeigename ist in der $name ($jahrgangsstufe. Klasse)."
-                else "$anzeigename ist in der $jahrgangsstufe. Klasse."
-            )
+            add("$anzeigename gehört zu den ${jahrgangsname}s ($jahrgangsstufe. Klasse).")
         }
         return zeilen.joinToString("\n") + "\n"
     }
@@ -85,7 +81,14 @@ fun idAusName(name: String): String {
     return id.ifEmpty { "kind" }
 }
 
-fun klassenname(stufe: Int): String? = if (stufe == 1) "Mäuseklasse" else null
+/** Bezeichnungen der Jahrgänge wie an der KGS Mainzer Straße. */
+fun jahrgangsname(stufe: Int): String = when (stufe) {
+    1 -> "Ersti"
+    2 -> "Zweiti"
+    3 -> "Dritti"
+    4 -> "Vierti"
+    else -> throw IllegalArgumentException("Jahrgangsstufe $stufe gibt es nicht")
+}
 
 private fun yamlText(wert: String): String =
     "\"" + wert.replace("\\", "\\\\").replace("\"", "\\\"") + "\""

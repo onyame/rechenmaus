@@ -61,7 +61,7 @@ format_version: 1
 id: mia
 anzeigename: "Mia"
 jahrgangsstufe: 1
-klassenname: "Mäuseklasse"
+jahrgangsname: "Ersti"
 erstellt: 2026-11-29
 tags:
   - rechenmaus/kind
@@ -69,12 +69,12 @@ tags:
 
 # 🐭 Mia
 
-Mia ist in der Mäuseklasse (1. Klasse).
+Mia gehört zu den Erstis (1. Klasse).
 ````
 
 - **`anzeigename`**: der Name, den das Kind beim ersten Start eingibt. Er steht immer in Anführungszeichen, damit Zeichen wie `:` oder `"` die Frontmatter nicht stören.
 - **`id`**: wird aus dem Namen erzeugt und ist der Ordnername, nur Kleinbuchstaben, Ziffern und `-` (z. B. „Özlem“ → `oezlem`, „Lena Sophie“ → `lena-sophie`). Ohne verwertbare Buchstaben heißt der Ordner `kind`.
-- **`jahrgangsstufe`**: 1 bis 4. **`klassenname`** gibt es nur für die 1. Klasse („Mäuseklasse“).
+- **`jahrgangsstufe`**: 1 bis 4. **`jahrgangsname`** ist die Bezeichnung wie an der KGS Mainzer Straße: 1 Ersti, 2 Zweiti, 3 Dritti, 4 Vierti.
 - Die genaue Ausgabe ist in `shared/inhalte/testfaelle/profil.json` festgelegt. Alle Apps prüfen sich dagegen.
 
 > [!note] Einstellungen folgen später

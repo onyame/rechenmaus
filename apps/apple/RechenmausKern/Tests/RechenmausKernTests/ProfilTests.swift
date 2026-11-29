@@ -8,6 +8,7 @@ private struct Testfaelle: Decodable {
         let jahrgangsstufe: Int
         let anzeigename: String
         let id: String
+        let jahrgangsname: String
         let markdown: String
     }
 
@@ -30,6 +31,7 @@ private struct Testfaelle: Decodable {
         let profil = Profil(eingabe: fall.eingabe, jahrgangsstufe: fall.jahrgangsstufe, erstellt: testfaelle.erstellt)
         #expect(profil.anzeigename == fall.anzeigename)
         #expect(profil.id == fall.id)
+        #expect(profil.jahrgangsname == fall.jahrgangsname)
         #expect(profil.alsMarkdown == fall.markdown)
         #expect(Profil(markdown: fall.markdown) == profil)
     }

@@ -30,7 +30,7 @@ main {
 
 .antworten button {
   font-size: 2rem;
-  min-width: 5rem;
+  min-width: 5.5rem;
   min-height: 5rem;
   border: none;
   border-radius: 1.25rem;
@@ -68,6 +68,11 @@ main {
 .antworten button.gewaehlt {
   background: #e76f51;
   outline: 4px solid #3d2c1e;
+}
+
+.antworten button .jahrgang {
+  display: block;
+  font-size: 1rem;
 }
 
 .los {

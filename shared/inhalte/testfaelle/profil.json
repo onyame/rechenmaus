@@ -1,5 +1,5 @@
 {
-  "beschreibung": "Testfälle für das Profil (Profil.md). Alle Plattformen müssen aus 'eingabe' und 'jahrgangsstufe' genau 'anzeigename', 'id' und 'markdown' erzeugen. 'erstellt' ist fest vorgegeben.",
+  "beschreibung": "Testfälle für das Profil (Profil.md). Alle Plattformen müssen aus 'eingabe' und 'jahrgangsstufe' genau 'anzeigename', 'id', 'jahrgangsname' und 'markdown' erzeugen. 'erstellt' ist fest vorgegeben.",
   "erstellt": "2026-11-29",
   "faelle": [
     {
@@ -7,49 +7,62 @@
       "jahrgangsstufe": 1,
       "anzeigename": "Mia",
       "id": "mia",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: mia\nanzeigename: \"Mia\"\njahrgangsstufe: 1\nklassenname: \"Mäuseklasse\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Mia\n\nMia ist in der Mäuseklasse (1. Klasse).\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: mia\nanzeigename: \"Mia\"\njahrgangsstufe: 1\njahrgangsname: \"Ersti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Mia\n\nMia gehört zu den Erstis (1. Klasse).\n",
+      "jahrgangsname": "Ersti"
     },
     {
       "eingabe": "  Özlem  ",
       "jahrgangsstufe": 1,
       "anzeigename": "Özlem",
       "id": "oezlem",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: oezlem\nanzeigename: \"Özlem\"\njahrgangsstufe: 1\nklassenname: \"Mäuseklasse\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Özlem\n\nÖzlem ist in der Mäuseklasse (1. Klasse).\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: oezlem\nanzeigename: \"Özlem\"\njahrgangsstufe: 1\njahrgangsname: \"Ersti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Özlem\n\nÖzlem gehört zu den Erstis (1. Klasse).\n",
+      "jahrgangsname": "Ersti"
     },
     {
       "eingabe": "Lena   Sophie",
       "jahrgangsstufe": 2,
       "anzeigename": "Lena Sophie",
       "id": "lena-sophie",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: lena-sophie\nanzeigename: \"Lena Sophie\"\njahrgangsstufe: 2\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Lena Sophie\n\nLena Sophie ist in der 2. Klasse.\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: lena-sophie\nanzeigename: \"Lena Sophie\"\njahrgangsstufe: 2\njahrgangsname: \"Zweiti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Lena Sophie\n\nLena Sophie gehört zu den Zweitis (2. Klasse).\n",
+      "jahrgangsname": "Zweiti"
     },
     {
       "eingabe": "Jo \"Jojo\"",
       "jahrgangsstufe": 1,
       "anzeigename": "Jo \"Jojo\"",
       "id": "jo-jojo",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: jo-jojo\nanzeigename: \"Jo \\\"Jojo\\\"\"\njahrgangsstufe: 1\nklassenname: \"Mäuseklasse\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Jo \"Jojo\"\n\nJo \"Jojo\" ist in der Mäuseklasse (1. Klasse).\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: jo-jojo\nanzeigename: \"Jo \\\"Jojo\\\"\"\njahrgangsstufe: 1\njahrgangsname: \"Ersti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Jo \"Jojo\"\n\nJo \"Jojo\" gehört zu den Erstis (1. Klasse).\n",
+      "jahrgangsname": "Ersti"
     },
     {
       "eingabe": "Zoë",
       "jahrgangsstufe": 3,
       "anzeigename": "Zoë",
       "id": "zoe",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: zoe\nanzeigename: \"Zoë\"\njahrgangsstufe: 3\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Zoë\n\nZoë ist in der 3. Klasse.\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: zoe\nanzeigename: \"Zoë\"\njahrgangsstufe: 3\njahrgangsname: \"Dritti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Zoë\n\nZoë gehört zu den Drittis (3. Klasse).\n",
+      "jahrgangsname": "Dritti"
     },
     {
       "eingabe": "Jürgen-Maß",
       "jahrgangsstufe": 4,
       "anzeigename": "Jürgen-Maß",
       "id": "juergen-mass",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: juergen-mass\nanzeigename: \"Jürgen-Maß\"\njahrgangsstufe: 4\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Jürgen-Maß\n\nJürgen-Maß ist in der 4. Klasse.\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: juergen-mass\nanzeigename: \"Jürgen-Maß\"\njahrgangsstufe: 4\njahrgangsname: \"Vierti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 Jürgen-Maß\n\nJürgen-Maß gehört zu den Viertis (4. Klasse).\n",
+      "jahrgangsname": "Vierti"
     },
     {
       "eingabe": "😀",
       "jahrgangsstufe": 1,
       "anzeigename": "😀",
       "id": "kind",
-      "markdown": "---\ntyp: kind\nformat_version: 1\nid: kind\nanzeigename: \"😀\"\njahrgangsstufe: 1\nklassenname: \"Mäuseklasse\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 😀\n\n😀 ist in der Mäuseklasse (1. Klasse).\n"
+      "markdown": "---\ntyp: kind\nformat_version: 1\nid: kind\nanzeigename: \"😀\"\njahrgangsstufe: 1\njahrgangsname: \"Ersti\"\nerstellt: 2026-11-29\ntags:\n  - rechenmaus/kind\n---\n\n# 🐭 😀\n\n😀 gehört zu den Erstis (1. Klasse).\n",
+      "jahrgangsname": "Ersti"
     }
-  ]
+  ],
+  "jahrgangsnamen": {
+    "1": "Ersti",
+    "2": "Zweiti",
+    "3": "Dritti",
+    "4": "Vierti"
+  }
 }

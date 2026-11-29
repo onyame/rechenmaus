@@ -1,6 +1,7 @@
 # CLAUDE.md – Rechenmaus
 
-Rechenmaus ist eine Mathe-App für die Grundschule. Sie beginnt mit der 1. Klasse (Mäuseklasse).
+Rechenmaus ist eine Mathe-App für die Grundschule. Sie beginnt mit der 1. Klasse.
+Jahrgänge wie an der KGS Mainzer Straße: 1 Ersti, 2 Zweiti, 3 Dritti, 4 Vierti.
 Plattformen: Web (Desktop und mobil), Android, iOS (iPhone und iPad) und watchOS.
 
 ## Projektstruktur

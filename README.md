@@ -1,6 +1,6 @@
 # Rechenmaus 🐭
 
-Mathe-App für die Grundschule, zuerst für die 1. Klasse (Mäuseklasse).
+Mathe-App für die Grundschule, zuerst für die 1. Klasse (Erstis).
 
 **Plattformen:** Web (Desktop und mobil), Android, iOS (iPhone und iPad), watchOS.
 

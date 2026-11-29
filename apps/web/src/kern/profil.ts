@@ -31,8 +31,11 @@ export function idAusName(name: string): string {
   return id === '' ? 'kind' : id
 }
 
-export function klassenname(stufe: Jahrgangsstufe): string | undefined {
-  return stufe === 1 ? 'Mäuseklasse' : undefined
+/** Bezeichnungen der Jahrgänge wie an der KGS Mainzer Straße. */
+const JAHRGANGSNAMEN: Record<Jahrgangsstufe, string> = { 1: 'Ersti', 2: 'Zweiti', 3: 'Dritti', 4: 'Vierti' }
+
+export function jahrgangsname(stufe: Jahrgangsstufe): string {
+  return JAHRGANGSNAMEN[stufe]
 }
 
 export function erstelleProfil(eingabe: string, jahrgangsstufe: Jahrgangsstufe, erstellt: string): Profil {
@@ -50,7 +53,7 @@ function yamlTextLesen(wert: string): string {
 }
 
 export function profilAlsMarkdown(profil: Profil): string {
-  const name = klassenname(profil.jahrgangsstufe)
+  const jahrgang = jahrgangsname(profil.jahrgangsstufe)
   const zeilen = [
     '---',
     'typ: kind',
@@ -58,7 +61,7 @@ export function profilAlsMarkdown(profil: Profil): string {
     `id: ${profil.id}`,
     `anzeigename: ${yamlText(profil.anzeigename)}`,
     `jahrgangsstufe: ${profil.jahrgangsstufe}`,
-    ...(name ? [`klassenname: ${yamlText(name)}`] : []),
+    `jahrgangsname: ${yamlText(jahrgang)}`,
     `erstellt: ${profil.erstellt}`,
     'tags:',
     '  - rechenmaus/kind',
@@ -66,9 +69,7 @@ export function profilAlsMarkdown(profil: Profil): string {
     '',
     `# 🐭 ${profil.anzeigename}`,
     '',
-    name
-      ? `${profil.anzeigename} ist in der ${name} (${profil.jahrgangsstufe}. Klasse).`
-      : `${profil.anzeigename} ist in der ${profil.jahrgangsstufe}. Klasse.`,
+    `${profil.anzeigename} gehört zu den ${jahrgang}s (${profil.jahrgangsstufe}. Klasse).`,
   ]
   return zeilen.join('\n') + '\n'
 }

@@ -42,3 +42,8 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.serialization.json)
 }
+
+// Gemeinsame Testfälle aller Plattformen: Änderungen daran sollen die Tests neu starten.
+tasks.withType<Test>().configureEach {
+    inputs.dir("../../../shared/inhalte/testfaelle")
+}
