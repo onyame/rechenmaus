@@ -125,6 +125,15 @@ Geprüft:
 > [!danger] Datenschutz
 > Die Dateien enthalten Namen und Lernergebnisse von Kindern und sind unverschlüsselt. Vor Synchronisation und Dashboard klären, wer die Daten sehen darf.
 
+## Schritt 7 – Fragen zu Daten und Dashboard zurückgestellt (2026-11-29)
+
+- Die Fragen zu Synchronisation, Dashboard-Vault, Datenweg zur Lehrkraft und Datenschutz werden erst geklärt, wenn die Grundfunktionen der App fertig sind.
+- Als **Grundfunktionen** gelten alle Muss-Stories in [[User-Stories]]: US-001 bis US-004 und US-006 (Aufgaben lösen, Rückmeldung, Bedienung ohne Lesen, offline üben, als Markdown speichern).
+- Die Fragen stehen unter „Offene Fragen → Zurückgestellt bis zu den Grundfunktionen“. In [[Datenspeicherung]] sind sie ebenfalls als zurückgestellt markiert.
+
+> [!note] Bis dahin
+> Das Profil speichert einen frei wählbaren `anzeigename`. Das kann auch ein Spitzname sein. So bleibt die Datenschutzfrage offen, ohne die Umsetzung zu blockieren.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -138,12 +147,19 @@ Geprüft:
 
 > [!question] Recht
 > - Ist „Rechenmaus“ als Name in den App-Stores und als Marke noch frei (DPMA, EUIPO)?
-> - Datenschutz für Kinder (DSGVO): Reicht ein Spitzname statt des echten Namens? Wer darf welche Dateien sehen?
+
+### Zurückgestellt bis zu den Grundfunktionen
+
+Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (siehe Schritt 7).
 
 > [!question] Daten und Dashboard
 > - Über welchen Weg wird später synchronisiert (z. B. iCloud Drive, Obsidian Sync, Syncthing)?
 > - Ein gemeinsamer Vault oder je einer für Eltern, Lehrkräfte und Kinder?
 > - Wie kommen die Daten vieler Kinder zur Lehrkraft?
+
+> [!question] Datenschutz
+> - Reicht ein Spitzname statt des echten Namens (DSGVO)?
+> - Wer darf welche Dateien sehen?
 
 ## Nächste Schritte
 

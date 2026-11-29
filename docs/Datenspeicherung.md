@@ -124,6 +124,9 @@ tags:
 
 ## Offene Fragen
 
+> [!note] Zurückgestellt
+> Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (siehe Schritt 7 in [[Dokumentation]]).
+
 > [!question] Synchronisation (Stufe 2)
 > Mit welchem Weg? Möglich sind z. B. iCloud Drive, Obsidian Sync, Syncthing oder ein eigener Dienst. Android und Web sprechen nicht direkt mit iCloud.
 
