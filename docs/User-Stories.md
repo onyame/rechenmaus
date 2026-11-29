@@ -9,7 +9,7 @@ tags:
 
 # User Stories
 
-Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Umsetzung und Fortschritt in [[Dokumentation]], Technik in [[Technologie]].
+Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Umsetzung und Fortschritt in [[Dokumentation]], Technik in [[Technologie]], Daten in [[Datenspeicherung]].
 
 ## Rollen
 
@@ -38,7 +38,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 - **Nummern:** fortlaufend (`US-001`, `US-002` …), nie neu vergeben, auch nicht nach dem Löschen einer Story.
 - **Priorität:** Muss · Soll · Kann
 - **Status:** Entwurf → Bereit → In Arbeit → Fertig (oder Verworfen)
-- **Plattformen:** Web, Android, iOS, watchOS
+- **Plattformen:** Web, Android, iOS, watchOS, Obsidian (für das Dashboard)
 
 ## Übersicht
 
@@ -49,6 +49,11 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 | [[#US-003 – Ohne Lesen bedienen\|US-003]] | Ohne Lesen bedienen | Kind | Muss | Entwurf |
 | [[#US-004 – Ohne Internet üben\|US-004]] | Ohne Internet üben | Kind | Muss | Entwurf |
 | [[#US-005 – Kurz auf der Apple Watch üben\|US-005]] | Kurz auf der Apple Watch üben | Kind | Soll | Entwurf |
+| [[#US-006 – Übungen als Markdown speichern\|US-006]] | Übungen als Markdown speichern | Eltern | Muss | Entwurf |
+| [[#US-007 – Daten zwischen Geräten abgleichen\|US-007]] | Daten zwischen Geräten abgleichen | Eltern | Soll | Entwurf |
+| [[#US-008 – Fortschritt im Obsidian-Dashboard sehen (Eltern)\|US-008]] | Fortschritt im Obsidian-Dashboard sehen | Eltern | Soll | Entwurf |
+| [[#US-009 – Klassenübersicht im Obsidian-Dashboard\|US-009]] | Klassenübersicht im Obsidian-Dashboard | Lehrkraft | Kann | Entwurf |
+| [[#US-010 – Eigene Erfolge im Obsidian-Dashboard sehen\|US-010]] | Eigene Erfolge im Obsidian-Dashboard sehen | Kind | Kann | Entwurf |
 
 ## Stories
 
@@ -105,7 +110,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 **Akzeptanzkriterien**
 - [ ] Alle Aufgaben sind in der App enthalten.
 - [ ] Die Web-App funktioniert nach dem ersten Öffnen offline (PWA).
-- [ ] Der Fortschritt wird auf dem Gerät gespeichert.
+- [ ] Der Fortschritt wird auf dem Gerät gespeichert (siehe [[#US-006 – Übungen als Markdown speichern|US-006]]).
 
 ### US-005 – Kurz auf der Apple Watch üben
 
@@ -120,7 +125,78 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 - [ ] Die Watch-App funktioniert ohne iPhone in der Nähe.
 - [ ] Der Fortschritt wird mit dem iPhone abgeglichen.
 
+### US-006 – Übungen als Markdown speichern
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Eltern | Muss | Entwurf | Web, Android, iOS, watchOS |
+
+**Als** Elternteil **möchte ich**, dass die App jede Übung als Markdown-Datei auf dem Gerät speichert, **damit** die Daten bei uns bleiben und ich sie mit Obsidian öffnen kann.
+
+**Akzeptanzkriterien**
+- [ ] Nach jeder Übungseinheit entsteht eine Datei im Format aus [[Datenspeicherung]].
+- [ ] Die Datei hat YAML-Frontmatter und Wikilinks und lässt sich ohne Fehler in Obsidian öffnen.
+- [ ] Es wird kein Konto und kein Server gebraucht.
+- [ ] iOS und Android: Die Dateien liegen in einem Ordner, den ich mit Obsidian öffnen kann.
+- [ ] Web: Ich kann die Dateien exportieren und wieder importieren.
+
+### US-007 – Daten zwischen Geräten abgleichen
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Eltern | Soll | Entwurf | Web, Android, iOS, watchOS |
+
+**Als** Elternteil **möchte ich**, dass die Übungen meines Kindes auf allen Geräten zusammenkommen, **damit** es egal ist, ob es am Tablet, am Smartphone oder an der Watch geübt hat.
+
+**Akzeptanzkriterien**
+- [ ] Übungen von allen Geräten erscheinen im selben Datenordner.
+- [ ] Beim Abgleich gehen keine Übungen verloren und es entstehen keine doppelten Dateien.
+
+> [!note] Später
+> Stufe 2 in [[Datenspeicherung]]. Der Weg der Synchronisation ist noch offen.
+
+### US-008 – Fortschritt im Obsidian-Dashboard sehen (Eltern)
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Eltern | Soll | Entwurf | Obsidian |
+
+**Als** Elternteil **möchte ich** in einem Obsidian-Vault eine Übersicht über die Übungen meines Kindes sehen, **damit** ich weiß, was es schon gut kann und wo es noch üben sollte.
+
+**Akzeptanzkriterien**
+- [ ] Ein vorbereitetes `Dashboard.md` zeigt die letzten Übungen, Richtige pro Thema und Übungszeit pro Woche.
+- [ ] Das Dashboard braucht keine Community-Plugins (z. B. mit Obsidian Bases).
+
+> [!note] Später
+> Stufe 3 in [[Datenspeicherung]].
+
+### US-009 – Klassenübersicht im Obsidian-Dashboard
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Lehrkraft | Kann | Entwurf | Obsidian |
+
+**Als** Lehrkraft **möchte ich** in einem Obsidian-Vault sehen, wie meine Klasse übt, **damit** ich Kinder gezielt unterstützen kann.
+
+**Akzeptanzkriterien**
+- [ ] Übersicht pro Kind und pro Thema.
+- [ ] Ich sehe nur Kinder meiner Klasse, Eltern sehen nur ihr eigenes Kind.
+
+> [!question] Offen
+> Wie kommen die Daten zur Lehrkraft? Siehe [[Datenspeicherung]].
+
+### US-010 – Eigene Erfolge im Obsidian-Dashboard sehen
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Kann | Entwurf | Obsidian |
+
+**Als** Kind **möchte ich** sehen, wie viele Käsestücke ich schon gesammelt habe, **damit** ich stolz auf mich sein kann.
+
+**Akzeptanzkriterien**
+- [ ] Eine Seite für Kinder zeigt Erfolge mit Bildern und wenig Text.
+
 ## Ideen und offene Punkte
 
-> [!question] Noch keine Stories für Eltern und Lehrkräfte
-> Erst muss geklärt werden, ob es Konten und Fortschrittsanzeigen gibt (siehe „Offene Fragen“ in [[Dokumentation]]). Danach folgen Stories z. B. zu Lernfortschritt, Übungszeit oder dem Einsatz im Unterricht.
+> [!question] Lehrkräfte im Unterricht
+> Stories zum Einsatz im Unterricht (z. B. Aufgaben für die Klasse auswählen) folgen, wenn klar ist, wie Daten zur Lehrkraft kommen.

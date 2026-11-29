@@ -13,12 +13,15 @@ Jede Plattform bekommt eine eigene App mit ihrer passenden Technik. Android und 
 
 ## Überblick
 
-| Plattform | Sprache | UI | Speicher | Tests |
+> [!important] Daten als Markdown
+> Alle Daten werden lokal als Markdown-Dateien im Obsidian-Format gespeichert, ohne Datenbank. Format und Speicherorte in [[Datenspeicherung]].
+
+| Plattform | Sprache | UI | Daten (Markdown-Dateien) | Tests |
 |---|---|---|---|---|
-| Web (Desktop und mobil) | TypeScript | React + Vite, als PWA | IndexedDB | Vitest, Playwright |
-| Android (Smartphone und Tablet) | Kotlin | Jetpack Compose, Material 3 | Room, DataStore | JUnit, Compose UI Test |
-| iOS (iPhone und iPad) | Swift 6 | SwiftUI | SwiftData | Swift Testing, XCUITest |
-| watchOS | Swift 6 | SwiftUI | SwiftData | Swift Testing |
+| Web (Desktop und mobil) | TypeScript | React + Vite, als PWA | Origin Private File System, Export/Import | Vitest, Playwright |
+| Android (Smartphone und Tablet) | Kotlin | Jetpack Compose, Material 3 | Storage Access Framework | JUnit, Compose UI Test |
+| iOS (iPhone und iPad) | Swift 6 | SwiftUI | Dokumente-Ordner (Dateien-App) | Swift Testing, XCUITest |
+| watchOS | Swift 6 | SwiftUI | lokal, Übertragung ans iPhone | Swift Testing |
 
 ## Mindestversionen und Versionsstände
 
@@ -36,7 +39,7 @@ Mindestversionen festgelegt am 2026-11-29: Ältere Schul-iPads und günstige And
 - **TypeScript** mit **React** und **Vite** als Build-Werkzeug.
 - **PWA** (Progressive Web App, über `vite-plugin-pwa`): Die App läuft offline und lässt sich auf Tablets und Smartphones zum Startbildschirm hinzufügen.
 - Responsives Layout für Desktop, Tablet und Smartphone, große Touch-Flächen für Kinderhände.
-- Fortschritt lokal in **IndexedDB**, ohne Server.
+- Daten als Markdown-Dateien im **Origin Private File System** des Browsers, mit Export und Import.
 - Tests: **Vitest** (Logik), **Playwright** (Oberfläche im Browser).
 
 ## Android – `apps/android/`
@@ -44,7 +47,7 @@ Mindestversionen festgelegt am 2026-11-29: Ältere Schul-iPads und günstige And
 - **Kotlin** mit **Jetpack Compose** und **Material 3**, nativ.
 - Build mit **Gradle (Kotlin DSL)** und Version Catalog (`libs.versions.toml`).
 - **kotlinx.serialization** liest die gemeinsamen Inhalte (JSON).
-- Fortschritt mit **Room**, Einstellungen mit **DataStore**.
+- Daten als Markdown-Dateien in einem Ordner, den Eltern über das **Storage Access Framework** auswählen.
 - Layouts für Smartphone und Tablet (Window Size Classes).
 - Tests: **JUnit** und **Compose UI Test**.
 
@@ -55,7 +58,7 @@ Mindestversionen festgelegt am 2026-11-29: Ältere Schul-iPads und günstige And
   - **iOS-App** als Universal-App für iPhone und iPad
   - **watchOS-App** mit kurzen Übungen (z. B. Kopfrechnen bis 10)
 - Ein gemeinsames **Swift Package** `RechenmausKern` mit Aufgabenlogik und Inhalten, das beide Apps nutzen.
-- Fortschritt mit **SwiftData**, Abgleich zwischen iPhone und Watch über **WatchConnectivity**.
+- Daten als Markdown-Dateien im Dokumente-Ordner der App (sichtbar in der Dateien-App). Die Watch schickt ihre Dateien über **WatchConnectivity** an das iPhone.
 - Tests: **Swift Testing**, Oberflächentests mit **XCUITest**.
 
 > [!info] Watch-App

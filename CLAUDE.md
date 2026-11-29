@@ -10,7 +10,7 @@ Plattformen: Web (Desktop und mobil), Android, iOS (iPhone und iPad) und watchOS
 - `apps/apple/`: iOS- und watchOS-App
 - `shared/inhalte/`: Aufgaben und Lernziele, die alle Plattformen gemeinsam nutzen
 - `shared/design/`: Farben, Maskottchen, Icons
-- `docs/`: Konzepte, u. a. `docs/Technologie.md` und `docs/User-Stories.md`
+- `docs/`: Konzepte, u. a. `docs/Technologie.md`, `docs/Datenspeicherung.md` und `docs/User-Stories.md`
 - `Dokumentation.md`: laufendes Arbeitsprotokoll
 
 ## Technologie
@@ -19,8 +19,15 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 
 - Web: TypeScript, React, Vite, PWA
 - Android: Kotlin, Jetpack Compose, Material 3, Gradle (Kotlin DSL)
-- Apple: Swift 6, SwiftUI, SwiftData. Ein Xcode-Projekt mit iOS- und watchOS-App und dem gemeinsamen Swift Package `RechenmausKern`
+- Apple: Swift 6, SwiftUI. Ein Xcode-Projekt mit iOS- und watchOS-App und dem gemeinsamen Swift Package `RechenmausKern`
 - Gemeinsame Inhalte als JSON in `shared/inhalte/`. Jede Plattform prüft ihre Logik mit den Testfällen aus `shared/inhalte/testfaelle/`.
+
+## Daten
+
+- Alle Daten lokal als Markdown-Dateien im Obsidian-Format speichern (YAML-Frontmatter, Wikilinks). Keine Datenbank, kein Server. Format in `docs/Datenspeicherung.md`.
+- Die Frontmatter ist die Datenquelle, der Text darunter wird für Menschen erzeugt.
+- Eine Datei pro Übungseinheit und Gerät, nach dem Speichern nicht mehr ändern. Pfade nur mit ASCII.
+- Später: Synchronisation zwischen den Plattformen und ein Obsidian-Vault als Dashboard für Eltern, Lehrkräfte und Kinder.
 
 ## Befehle
 

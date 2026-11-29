@@ -104,6 +104,27 @@ Geprüft:
 > [!note] Erste Stories sind Entwürfe
 > Die Stories beruhen auf den bisherigen Entscheidungen. Sie sollten geprüft und ergänzt werden.
 
+## Schritt 6 – Grundsatz: Daten als Markdown (2026-11-29)
+
+- Grundsatz festgelegt: **Alle Daten werden lokal als Markdown-Dateien im Obsidian-Format gespeichert.** Ausbaustufen:
+  1. lokal speichern
+  2. später Synchronisation zwischen den Plattformen
+  3. später ein Obsidian-Vault als Dashboard für Eltern, Lehrkräfte und Kinder
+- Konzept in [[Datenspeicherung]] angelegt:
+  - Ordner `Kinder/<id>/Profil.md` und `Kinder/<id>/Einheiten/<datum>-<uhrzeit>-<gerät>.md`
+  - Frontmatter als Datenquelle, mit `format_version`
+  - eine Datei pro Übungseinheit und Gerät, nach dem Speichern unveränderlich, damit die Synchronisation keine Konflikte erzeugt
+  - Speicherort je Plattform
+- [[Technologie]] angepasst: Room, DataStore, SwiftData und IndexedDB entfallen (aus Schritt 3 und 4). Stattdessen Dokumente-Ordner (iOS), Storage Access Framework (Android), Origin Private File System (Web) und Übertragung von der Watch ans iPhone.
+- [[User-Stories]] um US-006 bis US-010 ergänzt: Speichern als Markdown, Abgleich zwischen Geräten, Dashboards für Eltern, Lehrkräfte und Kinder.
+- [[CLAUDE|CLAUDE.md]] um den Abschnitt „Daten“ ergänzt.
+
+> [!warning] Web-App
+> Browser können keine frei sichtbaren Dateien schreiben. Die Web-App speichert die Markdown-Dateien im privaten Browser-Speicher und bietet Export und Import an.
+
+> [!danger] Datenschutz
+> Die Dateien enthalten Namen und Lernergebnisse von Kindern und sind unverschlüsselt. Vor Synchronisation und Dashboard klären, wer die Daten sehen darf.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -114,11 +135,15 @@ Geprüft:
 > [!question] Inhalte und Umfang
 > - Welche Themen der 1. Klasse kommen zuerst (Zahlen bis 10 oder 20, Plus und Minus, Formen, Mengen)?
 > - Kommen später Klasse 2 bis 4 dazu?
-> - Mit Konten und Fortschritt für Eltern oder Lehrkräfte, oder ganz ohne Anmeldung?
 
 > [!question] Recht
 > - Ist „Rechenmaus“ als Name in den App-Stores und als Marke noch frei (DPMA, EUIPO)?
-> - Datenschutz für Kinder (DSGVO): Welche Daten werden überhaupt gespeichert?
+> - Datenschutz für Kinder (DSGVO): Reicht ein Spitzname statt des echten Namens? Wer darf welche Dateien sehen?
+
+> [!question] Daten und Dashboard
+> - Über welchen Weg wird später synchronisiert (z. B. iCloud Drive, Obsidian Sync, Syncthing)?
+> - Ein gemeinsamer Vault oder je einer für Eltern, Lehrkräfte und Kinder?
+> - Wie kommen die Daten vieler Kinder zur Lehrkraft?
 
 ## Nächste Schritte
 
@@ -130,5 +155,6 @@ Geprüft:
 - [ ] App-IDs und Signatur festlegen
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
 - [ ] JSON Schema für Inhalte und Testfälle entwerfen
+- [ ] Markdown-Format aus [[Datenspeicherung]] prüfen und in allen Apps umsetzen (US-006)
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben
 - [ ] Maskottchen und Farben in `shared/design/` entwerfen
