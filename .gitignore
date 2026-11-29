@@ -1,0 +1,25 @@
+# System
+.DS_Store
+
+# Web
+node_modules/
+dist/
+.next/
+.vite/
+
+# Android
+.gradle/
+build/
+local.properties
+*.apk
+*.aab
+
+# Apple
+DerivedData/
+xcuserdata/
+*.xcuserstate
+Pods/
+
+# Editor
+.idea/
+.vscode/
