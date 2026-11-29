@@ -249,6 +249,17 @@ Geprüft:
 > [!note] Apple Watch
 > Die Watch hat weiterhin nur den Übungsmodus (Plus bis 10).
 
+## Schritt 12 – Repository auf GitHub (2026-11-29)
+
+- Privates Repository [onyame/rechenmaus](https://github.com/onyame/rechenmaus) angelegt und `main` mit allen bisherigen Commits gepusht. `origin/main` ist als Upstream eingetragen.
+- Vor dem Push geprüft: keine Build-Ordner, `node_modules`, `local.properties` oder Zugangsdaten im Repository.
+
+> [!info] Privat
+> Das Repository ist privat. Öffentlich machen geht jederzeit unter *Settings → General → Danger Zone → Change visibility* oder mit `gh repo edit onyame/rechenmaus --visibility public --accept-visibility-change-consequences`.
+
+> [!note] Push-Anmeldung
+> Git selbst hat keine gespeicherten GitHub-Zugangsdaten. Gepusht wurde mit der Anmeldung der GitHub-CLI (`gh`). Für dauerhaft einfaches `git push` einmal `gh auth setup-git` ausführen.
+
 ## Offene Fragen
 
 > [!question] Technik
