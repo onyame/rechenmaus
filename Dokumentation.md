@@ -308,11 +308,11 @@ Geprüft:
 | Plattform | Build | Tests | Angesehen |
 |---|---|---|---|
 | Web | ✅ | ✅ 60 | ✅ Chrome: Plus, Minus und Mal im Test gemischt, Datei mit `rechenarten: [plus, minus, mal]` |
-| Android | ✅ | ✅ 14 | ❌ Moto war nicht mehr verbunden, neue Version nicht installiert |
+| Android | ✅ | ✅ 14 | ✅ Moto: Auswahlseite mit Mehrfachauswahl |
 | Apple | ✅ iOS mit Watch-App | ✅ 14 | ❌ keine Simulatoren |
 
-> [!warning] Moto aktualisieren
-> Die neue Version ist noch nicht auf dem Moto. Nach dem Anschließen: `adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk`
+> [!tip] Moto aktualisiert
+> Nachträglich auf dem Moto g6 plus installiert (`adb install -r`). Das vorhandene Profil und die gespeicherten Tests bleiben dabei erhalten. Die Auswahlseite zeigt die Mehrfachauswahl.
 
 ## Offene Fragen
 
