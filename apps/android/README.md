@@ -1,6 +1,5 @@
 # Android-App
 
-Android-Version von [[README|Rechenmaus]] für Smartphones und Tablets.
+Native Android-Version von [[README|Rechenmaus]] für Smartphones und Tablets.
 
-> [!question] Technik noch offen
-> Siehe „Offene Fragen“ in [[Dokumentation]].
+**Technik:** Kotlin, Jetpack Compose, Material 3, Gradle (Kotlin DSL), Room, DataStore. Details in [[Technologie]].

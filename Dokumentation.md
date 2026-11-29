@@ -42,11 +42,27 @@ Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule
 > [!info] In Obsidian öffnen
 > Der Ordner `~/Development/Rechenmaus` lässt sich bei Bedarf als eigener Vault öffnen (*Ordner als Vault öffnen*). Die Wikilinks funktionieren dort.
 
+## Schritt 3 – Technologie festgelegt (2026-11-29)
+
+- Jede Plattform bekommt ihre eigene passende Technik. Android und Apple werden **nativ** entwickelt. Details in [[Technologie]].
+  - **Web:** TypeScript, React, Vite, PWA (offline nutzbar), IndexedDB
+  - **Android:** Kotlin, Jetpack Compose, Material 3, Gradle (Kotlin DSL), Room, DataStore
+  - **Apple:** Swift 6, SwiftUI, SwiftData. Ein Xcode-Projekt mit iOS-App (iPhone und iPad) und watchOS-App, dazu das gemeinsame Swift Package `RechenmausKern`
+- Gemeinsame Inhalte als JSON mit JSON Schema in `shared/inhalte/`. Neuer Ordner `shared/inhalte/testfaelle/` für Testfälle, die alle Plattformen prüfen.
+- READMEs der Apps und [[CLAUDE|CLAUDE.md]] um die Technik ergänzt.
+- Vorhandene Werkzeuge auf dem Mac mini geprüft: Xcode 27.2, Android Studio mit SDK, OpenJDK 25, Node.js 26.
+
+> [!warning] Logik dreimal
+> Die Aufgabenlogik entsteht in TypeScript, Kotlin und Swift. Die gemeinsamen Testfälle sorgen dafür, dass alle Apps gleich rechnen.
+
+> [!note] Noch kein Code
+> Die Projekte selbst (Vite-Projekt, Android-Studio-Projekt, Xcode-Projekt) sind noch nicht angelegt.
+
 ## Offene Fragen
 
 > [!question] Technik
-> - Eine gemeinsame Codebasis (z. B. Flutter, React Native/Expo oder Kotlin/Compose Multiplatform) oder native Apps je Plattform?
-> - Für watchOS braucht es in jedem Fall eine native SwiftUI-App.
+> - Welche Mindestversionen? Vorschlag: iOS/iPadOS 18, watchOS 11, Android 8 (API 26). Ältere Schul-iPads und günstige Android-Tablets sollen damit noch laufen.
+> - Wo wird die Web-App gehostet (z. B. GitHub Pages, Netlify oder eigener Server)?
 
 > [!question] Inhalte und Umfang
 > - Welche Themen der 1. Klasse kommen zuerst (Zahlen bis 10 oder 20, Plus und Minus, Formen, Mengen)?
@@ -60,6 +76,9 @@ Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule
 ## Nächste Schritte
 
 - [ ] Namen prüfen (App Store, Google Play, Markenregister, Domain)
-- [ ] Technik festlegen
+- [x] Technik festlegen
+- [ ] Mindestversionen festlegen
+- [ ] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
+- [ ] JSON Schema für Inhalte und Testfälle entwerfen
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben
 - [ ] Maskottchen und Farben in `shared/design/` entwerfen

@@ -2,5 +2,4 @@
 
 Web-Version von [[README|Rechenmaus]] für Desktop und mobile Browser.
 
-> [!question] Technik noch offen
-> Siehe „Offene Fragen“ in [[Dokumentation]].
+**Technik:** TypeScript, React, Vite, PWA (offline nutzbar), IndexedDB, Vitest, Playwright. Details in [[Technologie]].
