@@ -15,4 +15,4 @@ Mathe-App für die Grundschule, zuerst für die 1. Klasse (Mäuseklasse).
 | `shared/design/` | Farben, Schriften, Maskottchen, Icons |
 | `docs/` | Konzepte und Hintergrundtexte |
 
-Arbeitsfortschritt: siehe [[Rechenmaus/Dokumentation|Dokumentation]].
+Arbeitsfortschritt: siehe [[Dokumentation]].

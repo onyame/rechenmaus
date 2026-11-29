@@ -9,7 +9,7 @@ tags:
 
 # Rechenmaus – Dokumentation
 
-Arbeitsprotokoll für [[Rechenmaus/README|Rechenmaus]]: eine Mathe-App für die Grundschule, die mit der 1. Klasse (Mäuseklasse) beginnt.
+Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule, die mit der 1. Klasse (Mäuseklasse) beginnt.
 
 > [!info] Plattformen
 > Web (Desktop und mobil), Android, iOS (iPhone und iPad), watchOS.
@@ -22,7 +22,7 @@ Arbeitsprotokoll für [[Rechenmaus/README|Rechenmaus]]: eine Mathe-App für die 
   - `apps/web/`, `apps/android/` und `apps/apple/` (iOS und watchOS) für die Apps
   - `shared/inhalte/` für Aufgaben, `shared/design/` für das Erscheinungsbild
   - `docs/` für Konzepte
-- [[Rechenmaus/CLAUDE|CLAUDE.md]] mit den Regeln für diese Dokumentation angelegt.
+- [[CLAUDE|CLAUDE.md]] mit den Regeln für diese Dokumentation angelegt.
 - `.gitignore`, `.editorconfig` und Git-Repository angelegt.
 
 > [!warning] Projekt liegt im Obsidian-Vault
@@ -30,6 +30,17 @@ Arbeitsprotokoll für [[Rechenmaus/README|Rechenmaus]]: eine Mathe-App für die 
 
 > [!note] Struktur noch ohne Technik
 > Die Ordner enthalten bisher nur Beschreibungen. Sie werden befüllt, sobald die Technik feststeht.
+
+## Schritt 2 – Projekt aus dem Vault verschoben (2026-11-29)
+
+- Projekt von `~/Documents/Andreas' Vault/Rechenmaus` nach `~/Development/Rechenmaus` auf dem Mac mini verschoben. Die Git-Historie ist erhalten.
+- Wikilinks angepasst: Sie zeigen jetzt ohne Pfad auf die Dateien im Projekt, z. B. `[[Dokumentation]]` statt `[[Rechenmaus/Dokumentation|Dokumentation]]`.
+
+> [!tip] Warnung aus Schritt 1 erledigt
+> Build-Ordner wie `node_modules/` liegen jetzt nicht mehr im Vault und machen Obsidian nicht langsam.
+
+> [!info] In Obsidian öffnen
+> Der Ordner `~/Development/Rechenmaus` lässt sich bei Bedarf als eigener Vault öffnen (*Ordner als Vault öffnen*). Die Wikilinks funktionieren dort.
 
 ## Offene Fragen
 
