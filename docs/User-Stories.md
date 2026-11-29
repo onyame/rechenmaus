@@ -54,6 +54,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 | [[#US-008 – Fortschritt im Obsidian-Dashboard sehen (Eltern)\|US-008]] | Fortschritt im Obsidian-Dashboard sehen | Eltern | Soll | Entwurf |
 | [[#US-009 – Klassenübersicht im Obsidian-Dashboard\|US-009]] | Klassenübersicht im Obsidian-Dashboard | Lehrkraft | Kann | Entwurf |
 | [[#US-010 – Eigene Erfolge im Obsidian-Dashboard sehen\|US-010]] | Eigene Erfolge im Obsidian-Dashboard sehen | Kind | Kann | Entwurf |
+| [[#US-011 – Name und Klasse beim ersten Start angeben\|US-011]] | Name und Klasse beim ersten Start angeben | Kind | Muss | In Arbeit |
 
 ## Stories
 
@@ -195,6 +196,28 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 
 **Akzeptanzkriterien**
 - [ ] Eine Seite für Kinder zeigt Erfolge mit Bildern und wenig Text.
+
+### US-011 – Name und Klasse beim ersten Start angeben
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Muss | In Arbeit | Web, Android, iOS, watchOS |
+
+**Als** Kind **möchte ich** beim ersten Start meinen Namen und meine Klasse angeben, **damit** die App mich ab da mit meinem Namen anspricht und passende Aufgaben zeigt.
+
+**Akzeptanzkriterien**
+- [x] Beim ersten Start fragt die App „Wie heißt du?“ und „In welche Klasse gehst du?“ (1 bis 4).
+- [x] „Los geht's!“ geht erst, wenn ein Name eingegeben und eine Klasse gewählt ist. Der Name hat höchstens 20 Zeichen.
+- [x] Die Angaben werden als `Kinder/<id>/Profil.md` gespeichert (Format in [[Datenspeicherung]]).
+- [x] Bei jedem weiteren Start wird nicht mehr gefragt. Die App begrüßt das Kind mit „Hallo <Name>!“.
+- [x] Web, Android und iOS erzeugen genau dieselbe Datei (gemeinsame Testfälle in `shared/inhalte/testfaelle/profil.json`).
+- [ ] Die Apple Watch übernimmt Name und Klasse vom iPhone.
+- [ ] Name und Klasse lassen sich später ändern.
+- [ ] Die Fragen werden vorgelesen (siehe [[#US-003 – Ohne Lesen bedienen|US-003]]).
+
+> [!question] Offen
+> - Sollen mehrere Kinder dasselbe Gerät nutzen können, z. B. Geschwister? Bisher gibt es ein Profil pro Gerät.
+> - Es gibt Inhalte bisher nur für die 1. Klasse. Was sehen Kinder der Klassen 2 bis 4?
 
 ## Ideen und offene Punkte
 

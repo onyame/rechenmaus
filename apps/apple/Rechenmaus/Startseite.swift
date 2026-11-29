@@ -2,13 +2,14 @@ import RechenmausKern
 import SwiftUI
 
 struct Startseite: View {
+    let profil: Profil
     private let aufgabe = Aufgabe(a: 3, b: 4, rechenart: .plus)
     private let antworten = [6, 7, 8]
     @State private var rueckmeldung = ""
 
     var body: some View {
         VStack(spacing: 24) {
-            Text("🐭 Rechenmaus")
+            Text("🐭 Hallo \(profil.anzeigename)!")
                 .font(.largeTitle)
             Text(aufgabe.text)
                 .font(.system(size: 64, weight: .bold, design: .rounded))
@@ -32,5 +33,5 @@ struct Startseite: View {
 }
 
 #Preview {
-    Startseite()
+    Startseite(profil: Profil(eingabe: "Mia", jahrgangsstufe: 1, erstellt: "2026-11-29"))
 }

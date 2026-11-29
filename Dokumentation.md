@@ -134,6 +134,41 @@ Geprüft:
 > [!note] Bis dahin
 > Das Profil speichert einen frei wählbaren `anzeigename`. Das kann auch ein Spitzname sein. So bleibt die Datenschutzfrage offen, ohne die Umsetzung zu blockieren.
 
+## Schritt 8 – Name und Klasse beim ersten Start (2026-11-29)
+
+- Neue User Story [[User-Stories#US-011 – Name und Klasse beim ersten Start angeben|US-011]] (Muss): Beim ersten Start gibt das Kind einen Namen und die Jahrgangsstufe (1 bis 4) an. Ab da spricht die App es mit dem Namen an.
+- Umgesetzt in **Web, Android und iOS**:
+  - Anmeldeseite mit „✏️ Wie heißt du?“ (höchstens 20 Zeichen), „🎒 In welche Klasse gehst du?“ (vier große Knöpfe) und „Los geht's! ▶️“
+  - Profil wird als `Kinder/<id>/Profil.md` gespeichert und beim nächsten Start gelesen. Die Startseite zeigt „Hallo <Name>!“.
+  - Profil-Logik je Plattform: `apps/web/src/kern/profil.ts` und `speicher.ts`, `apps/android/.../kern/Profil.kt` und `Speicher.kt`, `apps/apple/RechenmausKern/.../Profil.swift` und `Speicher.swift`
+- Erste gemeinsame Testfälle: `shared/inhalte/testfaelle/profil.json` mit 7 Namen (u. a. Umlaute, Leerzeichen, Anführungszeichen, Emoji). Alle drei Plattformen prüfen, dass sie dieselbe ID und genau dieselbe Markdown-Datei erzeugen und sie wieder lesen können.
+- [[Datenspeicherung]]: Profil-Format angepasst (`jahrgangsstufe` statt `klasse`, Texte in Anführungszeichen, `einstellungen` erst später).
+
+Speicherorte:
+
+| Plattform | Ort |
+|---|---|
+| Web | Origin Private File System des Browsers |
+| Android | App-Ordner auf dem Gerät (`getExternalFilesDir`) |
+| iOS | Dokumente-Ordner, in der Dateien-App unter „Auf meinem iPhone/iPad → Rechenmaus“ sichtbar |
+
+Geprüft:
+
+| Plattform | Build | Tests |
+|---|---|---|
+| Web | ✅ | ✅ 10 Tests |
+| Android | ✅ | ✅ 5 Tests |
+| Apple | ✅ iOS mit eingebetteter Watch-App | ✅ 5 Tests |
+
+> [!warning] Oberflächen nicht ausprobiert
+> Geprüft sind Build, Logik und Speichern. Die Anmeldeseiten selbst wurden noch nicht im Browser, Emulator oder Simulator angeklickt: Playwright und die iOS-Simulatoren sind auf dem Mac mini nicht installiert.
+
+> [!info] Android-Speicherort vorläufig
+> Der Ordner `Android/data/de.rechenmaus/files` ist für Obsidian nicht direkt erreichbar. Laut [[Datenspeicherung]] wählen Eltern später einen Ordner über das Storage Access Framework.
+
+> [!note] Apple Watch
+> Die Watch-App fragt nicht selbst nach dem Namen, denn Tippen auf der Uhr ist für Kinder zu mühsam. Sie soll Name und Klasse vom iPhone übernehmen. Das kommt später.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -143,7 +178,8 @@ Geprüft:
 
 > [!question] Inhalte und Umfang
 > - Welche Themen der 1. Klasse kommen zuerst (Zahlen bis 10 oder 20, Plus und Minus, Formen, Mengen)?
-> - Kommen später Klasse 2 bis 4 dazu?
+> - Kommen später Klasse 2 bis 4 dazu? Die Klasse kann schon gewählt werden, Inhalte gibt es aber nur für die 1. Klasse.
+> - Sollen mehrere Kinder ein Gerät nutzen können (z. B. Geschwister)?
 
 > [!question] Recht
 > - Ist „Rechenmaus“ als Name in den App-Stores und als Marke noch frei (DPMA, EUIPO)?
@@ -170,6 +206,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten
 - [ ] App-IDs und Signatur festlegen
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
+- [ ] Anmeldeseiten im Browser, Emulator und Simulator ausprobieren
+- [ ] Name und Klasse ändern können, Watch übernimmt das Profil vom iPhone (US-011)
 - [ ] JSON Schema für Inhalte und Testfälle entwerfen
 - [ ] Markdown-Format aus [[Datenspeicherung]] prüfen und in allen Apps umsetzen (US-006)
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben

@@ -59,13 +59,10 @@ Die **Frontmatter ist die Datenquelle**: Die Apps lesen und schreiben nur sie. D
 typ: kind
 format_version: 1
 id: mia
-anzeigename: Mia
-klasse: 1
-klassenname: Mäuseklasse
+anzeigename: "Mia"
+jahrgangsstufe: 1
+klassenname: "Mäuseklasse"
 erstellt: 2026-11-29
-einstellungen:
-  ton: true
-  vorlesen: true
 tags:
   - rechenmaus/kind
 ---
@@ -74,6 +71,14 @@ tags:
 
 Mia ist in der Mäuseklasse (1. Klasse).
 ````
+
+- **`anzeigename`**: der Name, den das Kind beim ersten Start eingibt. Er steht immer in Anführungszeichen, damit Zeichen wie `:` oder `"` die Frontmatter nicht stören.
+- **`id`**: wird aus dem Namen erzeugt und ist der Ordnername, nur Kleinbuchstaben, Ziffern und `-` (z. B. „Özlem“ → `oezlem`, „Lena Sophie“ → `lena-sophie`). Ohne verwertbare Buchstaben heißt der Ordner `kind`.
+- **`jahrgangsstufe`**: 1 bis 4. **`klassenname`** gibt es nur für die 1. Klasse („Mäuseklasse“).
+- Die genaue Ausgabe ist in `shared/inhalte/testfaelle/profil.json` festgelegt. Alle Apps prüfen sich dagegen.
+
+> [!note] Einstellungen folgen später
+> Einstellungen wie Ton oder Vorlesen kommen als eigener Block `einstellungen:` in das Profil, sobald es sie gibt.
 
 ### Übungseinheit (`Kinder/<id>/Einheiten/<datum>-<uhrzeit>-<gerät>.md`)
 

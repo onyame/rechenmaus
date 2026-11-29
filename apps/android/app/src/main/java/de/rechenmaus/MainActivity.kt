@@ -29,18 +29,32 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.Aufgabe
+import de.rechenmaus.kern.Profil
 import de.rechenmaus.kern.Rechenart
+import de.rechenmaus.kern.Speicher
 
-private val Kaese = Color(0xFFF4A261)
+internal val Kaese = Color(0xFFF4A261)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val speicher = Speicher(getExternalFilesDir(null) ?: filesDir)
         setContent {
             MaterialTheme {
                 Scaffold { innen ->
-                    Startseite(Modifier.fillMaxSize().padding(innen))
+                    var profil by remember { mutableStateOf(speicher.profilLaden()) }
+                    val modifier = Modifier.fillMaxSize().padding(innen)
+                    when (val p = profil) {
+                        null -> Anmeldung(
+                            fertig = { neu ->
+                                speicher.profilSpeichern(neu)
+                                profil = neu
+                            },
+                            modifier = modifier,
+                        )
+                        else -> Startseite(p, modifier)
+                    }
                 }
             }
         }
@@ -48,7 +62,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Startseite(modifier: Modifier = Modifier) {
+fun Startseite(profil: Profil, modifier: Modifier = Modifier) {
     val aufgabe = Aufgabe(3, 4, Rechenart.PLUS)
     var rueckmeldung by remember { mutableStateOf("") }
 
@@ -57,7 +71,7 @@ fun Startseite(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("🐭 Rechenmaus", fontSize = 32.sp)
+        Text("🐭 Hallo ${profil.anzeigename}!", fontSize = 32.sp)
         Text("${aufgabe.a} + ${aufgabe.b} = ?", fontSize = 56.sp, fontWeight = FontWeight.Bold)
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
             listOf(6, 7, 8).forEach { antwort ->
@@ -80,5 +94,5 @@ fun Startseite(modifier: Modifier = Modifier) {
 @Preview(showBackground = true)
 @Composable
 private fun StartseitePreview() {
-    MaterialTheme { Startseite() }
+    MaterialTheme { Startseite(Profil.erstellen("Mia", 1, "2026-11-29")) }
 }
