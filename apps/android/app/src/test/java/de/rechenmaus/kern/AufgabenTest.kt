@@ -56,6 +56,18 @@ class AufgabenTest {
     }
 
     @Test
+    fun eingabeAufDemZahlenfeld() {
+        assertEquals(2, maxStellen(10))
+        assertEquals(4, maxStellen(1000))
+        assertEquals("12", zifferAnhaengen("1", 2, 20))
+        assertEquals("12", zifferAnhaengen("12", 3, 20))
+        assertEquals("9999", zifferAnhaengen("999", 9, 1000))
+        assertEquals("0", zifferAnhaengen("", 0, 10))
+        assertEquals("7", zifferAnhaengen("0", 7, 10))
+        assertEquals("0", zifferAnhaengen("0", 0, 10))
+    }
+
+    @Test
     fun mischtNurDieGewaehltenRechenarten() {
         assertEquals(listOf(Rechenart.PLUS, Rechenart.GETEILT), sortiereRechenarten(listOf(Rechenart.GETEILT, Rechenart.PLUS)))
         assertEquals("Plus", rechenartenText(listOf(Rechenart.PLUS)))

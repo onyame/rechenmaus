@@ -4,6 +4,7 @@ import SwiftUI
 struct Ueben: View {
     let rechenarten: [Rechenart]
     let zahlenraum: Int
+    let antwortart: Antwortart
     let zurueck: () -> Void
 
     @State private var aufgabe: Aufgabe
@@ -11,10 +12,12 @@ struct Ueben: View {
     @State private var rueckmeldung = ""
     @State private var geloest = false
     @State private var kaese = 0
+    @State private var eingabe = ""
 
-    init(rechenarten: [Rechenart], zahlenraum: Int, zurueck: @escaping () -> Void) {
+    init(rechenarten: [Rechenart], zahlenraum: Int, antwortart: Antwortart, zurueck: @escaping () -> Void) {
         self.rechenarten = rechenarten
         self.zahlenraum = zahlenraum
+        self.antwortart = antwortart
         self.zurueck = zurueck
         let aufgabe = Aufgabe.erzeugen(aus: rechenarten, bis: zahlenraum)
         _aufgabe = State(initialValue: aufgabe)
@@ -29,11 +32,15 @@ struct Ueben: View {
                 Pille(text: "🧀 \(kaese)")
             }
             Spacer()
-            VStack(spacing: 24) {
+            VStack(spacing: antwortart == .eingabe ? 14 : 24) {
                 Aufgabentext(text: aufgabe.text)
-                HStack(spacing: 14) {
-                    ForEach(antworten, id: \.self) { antwort in
-                        Antwortknopf(antwort: antwort) { waehle(antwort) }
+                if antwortart == .eingabe {
+                    Zahlenfeld(eingabe: $eingabe, zahlenraum: zahlenraum) { waehle(Int(eingabe) ?? -1) }
+                } else {
+                    HStack(spacing: 14) {
+                        ForEach(antworten, id: \.self) { antwort in
+                            Antwortknopf(antwort: antwort) { waehle(antwort) }
+                        }
                     }
                 }
                 Text(rueckmeldung)
@@ -60,6 +67,7 @@ struct Ueben: View {
             geloest = true
         } else {
             rueckmeldung = "Versuch es noch mal!"
+            eingabe = ""
         }
     }
 
@@ -67,10 +75,11 @@ struct Ueben: View {
         aufgabe = Aufgabe.erzeugen(aus: rechenarten, bis: zahlenraum)
         antworten = aufgabe.antwortmoeglichkeiten(bis: zahlenraum)
         rueckmeldung = ""
+        eingabe = ""
         geloest = false
     }
 }
 
 #Preview {
-    Ueben(rechenarten: [.mal, .geteilt], zahlenraum: 100) {}
+    Ueben(rechenarten: [.mal, .geteilt], zahlenraum: 100, antwortart: .eingabe) {}
 }

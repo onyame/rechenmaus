@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import testfaelle from '../../../../shared/inhalte/testfaelle/test.json'
-import type { Rechenart, Zahlenraum } from './aufgaben'
+import { ANTWORTARTEN, type Antwortart, type Rechenart, type Zahlenraum } from './aufgaben'
 import { minutenText, zeitstempel } from './markdown'
 import { ANZAHLEN, testAlsMarkdown, testDateiname, ZEITEN_MINUTEN, zusammenfassen, zusammenfassungAusMarkdown, type Plattform, type Testergebnis } from './test'
 
@@ -13,6 +13,7 @@ function ausEingabe(e: Fall['eingabe']): Testergebnis {
     beginn: e.beginn,
     rechenarten: e.rechenarten as Rechenart[],
     zahlenraum: e.zahlenraum as Zahlenraum,
+    antwortart: e.antwortart as Antwortart,
     zeitSekunden: e.zeit_sekunden,
     dauerSekunden: e.dauer_sekunden,
     plattform: e.plattform as Plattform,
@@ -29,6 +30,7 @@ function erwartet(z: Fall['zusammenfassung']) {
     beginn: z.beginn,
     rechenarten: z.rechenarten,
     zahlenraum: z.zahlenraum,
+    antwortart: z.antwortart,
     aufgaben: z.aufgaben,
     richtig: z.richtig,
     falsch: z.falsch,
@@ -42,6 +44,7 @@ describe('test (gemeinsame Testfälle)', () => {
   it('bietet dieselben Anzahlen und Zeiten an', () => {
     expect([...ANZAHLEN]).toEqual(testfaelle.anzahlen)
     expect([...ZEITEN_MINUTEN]).toEqual(testfaelle.zeiten_minuten)
+    expect([...ANTWORTARTEN]).toEqual(testfaelle.antwortarten)
   })
 
   for (const fall of testfaelle.faelle) {

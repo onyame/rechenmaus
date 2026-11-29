@@ -43,7 +43,7 @@ fun Auswertung(test: Testergebnis, fertig: () -> Unit, modifier: Modifier = Modi
             Text("⏰ ${z.offen} offen", color = Farben.Offen, fontWeight = FontWeight.Bold)
         }
         Text(
-            "${rechenartenText(test.rechenarten)} bis ${test.zahlenraum} · ⏱️ ${minutenText(test.dauerSekunden)} von ${minutenText(test.zeitSekunden)} Minuten",
+            "${rechenartenText(test.rechenarten)} bis ${test.zahlenraum} · ${test.antwortart.text} · ⏱️ ${minutenText(test.dauerSekunden)} von ${minutenText(test.zeitSekunden)} Minuten",
             color = Farben.Lavendel,
             fontSize = 14.sp,
         )

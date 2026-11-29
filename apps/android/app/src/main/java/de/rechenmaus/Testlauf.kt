@@ -26,6 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Aufgabe
 import de.rechenmaus.kern.Eintrag
 import de.rechenmaus.kern.Profil
@@ -40,6 +41,7 @@ fun Testlauf(
     profil: Profil,
     rechenarten: List<Rechenart>,
     zahlenraum: Int,
+    antwortart: Antwortart,
     anzahl: Int,
     minuten: Int,
     fertig: (Testergebnis) -> Unit,
@@ -56,6 +58,7 @@ fun Testlauf(
     var aufgabeSeit by remember { mutableLongStateOf(startMs) }
     var restSekunden by remember { mutableIntStateOf(zeitSekunden) }
     var beendet by remember { mutableStateOf(false) }
+    var eingabe by remember { mutableStateOf("") }
 
     fun beenden() {
         if (beendet) return
@@ -64,7 +67,7 @@ fun Testlauf(
         val offen = aufgaben.drop(eintraege.size).map { (aufgabe, _) -> Eintrag(aufgabe) }
         fertig(
             Testergebnis(
-                profil.id, profil.anzeigename, beginn, rechenarten, zahlenraum, zeitSekunden, dauer,
+                profil.id, profil.anzeigename, beginn, rechenarten, zahlenraum, antwortart, zeitSekunden, dauer,
                 Testergebnis.PLATTFORM, eintraege.toList() + offen,
             )
         )
@@ -82,6 +85,14 @@ fun Testlauf(
     if (nr >= anzahl) return
     val (aufgabe, antworten) = aufgaben[nr]
 
+    fun waehle(antwort: Int) {
+        val jetzt = System.currentTimeMillis()
+        eintraege.add(Eintrag(aufgabe, antwort, ((jetzt - aufgabeSeit + 500) / 1000).toInt()))
+        aufgabeSeit = jetzt
+        eingabe = ""
+        if (eintraege.size == anzahl) beenden()
+    }
+
     Column(modifier = modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -94,18 +105,15 @@ fun Testlauf(
         }
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(if (antwortart == Antwortart.EINGABE) 14.dp else 24.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Aufgabentext(aufgabe.text)
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                antworten.forEach { antwort ->
-                    Antwortknopf(antwort) {
-                        val jetzt = System.currentTimeMillis()
-                        eintraege.add(Eintrag(aufgabe, antwort, ((jetzt - aufgabeSeit + 500) / 1000).toInt()))
-                        aufgabeSeit = jetzt
-                        if (eintraege.size == anzahl) beenden()
-                    }
+            if (antwortart == Antwortart.EINGABE) {
+                Zahlenfeld(eingabe, { eingabe = it }, { waehle(eingabe.toInt()) }, zahlenraum)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    antworten.forEach { antwort -> Antwortknopf(antwort) { waehle(antwort) } }
                 }
             }
         }

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NAME, RECHENARTEN, sortiereRechenarten, ZAHLENRAEUME, ZEICHEN, zahlenraumFuer, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { ANTWORTARTEN, NAME, RECHENARTEN, sortiereRechenarten, ZAHLENRAEUME, ZEICHEN, zahlenraumFuer, type Antwortart, type Rechenart, type Zahlenraum } from './kern/aufgaben'
 import type { Profil } from './kern/profil'
 import { ANZAHLEN, ZEITEN_MINUTEN } from './kern/test'
 
@@ -9,6 +9,7 @@ export interface Einstellung {
   modus: Modus
   rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
+  antwortart: Antwortart
   anzahl: number
   minuten: number
 }
@@ -41,18 +42,27 @@ function Wahl<T extends string | number>({
   )
 }
 
-export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (einstellung: Einstellung) => void; meineTests: () => void }) {
-  const [modus, setModus] = useState<Modus>('ueben')
-  const [rechenarten, setRechenarten] = useState<Rechenart[]>(['plus'])
+interface Props {
+  profil: Profil
+  /** zuletzt gewählte Einstellung; beim ersten Mal Vorauswahl nach Jahrgang */
+  letzte?: Einstellung
+  los: (einstellung: Einstellung) => void
+  meineTests: () => void
+}
+
+export function Auswahl({ profil, letzte, los, meineTests }: Props) {
+  const [modus, setModus] = useState<Modus>(letzte?.modus ?? 'ueben')
+  const [rechenarten, setRechenarten] = useState<Rechenart[]>(letzte?.rechenarten ?? ['plus'])
 
   // Mehrfachauswahl: an- und abwählen, mindestens eine Rechenart bleibt gewählt
   function umschalten(r: Rechenart) {
     if (!rechenarten.includes(r)) setRechenarten(sortiereRechenarten([...rechenarten, r]))
     else if (rechenarten.length > 1) setRechenarten(rechenarten.filter((x) => x !== r))
   }
-  const [zahlenraum, setZahlenraum] = useState<Zahlenraum>(zahlenraumFuer(profil.jahrgangsstufe))
-  const [anzahl, setAnzahl] = useState(10)
-  const [minuten, setMinuten] = useState(5)
+  const [zahlenraum, setZahlenraum] = useState<Zahlenraum>(letzte?.zahlenraum ?? zahlenraumFuer(profil.jahrgangsstufe))
+  const [antwortart, setAntwortart] = useState<Antwortart>(letzte?.antwortart ?? 'auswahl')
+  const [anzahl, setAnzahl] = useState(letzte?.anzahl ?? 10)
+  const [minuten, setMinuten] = useState(letzte?.minuten ?? 5)
 
   return (
     <main className="anmeldung">
@@ -76,6 +86,15 @@ export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (ein
 
       <p className="frage">🔢 Bis zu welcher Zahl?</p>
       <Wahl werte={ZAHLENRAEUME} gewaehlt={zahlenraum} waehle={setZahlenraum} oben={String} unten={() => 'bis'} />
+
+      <p className="frage">✍️ Wie möchtest du antworten?</p>
+      <Wahl
+        werte={ANTWORTARTEN}
+        gewaehlt={antwortart}
+        waehle={setAntwortart}
+        oben={(a) => (a === 'auswahl' ? '👆' : '🔢')}
+        unten={(a) => (a === 'auswahl' ? 'Auswählen' : 'Eintippen')}
+      />
       </section>
 
       {modus === 'test' && (
@@ -87,7 +106,7 @@ export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (ein
         </section>
       )}
 
-      <button className="los" onClick={() => los({ modus, rechenarten, zahlenraum, anzahl, minuten })}>
+      <button className="los" onClick={() => los({ modus, rechenarten, zahlenraum, antwortart, anzahl, minuten })}>
         Los geht's! ▶️
       </button>
       <button className="nebenknopf" onClick={meineTests}>

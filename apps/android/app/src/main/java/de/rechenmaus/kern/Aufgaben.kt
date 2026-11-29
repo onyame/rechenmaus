@@ -93,6 +93,21 @@ fun rechenartenText(rechenarten: Collection<Rechenart>): String {
     return if (namen.size == 1) namen[0] else namen.dropLast(1).joinToString(", ") + " und " + namen.last()
 }
 
+/** Wie das Kind antwortet: aus drei Antworten auswählen oder auf dem Zahlenfeld eintippen. */
+enum class Antwortart(val id: String, val text: String) {
+    AUSWAHL("auswahl", "aus drei ausgewählt"),
+    EINGABE("eingabe", "eingetippt"),
+}
+
+/** Höchstzahl der Ziffern bei der Eingabe, z. B. 4 für den Zahlenraum bis 1000. */
+fun maxStellen(n: Int): Int = n.toString().length
+
+/** Hängt eine Ziffer an die Eingabe an: ohne führende Null und höchstens so lang wie der Zahlenraum. */
+fun zifferAnhaengen(eingabe: String, ziffer: Int, n: Int): String {
+    val neu = if (eingabe == "0") "$ziffer" else eingabe + ziffer
+    return if (neu.length <= maxStellen(n)) neu else eingabe
+}
+
 /** Vorgewählter Zahlenraum je Jahrgang. */
 fun zahlenraumFuer(stufe: Int): Int = when (stufe) {
     1 -> 20

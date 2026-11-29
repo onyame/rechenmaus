@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest'
 import testfaelle from '../../../../shared/inhalte/testfaelle/aufgaben.json'
 import {
   antwortmoeglichkeiten,
+  maxStellen,
+  zifferAnhaengen,
   erzeugeGemischteAufgabe,
   rechenartenText,
   sortiereRechenarten,
@@ -43,6 +45,22 @@ describe('aufgaben (gemeinsame Testfälle)', () => {
       expect(istGueltig({ a: fall.a, b: fall.b, rechenart: fall.rechenart as Rechenart }, fall.zahlenraum)).toBe(fall.gueltig)
     })
   }
+})
+
+describe('Eingabe auf dem Zahlenfeld', () => {
+  it('begrenzt die Stellen auf den Zahlenraum', () => {
+    expect(maxStellen(10)).toBe(2)
+    expect(maxStellen(1000)).toBe(4)
+    expect(zifferAnhaengen('1', 2, 20)).toBe('12')
+    expect(zifferAnhaengen('12', 3, 20)).toBe('12')
+    expect(zifferAnhaengen('999', 9, 1000)).toBe('9999')
+  })
+
+  it('schreibt keine führende Null', () => {
+    expect(zifferAnhaengen('', 0, 10)).toBe('0')
+    expect(zifferAnhaengen('0', 7, 10)).toBe('7')
+    expect(zifferAnhaengen('0', 0, 10)).toBe('0')
+  })
 })
 
 describe('mehrere Rechenarten', () => {

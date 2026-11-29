@@ -1,4 +1,4 @@
-import { ergebnis, istRichtig, RECHENARTEN, rechenartenText, sortiereRechenarten, ZEICHEN, ZAHLENRAEUME, type Aufgabe, type Rechenart, type Zahlenraum } from './aufgaben'
+import { ANTWORTARTEN, ergebnis, istRichtig, RECHENARTEN, rechenartenText, sortiereRechenarten, ZEICHEN, ZAHLENRAEUME, type Antwortart, type Aufgabe, type Rechenart, type Zahlenraum } from './aufgaben'
 import { frontmatter, minutenText, yamlText } from './markdown'
 import type { Profil } from './profil'
 
@@ -22,6 +22,7 @@ export interface Testergebnis {
   /** gewählte Rechenarten; jede Aufgabe hat ihre eigene */
   rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
+  antwortart: Antwortart
   zeitSekunden: number
   dauerSekunden: number
   plattform: Plattform
@@ -32,6 +33,7 @@ export interface Zusammenfassung {
   beginn: string
   rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
+  antwortart: Antwortart
   aufgaben: number
   richtig: number
   falsch: number
@@ -47,6 +49,8 @@ export function bewertung(eintrag: Eintrag): Bewertung {
   return istRichtig(eintrag.aufgabe, eintrag.antwort) ? 'richtig' : 'falsch'
 }
 
+export const ANTWORTART_TEXT: Record<Antwortart, string> = { auswahl: 'aus drei ausgewählt', eingabe: 'eingetippt' }
+
 export const BEWERTUNGSZEICHEN: Record<Bewertung, string> = { richtig: '✅', falsch: '❌', offen: '⏰' }
 
 export function zusammenfassen(test: Testergebnis): Zusammenfassung {
@@ -55,6 +59,7 @@ export function zusammenfassen(test: Testergebnis): Zusammenfassung {
     beginn: test.beginn,
     rechenarten: sortiereRechenarten(test.rechenarten),
     zahlenraum: test.zahlenraum,
+    antwortart: test.antwortart,
     aufgaben: test.eintraege.length,
     richtig: zaehle('richtig'),
     falsch: zaehle('falsch'),
@@ -64,8 +69,15 @@ export function zusammenfassen(test: Testergebnis): Zusammenfassung {
   }
 }
 
-export function neuerTest(profil: Profil, beginn: string, rechenarten: Rechenart[], zahlenraum: Zahlenraum, zeitSekunden: number): Testergebnis {
-  return { kindId: profil.id, anzeigename: profil.anzeigename, beginn, rechenarten, zahlenraum, zeitSekunden, dauerSekunden: 0, plattform: 'web', eintraege: [] }
+export function neuerTest(
+  profil: Profil,
+  beginn: string,
+  rechenarten: Rechenart[],
+  zahlenraum: Zahlenraum,
+  antwortart: Antwortart,
+  zeitSekunden: number,
+): Testergebnis {
+  return { kindId: profil.id, anzeigename: profil.anzeigename, beginn, rechenarten, zahlenraum, antwortart, zeitSekunden, dauerSekunden: 0, plattform: 'web', eintraege: [] }
 }
 
 /** z. B. `2026-11-29-101530-web.md` */
@@ -90,6 +102,7 @@ export function testAlsMarkdown(test: Testergebnis): string {
     `beginn: ${test.beginn}`,
     `rechenarten: [${z.rechenarten.join(', ')}]`,
     `zahlenraum: ${test.zahlenraum}`,
+    `antwortart: ${test.antwortart}`,
     `aufgaben: ${z.aufgaben}`,
     `richtig: ${z.richtig}`,
     `falsch: ${z.falsch}`,
@@ -106,6 +119,7 @@ export function testAlsMarkdown(test: Testergebnis): string {
     `${link} hat ${z.richtig} von ${z.aufgaben} Aufgaben richtig gelöst.`,
     '',
     `- **Aufgaben:** ${rechenartenText(z.rechenarten)} bis ${test.zahlenraum}`,
+    `- **Antworten:** ${ANTWORTART_TEXT[test.antwortart]}`,
     `- **Zeit:** ${minutenText(test.dauerSekunden)} von ${minutenText(test.zeitSekunden)} Minuten`,
     '',
     '| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |',
@@ -129,11 +143,14 @@ export function zusammenfassungAusMarkdown(markdown: string): Zusammenfassung | 
   const rechenarten = sortiereRechenarten(liste as Rechenart[])
   const zahlenraum = zahl('zahlenraum') as Zahlenraum
   const beginn = w.get('beginn')
-  if (!beginn || rechenarten.length === 0 || !ZAHLENRAEUME.includes(zahlenraum)) return undefined
+  // ältere Dateien ohne Antwortart: aus drei Antworten ausgewählt
+  const antwortart = (w.get('antwortart') ?? 'auswahl') as Antwortart
+  if (!beginn || rechenarten.length === 0 || !ZAHLENRAEUME.includes(zahlenraum) || !ANTWORTARTEN.includes(antwortart)) return undefined
   const z: Zusammenfassung = {
     beginn,
     rechenarten,
     zahlenraum,
+    antwortart,
     aufgaben: zahl('aufgaben'),
     richtig: zahl('richtig'),
     falsch: zahl('falsch'),

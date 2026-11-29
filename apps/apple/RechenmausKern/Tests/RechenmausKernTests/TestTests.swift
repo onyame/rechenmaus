@@ -17,6 +17,7 @@ private struct TestTestfaelle: Decodable {
         let beginn: String
         let rechenarten: [String]
         let zahlenraum: Int
+        let antwortart: String
         let zeit_sekunden: Int
         let dauer_sekunden: Int
         let plattform: String
@@ -27,6 +28,7 @@ private struct TestTestfaelle: Decodable {
         let beginn: String
         let rechenarten: [String]
         let zahlenraum: Int
+        let antwortart: String
         let aufgaben: Int
         let richtig: Int
         let falsch: Int
@@ -49,6 +51,7 @@ private struct TestTestfaelle: Decodable {
 
     let anzahlen: [Int]
     let zeiten_minuten: [Int]
+    let antwortarten: [String]
     let faelle: [Fall]
     let alt_v1: Alt
 }
@@ -64,6 +67,7 @@ private func arten(_ ids: [String]) throws -> [Rechenart] {
 private func testergebnis(_ e: TestTestfaelle.Eingabe) throws -> Testergebnis {
     Testergebnis(
         kindId: e.kind_id, anzeigename: e.anzeigename, beginn: e.beginn, rechenarten: try arten(e.rechenarten), zahlenraum: e.zahlenraum,
+        antwortart: try #require(Antwortart(rawValue: e.antwortart)),
         zeitSekunden: e.zeit_sekunden, dauerSekunden: e.dauer_sekunden, plattform: e.plattform,
         eintraege: try e.eintraege.map {
             Eintrag(aufgabe: Aufgabe(a: $0.a, b: $0.b, rechenart: try #require(Rechenart(rawValue: $0.rechenart))), antwort: $0.antwort, sekunden: $0.sekunden)
@@ -73,7 +77,8 @@ private func testergebnis(_ e: TestTestfaelle.Eingabe) throws -> Testergebnis {
 
 private func zusammenfassung(_ z: TestTestfaelle.Zusammen) throws -> Zusammenfassung {
     Zusammenfassung(
-        beginn: z.beginn, rechenarten: try arten(z.rechenarten), zahlenraum: z.zahlenraum, aufgaben: z.aufgaben,
+        beginn: z.beginn, rechenarten: try arten(z.rechenarten), zahlenraum: z.zahlenraum,
+        antwortart: try #require(Antwortart(rawValue: z.antwortart)), aufgaben: z.aufgaben,
         richtig: z.richtig, falsch: z.falsch, offen: z.offen, zeitSekunden: z.zeit_sekunden, dauerSekunden: z.dauer_sekunden
     )
 }
@@ -82,6 +87,7 @@ private func zusammenfassung(_ z: TestTestfaelle.Zusammen) throws -> Zusammenfas
     let t = try laden()
     #expect(Testoptionen.anzahlen == t.anzahlen)
     #expect(Testoptionen.zeitenMinuten == t.zeiten_minuten)
+    #expect(Antwortart.allCases.map(\.rawValue) == t.antwortarten)
 }
 
 @Test func gemeinsameTestfaelleFuerTests() throws {

@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.ANZAHLEN
+import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Profil
 import de.rechenmaus.kern.Rechenart
 import de.rechenmaus.kern.ZAHLENRAEUME
@@ -32,17 +33,26 @@ data class Einstellung(
     val modus: Modus,
     val rechenarten: List<Rechenart>,
     val zahlenraum: Int,
+    val antwortart: Antwortart,
     val anzahl: Int,
     val minuten: Int,
 )
 
 @Composable
-fun Auswahl(profil: Profil, los: (Einstellung) -> Unit, meineTests: () -> Unit, modifier: Modifier = Modifier) {
-    var modus by remember { mutableStateOf(Modus.UEBEN) }
-    var rechenarten by remember { mutableStateOf(listOf(Rechenart.PLUS)) }
-    var zahlenraum by remember { mutableIntStateOf(zahlenraumFuer(profil.jahrgangsstufe)) }
-    var anzahl by remember { mutableIntStateOf(10) }
-    var minuten by remember { mutableIntStateOf(5) }
+fun Auswahl(
+    profil: Profil,
+    /** zuletzt gewählte Einstellung; beim ersten Mal Vorauswahl nach Jahrgang */
+    letzte: Einstellung?,
+    los: (Einstellung) -> Unit,
+    meineTests: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    var modus by remember { mutableStateOf(letzte?.modus ?: Modus.UEBEN) }
+    var rechenarten by remember { mutableStateOf(letzte?.rechenarten ?: listOf(Rechenart.PLUS)) }
+    var zahlenraum by remember { mutableIntStateOf(letzte?.zahlenraum ?: zahlenraumFuer(profil.jahrgangsstufe)) }
+    var antwortart by remember { mutableStateOf(letzte?.antwortart ?: Antwortart.AUSWAHL) }
+    var anzahl by remember { mutableIntStateOf(letzte?.anzahl ?: 10) }
+    var minuten by remember { mutableIntStateOf(letzte?.minuten ?: 5) }
 
     Column(
         modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
@@ -73,6 +83,11 @@ fun Auswahl(profil: Profil, los: (Einstellung) -> Unit, meineTests: () -> Unit, 
             Wahlreihe {
                 ZAHLENRAEUME.forEach { n -> Wahlknopf("$n", "bis", n == zahlenraum, Modifier.weight(1f)) { zahlenraum = n } }
             }
+            Frage("✍️ Wie möchtest du antworten?")
+            Wahlreihe {
+                Wahlknopf("👆", "Auswählen", antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp)) { antwortart = Antwortart.AUSWAHL }
+                Wahlknopf("🔢", "Eintippen", antwortart == Antwortart.EINGABE, Modifier.width(96.dp)) { antwortart = Antwortart.EINGABE }
+            }
         }
         if (modus == Modus.TEST) {
             Karte {
@@ -86,7 +101,7 @@ fun Auswahl(profil: Profil, los: (Einstellung) -> Unit, meineTests: () -> Unit, 
                 }
             }
         }
-        Hauptknopf("Los geht's! ▶️") { los(Einstellung(modus, rechenarten, zahlenraum, anzahl, minuten)) }
+        Hauptknopf("Los geht's! ▶️") { los(Einstellung(modus, rechenarten, zahlenraum, antwortart, anzahl, minuten)) }
         Nebenknopf("📊 Meine Tests", meineTests)
     }
 }

@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Aufgabe
 import de.rechenmaus.kern.Rechenart
 import kotlinx.coroutines.delay
@@ -26,18 +27,38 @@ import kotlinx.coroutines.delay
 private const val PAUSE_NACH_RICHTIG_MS = 1200L
 
 @Composable
-fun Ueben(rechenarten: List<Rechenart>, zahlenraum: Int, zurueck: () -> Unit, modifier: Modifier = Modifier) {
+fun Ueben(
+    rechenarten: List<Rechenart>,
+    zahlenraum: Int,
+    antwortart: Antwortart,
+    zurueck: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     var aufgabe by remember { mutableStateOf(Aufgabe.erzeugenGemischt(rechenarten, zahlenraum)) }
     val antworten = remember(aufgabe) { aufgabe.antwortmoeglichkeiten(zahlenraum) }
     var rueckmeldung by remember { mutableStateOf("") }
     var geloest by remember { mutableStateOf(false) }
     var kaese by remember { mutableIntStateOf(0) }
+    var eingabe by remember { mutableStateOf("") }
+
+    fun antworten(antwort: Int) {
+        if (geloest) return
+        if (aufgabe.istRichtig(antwort)) {
+            rueckmeldung = "Super! 🧀"
+            kaese++
+            geloest = true
+        } else {
+            rueckmeldung = "Versuch es noch mal!"
+            eingabe = ""
+        }
+    }
 
     LaunchedEffect(geloest) {
         if (geloest) {
             delay(PAUSE_NACH_RICHTIG_MS)
             aufgabe = Aufgabe.erzeugenGemischt(rechenarten, zahlenraum)
             rueckmeldung = ""
+            eingabe = ""
             geloest = false
         }
     }
@@ -53,22 +74,15 @@ fun Ueben(rechenarten: List<Rechenart>, zahlenraum: Int, zurueck: () -> Unit, mo
         }
         Column(
             modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(24.dp, Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(if (antwortart == Antwortart.EINGABE) 14.dp else 24.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Aufgabentext(aufgabe.text)
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                antworten.forEach { antwort ->
-                    Antwortknopf(antwort) {
-                        if (geloest) return@Antwortknopf
-                        if (aufgabe.istRichtig(antwort)) {
-                            rueckmeldung = "Super! 🧀"
-                            kaese++
-                            geloest = true
-                        } else {
-                            rueckmeldung = "Versuch es noch mal!"
-                        }
-                    }
+            if (antwortart == Antwortart.EINGABE) {
+                Zahlenfeld(eingabe, { eingabe = it }, { antworten(eingabe.toInt()) }, zahlenraum)
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                    antworten.forEach { antwort -> Antwortknopf(antwort) { antworten(antwort) } }
                 }
             }
             Text(

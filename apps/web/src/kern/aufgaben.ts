@@ -125,6 +125,21 @@ export function antwortmoeglichkeiten(aufgabe: Aufgabe, n: Zahlenraum, zufall: Z
   return mischen([richtig, ...falsch], zufall)
 }
 
+/** Wie das Kind antwortet: aus drei Antworten auswählen oder auf dem Zahlenfeld eintippen. */
+export type Antwortart = 'auswahl' | 'eingabe'
+export const ANTWORTARTEN: readonly Antwortart[] = ['auswahl', 'eingabe']
+
+/** Höchstzahl der Ziffern bei der Eingabe, z. B. 4 für den Zahlenraum bis 1000. */
+export function maxStellen(n: Zahlenraum): number {
+  return String(n).length
+}
+
+/** Hängt eine Ziffer an die Eingabe an: ohne führende Null und höchstens so lang wie der Zahlenraum. */
+export function zifferAnhaengen(eingabe: string, ziffer: number, n: Zahlenraum): string {
+  const neu = eingabe === '0' ? String(ziffer) : eingabe + ziffer
+  return neu.length <= maxStellen(n) ? neu : eingabe
+}
+
 /** Vorgewählter Zahlenraum je Jahrgang. */
 export function zahlenraumFuer(stufe: Jahrgangsstufe): Zahlenraum {
   return stufe === 1 ? 20 : stufe === 2 ? 100 : 1000

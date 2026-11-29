@@ -18,6 +18,7 @@ type Seite =
 function App() {
   const [profil, setProfil] = useState<Profil | null>()
   const [seite, setSeite] = useState<Seite>({ art: 'auswahl' })
+  const [letzte, setLetzte] = useState<Einstellung>()
   const zurAuswahl = () => setSeite({ art: 'auswahl' })
 
   useEffect(() => {
@@ -39,15 +40,26 @@ function App() {
 
   switch (seite.art) {
     case 'auswahl':
-      return <Auswahl profil={profil} los={(einstellung) => setSeite({ art: 'laeuft', einstellung })} meineTests={() => setSeite({ art: 'meineTests' })} />
+      return (
+        <Auswahl
+          profil={profil}
+          letzte={letzte}
+          los={(einstellung) => {
+            setLetzte(einstellung)
+            setSeite({ art: 'laeuft', einstellung })
+          }}
+          meineTests={() => setSeite({ art: 'meineTests' })}
+        />
+      )
     case 'laeuft': {
       const e = seite.einstellung
-      if (e.modus === 'ueben') return <Ueben rechenarten={e.rechenarten} zahlenraum={e.zahlenraum} zurueck={zurAuswahl} />
+      if (e.modus === 'ueben') return <Ueben rechenarten={e.rechenarten} zahlenraum={e.zahlenraum} antwortart={e.antwortart} zurueck={zurAuswahl} />
       return (
         <Testlauf
           profil={profil}
           rechenarten={e.rechenarten}
           zahlenraum={e.zahlenraum}
+          antwortart={e.antwortart}
           anzahl={e.anzahl}
           minuten={e.minuten}
           abbrechen={zurAuswahl}

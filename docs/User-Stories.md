@@ -59,6 +59,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 | [[#US-013 – Üben ohne Zeitbegrenzung\|US-013]] | Üben ohne Zeitbegrenzung | Kind | Muss | In Arbeit |
 | [[#US-014 – Test mit Aufgabenzahl und Zeit\|US-014]] | Test mit Aufgabenzahl und Zeit | Kind | Muss | In Arbeit |
 | [[#US-015 – Testergebnisse speichern und auswerten\|US-015]] | Testergebnisse speichern und auswerten | Kind, Eltern | Muss | In Arbeit |
+| [[#US-016 – Ergebnis eintippen\|US-016]] | Ergebnis eintippen | Kind | Muss | In Arbeit |
 
 ## Stories
 
@@ -243,7 +244,6 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 - [ ] Die Übung wird als Einheit gespeichert ([[#US-006 – Übungen als Markdown speichern|US-006]]).
 
 > [!question] Offen
-> - Bei drei Antworten zur Auswahl lässt sich gerade im Zahlenraum bis 1000 leicht raten. Ab welchem Zahlenraum soll das Kind das Ergebnis selbst eintippen?
 
 ### US-013 – Üben ohne Zeitbegrenzung
 
@@ -290,6 +290,23 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 - [x] Web, Android und iOS speichern genau dieselbe Datei (gemeinsame Testfälle in `shared/inhalte/testfaelle/test.json`).
 - [ ] Einen alten Test antippen und seine Aufgabenliste sehen.
 - [ ] Entwicklung über die Zeit, z. B. als Diagramm.
+
+### US-016 – Ergebnis eintippen
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Muss | In Arbeit | Web, Android, iOS |
+
+**Als** Kind **möchte ich** das Ergebnis selbst eintippen können statt aus drei Antworten zu wählen, **damit** ich wirklich rechnen muss und nicht raten kann.
+
+**Akzeptanzkriterien**
+- [x] Auf der Auswahlseite wähle ich „👆 Auswählen“ oder „🔢 Eintippen“, vorgewählt ist Auswählen.
+- [x] Beim Eintippen gibt es ein großes Zahlenfeld mit 0–9, ⌫ und ✔.
+- [x] Die Eingabe ist auf die Stellen des Zahlenraums begrenzt, ohne führende Null.
+- [x] Geht im Übungs- und im Testmodus.
+- [x] Gespeicherte Tests enthalten die Antwortart (`antwortart`).
+- [x] Die Auswahlseite merkt sich die zuletzt gewählten Einstellungen.
+- [ ] Apple Watch: Eintippen (passt nur eingeschränkt auf das kleine Display).
 
 ## Ideen und offene Punkte
 

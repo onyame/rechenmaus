@@ -32,6 +32,7 @@ class TestTest {
             beginn = e.text("beginn"),
             rechenarten = e["rechenarten"]!!.jsonArray.map { Rechenart.ausId(it.jsonPrimitive.content) },
             zahlenraum = e.zahl("zahlenraum"),
+            antwortart = Antwortart.entries.first { it.id == e.text("antwortart") },
             zeitSekunden = e.zahl("zeit_sekunden"),
             dauerSekunden = e.zahl("dauer_sekunden"),
             plattform = e.text("plattform"),
@@ -42,7 +43,8 @@ class TestTest {
     }
 
     private fun erwartet(z: JsonObject) = Zusammenfassung(
-        z.text("beginn"), z["rechenarten"]!!.jsonArray.map { Rechenart.ausId(it.jsonPrimitive.content) }, z.zahl("zahlenraum"), z.zahl("aufgaben"),
+        z.text("beginn"), z["rechenarten"]!!.jsonArray.map { Rechenart.ausId(it.jsonPrimitive.content) }, z.zahl("zahlenraum"),
+        Antwortart.entries.first { it.id == z.text("antwortart") }, z.zahl("aufgaben"),
         z.zahl("richtig"), z.zahl("falsch"), z.zahl("offen"), z.zahl("zeit_sekunden"), z.zahl("dauer_sekunden"),
     )
 
@@ -52,6 +54,7 @@ class TestTest {
     fun bietetDieselbenAnzahlenUndZeitenAn() {
         assertEquals(testfaelle["anzahlen"]!!.jsonArray.map { it.jsonPrimitive.int }, ANZAHLEN)
         assertEquals(testfaelle["zeiten_minuten"]!!.jsonArray.map { it.jsonPrimitive.int }, ZEITEN_MINUTEN)
+        assertEquals(testfaelle["antwortarten"]!!.jsonArray.map { it.jsonPrimitive.content }, Antwortart.entries.map { it.id })
     }
 
     @Test

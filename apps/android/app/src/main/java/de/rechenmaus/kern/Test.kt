@@ -23,6 +23,7 @@ data class Zusammenfassung(
     val beginn: String,
     val rechenarten: List<Rechenart>,
     val zahlenraum: Int,
+    val antwortart: Antwortart,
     val aufgaben: Int,
     val richtig: Int,
     val falsch: Int,
@@ -46,6 +47,8 @@ data class Zusammenfassung(
                 beginn = w["beginn"] ?: return null,
                 rechenarten = sortiereRechenarten(arten),
                 zahlenraum = zahlenraum,
+                // ältere Dateien ohne Antwortart: aus drei Antworten ausgewählt
+                antwortart = Antwortart.entries.firstOrNull { it.id == (w["antwortart"] ?: "auswahl") } ?: return null,
                 aufgaben = zahl("aufgaben") ?: return null,
                 richtig = zahl("richtig") ?: return null,
                 falsch = zahl("falsch") ?: return null,
@@ -69,6 +72,7 @@ data class Testergebnis(
     /** gewählte Rechenarten; jede Aufgabe hat ihre eigene */
     val rechenarten: List<Rechenart>,
     val zahlenraum: Int,
+    val antwortart: Antwortart,
     val zeitSekunden: Int,
     val dauerSekunden: Int,
     val plattform: String,
@@ -78,7 +82,7 @@ data class Testergebnis(
         get() {
             fun zaehle(b: Bewertung) = eintraege.count { it.bewertung == b }
             return Zusammenfassung(
-                beginn, sortiereRechenarten(rechenarten), zahlenraum, eintraege.size,
+                beginn, sortiereRechenarten(rechenarten), zahlenraum, antwortart, eintraege.size,
                 zaehle(Bewertung.RICHTIG), zaehle(Bewertung.FALSCH), zaehle(Bewertung.OFFEN),
                 zeitSekunden, dauerSekunden,
             )
@@ -100,6 +104,7 @@ data class Testergebnis(
             "beginn: $beginn",
             "rechenarten: [${z.rechenarten.joinToString(", ") { it.id }}]",
             "zahlenraum: $zahlenraum",
+            "antwortart: ${antwortart.id}",
             "aufgaben: ${z.aufgaben}",
             "richtig: ${z.richtig}",
             "falsch: ${z.falsch}",
@@ -116,6 +121,7 @@ data class Testergebnis(
             "$link hat ${z.richtig} von ${z.aufgaben} Aufgaben richtig gelöst.",
             "",
             "- **Aufgaben:** ${rechenartenText(z.rechenarten)} bis $zahlenraum",
+            "- **Antworten:** ${antwortart.text}",
             "- **Zeit:** ${minutenText(dauerSekunden)} von ${minutenText(zeitSekunden)} Minuten",
             "",
             "| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |",

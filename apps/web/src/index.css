@@ -302,6 +302,71 @@ input:focus-visible {
   color: var(--falsch);
 }
 
+/* Zahlenfeld */
+
+.zahlenfeld {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: auto;
+}
+
+.eingabe {
+  min-width: 9rem;
+  padding: 0.25rem 1.25rem;
+  border: 4px solid var(--kaese);
+  border-radius: var(--ecken-knopf);
+  background: var(--karte);
+  color: var(--schullila);
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.tasten {
+  display: grid;
+  grid-template-columns: repeat(3, 5.5rem);
+  gap: 0.6rem;
+}
+
+.taste {
+  height: 4.5rem;
+  border: none;
+  border-radius: var(--ecken-knopf);
+  background: var(--kaese);
+  color: var(--schullila);
+  font-size: 2rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 var(--kaese-dunkel);
+}
+
+.taste:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.taste.loeschen {
+  background: var(--lavendel-hell);
+  box-shadow: 0 5px 0 var(--lavendel);
+}
+
+.taste.ok {
+  background: var(--richtig);
+  color: white;
+  box-shadow: 0 5px 0 #0f4d29;
+}
+
+.taste.ok:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ueben .zahlenfeld + .rueckmeldung {
+  margin-top: 0.75rem;
+}
+
 /* Auswertung und Übersicht */
 
 .kaesereihe {

@@ -39,6 +39,7 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
     public let beginn: String
     public let rechenarten: [Rechenart]
     public let zahlenraum: Int
+    public let antwortart: Antwortart
     public let aufgaben: Int
     public let richtig: Int
     public let falsch: Int
@@ -48,10 +49,11 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
 
     public var id: String { beginn }
 
-    public init(beginn: String, rechenarten: [Rechenart], zahlenraum: Int, aufgaben: Int, richtig: Int, falsch: Int, offen: Int, zeitSekunden: Int, dauerSekunden: Int) {
+    public init(beginn: String, rechenarten: [Rechenart], zahlenraum: Int, antwortart: Antwortart, aufgaben: Int, richtig: Int, falsch: Int, offen: Int, zeitSekunden: Int, dauerSekunden: Int) {
         self.beginn = beginn
         self.rechenarten = Rechenart.sortiert(rechenarten)
         self.zahlenraum = zahlenraum
+        self.antwortart = antwortart
         self.aufgaben = aufgaben
         self.richtig = richtig
         self.falsch = falsch
@@ -71,6 +73,8 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
         guard arten.count == ids.count, !arten.isEmpty,
               let beginn = w["beginn"],
               let zahlenraum = w["zahlenraum"].flatMap(Int.init), Zahlenraum.alle.contains(zahlenraum),
+              // ältere Dateien ohne Antwortart: aus drei Antworten ausgewählt
+              let antwortart = Antwortart(rawValue: w["antwortart"] ?? "auswahl"),
               let aufgaben = w["aufgaben"].flatMap(Int.init),
               let richtig = w["richtig"].flatMap(Int.init),
               let falsch = w["falsch"].flatMap(Int.init),
@@ -78,7 +82,7 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
               let zeit = w["zeit_sekunden"].flatMap(Int.init),
               let dauer = w["dauer_sekunden"].flatMap(Int.init)
         else { return nil }
-        self.init(beginn: beginn, rechenarten: arten, zahlenraum: zahlenraum, aufgaben: aufgaben, richtig: richtig, falsch: falsch, offen: offen, zeitSekunden: zeit, dauerSekunden: dauer)
+        self.init(beginn: beginn, rechenarten: arten, zahlenraum: zahlenraum, antwortart: antwortart, aufgaben: aufgaben, richtig: richtig, falsch: falsch, offen: offen, zeitSekunden: zeit, dauerSekunden: dauer)
     }
 
     /// z. B. `29.11.2026 um 10:15`
@@ -99,17 +103,19 @@ public struct Testergebnis: Sendable, Equatable {
     /// gewählte Rechenarten; jede Aufgabe hat ihre eigene
     public var rechenarten: [Rechenart]
     public var zahlenraum: Int
+    public var antwortart: Antwortart
     public var zeitSekunden: Int
     public var dauerSekunden: Int
     public var plattform: String
     public var eintraege: [Eintrag]
 
-    public init(kindId: String, anzeigename: String, beginn: String, rechenarten: [Rechenart], zahlenraum: Int, zeitSekunden: Int, dauerSekunden: Int, plattform: String, eintraege: [Eintrag]) {
+    public init(kindId: String, anzeigename: String, beginn: String, rechenarten: [Rechenart], zahlenraum: Int, antwortart: Antwortart, zeitSekunden: Int, dauerSekunden: Int, plattform: String, eintraege: [Eintrag]) {
         self.kindId = kindId
         self.anzeigename = anzeigename
         self.beginn = beginn
         self.rechenarten = rechenarten
         self.zahlenraum = zahlenraum
+        self.antwortart = antwortart
         self.zeitSekunden = zeitSekunden
         self.dauerSekunden = dauerSekunden
         self.plattform = plattform
@@ -119,7 +125,7 @@ public struct Testergebnis: Sendable, Equatable {
     public var zusammenfassung: Zusammenfassung {
         func zaehle(_ b: Bewertung) -> Int { eintraege.filter { $0.bewertung == b }.count }
         return Zusammenfassung(
-            beginn: beginn, rechenarten: rechenarten, zahlenraum: zahlenraum, aufgaben: eintraege.count,
+            beginn: beginn, rechenarten: rechenarten, zahlenraum: zahlenraum, antwortart: antwortart, aufgaben: eintraege.count,
             richtig: zaehle(.richtig), falsch: zaehle(.falsch), offen: zaehle(.offen),
             zeitSekunden: zeitSekunden, dauerSekunden: dauerSekunden
         )
@@ -143,6 +149,7 @@ public struct Testergebnis: Sendable, Equatable {
             "beginn: \(beginn)",
             "rechenarten: [\(z.rechenarten.map(\.rawValue).joined(separator: ", "))]",
             "zahlenraum: \(zahlenraum)",
+            "antwortart: \(antwortart.rawValue)",
             "aufgaben: \(z.aufgaben)",
             "richtig: \(z.richtig)",
             "falsch: \(z.falsch)",
@@ -159,6 +166,7 @@ public struct Testergebnis: Sendable, Equatable {
             "\(link) hat \(z.richtig) von \(z.aufgaben) Aufgaben richtig gelöst.",
             "",
             "- **Aufgaben:** \(Rechenart.text(z.rechenarten)) bis \(zahlenraum)",
+            "- **Antworten:** \(antwortart.text)",
             "- **Zeit:** \(Markdown.minutenText(dauerSekunden)) von \(Markdown.minutenText(zeitSekunden)) Minuten",
             "",
             "| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |",

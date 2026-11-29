@@ -92,6 +92,7 @@ kind: "[[Kinder/jo-jojo/Profil|Jo \"Jojo\"]]"
 beginn: 2026-12-01T08:05:09+01:00
 rechenarten: [mal, geteilt]
 zahlenraum: 100
+antwortart: eingabe
 aufgaben: 3
 richtig: 3
 falsch: 0
@@ -108,6 +109,7 @@ tags:
 [[Kinder/jo-jojo/Profil|Jo "Jojo"]] hat 3 von 3 Aufgaben richtig gelöst.
 
 - **Aufgaben:** Mal und Geteilt bis 100
+- **Antworten:** eingetippt
 - **Zeit:** 1:15 von 5:00 Minuten
 
 | Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |
@@ -118,6 +120,7 @@ tags:
 ````
 
 - **`rechenarten`:** die gewählten Rechenarten als Liste, immer in der Reihenfolge `plus`, `minus`, `mal`, `geteilt`. Jede Zeile der Tabelle zeigt die Rechenart ihrer Aufgabe.
+- **`antwortart`:** `auswahl` (aus drei Antworten ausgewählt) oder `eingabe` (auf dem Zahlenfeld eingetippt). Fehlt das Feld in älteren Dateien, gilt `auswahl`.
 - **`richtig`, `falsch`, `offen`:** Offen sind Aufgaben, die beim Ablauf der Zeit noch nicht beantwortet waren (⏰).
 - **`zeit_sekunden`** ist die vorgegebene Zeit, **`dauer_sekunden`** die gebrauchte (höchstens die vorgegebene).
 - **„Zeit (s)“** in der Tabelle ist die Zeit für die einzelne Aufgabe.

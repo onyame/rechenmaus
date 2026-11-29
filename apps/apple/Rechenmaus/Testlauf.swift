@@ -14,6 +14,7 @@ struct Testlauf: View {
     @State private var eintraege: [Eintrag] = []
     @State private var aufgabeSeit = Date.now
     @State private var beendet = false
+    @State private var eingabe = ""
 
     init(profil: Profil, einstellung: Einstellung, fertig: @escaping (Testergebnis) -> Void, abbrechen: @escaping () -> Void) {
         self.profil = profil
@@ -42,11 +43,17 @@ struct Testlauf: View {
                 Spacer()
                 if eintraege.count < aufgaben.count {
                     let aktuell = aufgaben[eintraege.count]
-                    VStack(spacing: 24) {
+                    VStack(spacing: einstellung.antwortart == .eingabe ? 14 : 24) {
                         Aufgabentext(text: aktuell.aufgabe.text)
-                        HStack(spacing: 14) {
-                            ForEach(aktuell.antworten, id: \.self) { antwort in
-                                Antwortknopf(antwort: antwort) { waehle(antwort, fuer: aktuell.aufgabe) }
+                        if einstellung.antwortart == .eingabe {
+                            Zahlenfeld(eingabe: $eingabe, zahlenraum: einstellung.zahlenraum) {
+                                waehle(Int(eingabe) ?? -1, fuer: aktuell.aufgabe)
+                            }
+                        } else {
+                            HStack(spacing: 14) {
+                                ForEach(aktuell.antworten, id: \.self) { antwort in
+                                    Antwortknopf(antwort: antwort) { waehle(antwort, fuer: aktuell.aufgabe) }
+                                }
                             }
                         }
                     }
@@ -65,6 +72,7 @@ struct Testlauf: View {
         let jetzt = Date.now
         eintraege.append(Eintrag(aufgabe: aufgabe, antwort: antwort, sekunden: Int(jetzt.timeIntervalSince(aufgabeSeit).rounded())))
         aufgabeSeit = jetzt
+        eingabe = ""
         if eintraege.count == aufgaben.count { beenden() }
     }
 
@@ -75,7 +83,7 @@ struct Testlauf: View {
         let offen = aufgaben.dropFirst(eintraege.count).map { Eintrag(aufgabe: $0.aufgabe) }
         fertig(Testergebnis(
             kindId: profil.id, anzeigename: profil.anzeigename, beginn: beginn, rechenarten: einstellung.rechenarten,
-            zahlenraum: einstellung.zahlenraum, zeitSekunden: zeitSekunden, dauerSekunden: dauer,
+            zahlenraum: einstellung.zahlenraum, antwortart: einstellung.antwortart, zeitSekunden: zeitSekunden, dauerSekunden: dauer,
             plattform: Testergebnis.plattformIOS, eintraege: eintraege + offen
         ))
     }

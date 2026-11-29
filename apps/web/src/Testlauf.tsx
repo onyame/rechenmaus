@@ -1,20 +1,22 @@
 import { useEffect, useRef, useState } from 'react'
-import { antwortmoeglichkeiten, aufgabenText, erzeugeGemischteAufgabe, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { antwortmoeglichkeiten, aufgabenText, erzeugeGemischteAufgabe, type Antwortart, type Rechenart, type Zahlenraum } from './kern/aufgaben'
 import { minutenText, zeitstempel } from './kern/markdown'
 import type { Profil } from './kern/profil'
 import { neuerTest, type Eintrag, type Testergebnis } from './kern/test'
+import { Zahlenfeld } from './Zahlenfeld'
 
 interface Props {
   profil: Profil
   rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
+  antwortart: Antwortart
   anzahl: number
   minuten: number
   fertig: (test: Testergebnis) => void
   abbrechen: () => void
 }
 
-export function Testlauf({ profil, rechenarten, zahlenraum, anzahl, minuten, fertig, abbrechen }: Props) {
+export function Testlauf({ profil, rechenarten, zahlenraum, antwortart, anzahl, minuten, fertig, abbrechen }: Props) {
   const zeitSekunden = minuten * 60
   const [start] = useState(() => ({ ms: Date.now(), beginn: zeitstempel(new Date()) }))
   const [aufgaben] = useState(() =>
@@ -25,6 +27,7 @@ export function Testlauf({ profil, rechenarten, zahlenraum, anzahl, minuten, fer
   )
   const [eintraege, setEintraege] = useState<Eintrag[]>([])
   const [restSekunden, setRestSekunden] = useState(zeitSekunden)
+  const [eingabe, setEingabe] = useState('')
   const aufgabeSeit = useRef(0)
   const beendet = useRef(false)
   const eintraegeRef = useRef(eintraege)
@@ -35,7 +38,7 @@ export function Testlauf({ profil, rechenarten, zahlenraum, anzahl, minuten, fer
     const dauer = Math.min(zeitSekunden, Math.round((Date.now() - start.ms) / 1000))
     const offen = aufgaben.slice(beantwortet.length).map(({ aufgabe }) => ({ aufgabe }))
     fertig({
-      ...neuerTest(profil, start.beginn, rechenarten, zahlenraum, zeitSekunden),
+      ...neuerTest(profil, start.beginn, rechenarten, zahlenraum, antwortart, zeitSekunden),
       dauerSekunden: dauer,
       eintraege: [...beantwortet, ...offen],
     })
@@ -66,6 +69,7 @@ export function Testlauf({ profil, rechenarten, zahlenraum, anzahl, minuten, fer
     const neu = [...eintraege, { aufgabe: aktuell.aufgabe, antwort, sekunden: Math.round((jetzt - aufgabeSeit.current) / 1000) }]
     aufgabeSeit.current = jetzt
     setEintraege(neu)
+    setEingabe('')
     if (neu.length === anzahl) beenden(neu)
   }
 
@@ -83,13 +87,17 @@ export function Testlauf({ profil, rechenarten, zahlenraum, anzahl, minuten, fer
         </span>
       </div>
       <p className="aufgabe">{aufgabenText(aktuell.aufgabe)}</p>
-      <div className="antworten">
-        {aktuell.antworten.map((antwort) => (
-          <button key={antwort} className="antwort" onClick={() => waehle(antwort)}>
-            {antwort}
-          </button>
-        ))}
-      </div>
+      {antwortart === 'eingabe' ? (
+        <Zahlenfeld eingabe={eingabe} aendern={setEingabe} fertig={() => waehle(Number(eingabe))} zahlenraum={zahlenraum} />
+      ) : (
+        <div className="antworten">
+          {aktuell.antworten.map((antwort) => (
+            <button key={antwort} className="antwort" onClick={() => waehle(antwort)}>
+              {antwort}
+            </button>
+          ))}
+        </div>
+      )}
     </main>
   )
 }

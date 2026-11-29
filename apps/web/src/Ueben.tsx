@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { antwortmoeglichkeiten, aufgabenText, erzeugeGemischteAufgabe, istRichtig, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { antwortmoeglichkeiten, aufgabenText, erzeugeGemischteAufgabe, istRichtig, type Antwortart, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { Zahlenfeld } from './Zahlenfeld'
 
 const PAUSE_NACH_RICHTIG_MS = 1200
 
@@ -8,18 +9,27 @@ function neueRunde(rechenarten: Rechenart[], zahlenraum: Zahlenraum) {
   return { aufgabe, antworten: antwortmoeglichkeiten(aufgabe, zahlenraum) }
 }
 
-export function Ueben({ rechenarten, zahlenraum, zurueck }: { rechenarten: Rechenart[]; zahlenraum: Zahlenraum; zurueck: () => void }) {
+interface Props {
+  rechenarten: Rechenart[]
+  zahlenraum: Zahlenraum
+  antwortart: Antwortart
+  zurueck: () => void
+}
+
+export function Ueben({ rechenarten, zahlenraum, antwortart, zurueck }: Props) {
   const [runde, setRunde] = useState(() => neueRunde(rechenarten, zahlenraum))
   const [rueckmeldung, setRueckmeldung] = useState('')
   const [richtig, setRichtig] = useState(false)
   const [geloest, setGeloest] = useState(false)
   const [kaese, setKaese] = useState(0)
+  const [eingabe, setEingabe] = useState('')
 
   useEffect(() => {
     if (!geloest) return
     const zeit = setTimeout(() => {
       setRunde(neueRunde(rechenarten, zahlenraum))
       setRueckmeldung('')
+      setEingabe('')
       setGeloest(false)
     }, PAUSE_NACH_RICHTIG_MS)
     return () => clearTimeout(zeit)
@@ -35,6 +45,7 @@ export function Ueben({ rechenarten, zahlenraum, zurueck }: { rechenarten: Reche
     } else {
       setRueckmeldung('Versuch es noch mal!')
       setRichtig(false)
+      setEingabe('')
     }
   }
 
@@ -49,13 +60,17 @@ export function Ueben({ rechenarten, zahlenraum, zurueck }: { rechenarten: Reche
         </span>
       </div>
       <p className="aufgabe">{aufgabenText(runde.aufgabe)}</p>
-      <div className="antworten">
-        {runde.antworten.map((antwort) => (
-          <button key={antwort} className="antwort" onClick={() => antworten(antwort)}>
-            {antwort}
-          </button>
-        ))}
-      </div>
+      {antwortart === 'eingabe' ? (
+        <Zahlenfeld eingabe={eingabe} aendern={setEingabe} fertig={() => antworten(Number(eingabe))} zahlenraum={zahlenraum} />
+      ) : (
+        <div className="antworten">
+          {runde.antworten.map((antwort) => (
+            <button key={antwort} className="antwort" onClick={() => antworten(antwort)}>
+              {antwort}
+            </button>
+          ))}
+        </div>
+      )}
       <p className={richtig ? 'rueckmeldung richtig' : 'rueckmeldung falsch'} role="status">
         {rueckmeldung}
       </p>

@@ -13,6 +13,7 @@ struct RechenmausApp: App {
     private let speicher = Speicher.dokumente
     @State private var profil: Profil?
     @State private var seite = Seite.auswahl
+    @State private var letzte: Einstellung?
 
     init() {
         _profil = State(initialValue: speicher.profilLaden())
@@ -40,9 +41,12 @@ struct RechenmausApp: App {
     private func inhalt(_ profil: Profil) -> some View {
         switch seite {
         case .auswahl:
-            Auswahl(profil: profil, los: { seite = .laeuft($0) }, meineTests: { seite = .meineTests })
+            Auswahl(profil: profil, letzte: letzte, los: {
+                letzte = $0
+                seite = .laeuft($0)
+            }, meineTests: { seite = .meineTests })
         case .laeuft(let e) where e.modus == .ueben:
-            Ueben(rechenarten: e.rechenarten, zahlenraum: e.zahlenraum) { seite = .auswahl }
+            Ueben(rechenarten: e.rechenarten, zahlenraum: e.zahlenraum, antwortart: e.antwortart) { seite = .auswahl }
         case .laeuft(let e):
             Testlauf(profil: profil, einstellung: e, fertig: { test in
                 try? speicher.testSpeichern(test)

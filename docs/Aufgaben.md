@@ -49,6 +49,25 @@ Zahlenraum: **bis 10, bis 20, bis 100, bis 1000**.
 - **📊 Meine Tests:** Die Seite ist von der Auswahlseite aus erreichbar und zeigt alle gespeicherten Tests, die neuesten zuerst, mit Datum, Aufgabenart, Richtigen und Zeit.
 - **Abbrechen:** ⬅️ bricht einen Test ab. Er wird dann nicht gespeichert.
 
+## Antwortart
+
+Auf der Auswahlseite wählt das Kind unter „✍️ Wie möchtest du antworten?“:
+
+| Antwortart | Knopf | So geht es |
+|---|---|---|
+| `auswahl` (vorgewählt) | 👆 Auswählen | drei Antworten zur Auswahl (siehe unten) |
+| `eingabe` | 🔢 Eintippen | Zahlenfeld mit 1–9, 0, ⌫ (löschen) und ✔ (fertig). Am Computer gehen auch die Zifferntasten, Rücktaste und Eingabetaste. |
+
+- Die App nutzt ein **eigenes Zahlenfeld** statt der Handy-Tastatur. Es ist überall gleich groß und kindgerecht.
+- Höchstens so viele Ziffern wie der Zahlenraum hat (bis 20: 2 Ziffern, bis 1000: 4 Ziffern), keine führende Null.
+- ✔ geht erst, wenn eine Zahl eingetippt ist.
+- **Üben:** Bei einer falschen Zahl wird das Feld geleert und „Versuch es noch mal!“ erscheint.
+- **Test:** ✔ speichert die Antwort, danach kommt die nächste Aufgabe.
+- Eintippen ist schwerer als Auswählen, weil sich nicht raten lässt. Gespeicherte Tests halten deshalb die Antwortart fest (`antwortart` in [[Datenspeicherung]]).
+
+> [!tip] Letzte Auswahl bleibt
+> Nach dem Üben oder einem Test zeigt die Auswahlseite wieder die zuletzt gewählten Einstellungen (Modus, Rechenarten, Zahlenraum, Antwortart, Anzahl, Zeit). Nach einem Neustart der App gilt wieder die Vorauswahl.
+
 ## Regeln für gültige Aufgaben
 
 Alle Zahlen (Aufgabe und Ergebnis) sind ganze Zahlen von 0 bis zum Zahlenraum *N*.
@@ -72,9 +91,9 @@ Alle Zahlen (Aufgabe und Ergebnis) sind ganze Zahlen von 0 bis zum Zahlenraum *N
 | Mal | ein Faktor zufällig von 1 bis 10 (höchstens *N*), der andere von 1 bis `N / Faktor`. Die Reihenfolge ist zufällig. |
 | Geteilt | Teiler `b` zufällig von 1 bis 10 (höchstens *N*), Ergebnis `q` von 1 bis `N / b`, `a = b · q` |
 
-## Antwortmöglichkeiten
+## Antwortmöglichkeiten beim Auswählen
 
-Das Kind wählt aus **drei Antworten**: das richtige Ergebnis und zwei falsche in der Nähe.
+Bei der Antwortart „Auswählen“ wählt das Kind aus **drei Antworten**: das richtige Ergebnis und zwei falsche in der Nähe.
 
 - Abstand der falschen Antworten zum Ergebnis: 1 oder 2, ab Zahlenraum 100 auch 10
 - Alle Antworten liegen zwischen 0 und *N* und sind verschieden.

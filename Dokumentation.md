@@ -314,6 +314,31 @@ Geprüft:
 > [!tip] Moto aktualisiert
 > Nachträglich auf dem Moto g6 plus installiert (`adb install -r`). Das vorhandene Profil und die gespeicherten Tests bleiben dabei erhalten. Die Auswahlseite zeigt die Mehrfachauswahl.
 
+## Schritt 15 – Ergebnis eintippen (2026-11-29)
+
+- Neue User Story [[User-Stories#US-016 – Ergebnis eintippen|US-016]] (Muss).
+- Auswahlseite: Neue Frage „✍️ Wie möchtest du antworten?“ mit 👆 Auswählen (vorgewählt) und 🔢 Eintippen.
+- Neues Zahlenfeld je Plattform (`Zahlenfeld.tsx`, `Zahlenfeld.kt`, `Zahlenfeld.swift`):
+  - gelbe Ziffertasten, ⌫ und ein grünes ✔
+  - Anzeige der Eingabe in einem gelb umrandeten Feld
+  - Web zusätzlich mit Tastatur
+- Eingabelogik im Kern: `maxStellen` und `zifferAnhaengen` (keine führende Null, höchstens so viele Ziffern wie der Zahlenraum), mit Tests auf allen Plattformen.
+- Üben: Bei einer falschen Zahl wird das Feld geleert. Test: ✔ speichert die Antwort und zeigt die nächste Aufgabe.
+- **Testformat:** Neues Feld `antwortart: auswahl|eingabe` und die Zeile „Antworten: eingetippt“. Fehlt das Feld, gilt `auswahl`, deshalb bleibt die Formatversion 2. Das Referenzskript und `test.json` sind erweitert. Auswertung und „Meine Tests“ (🔢) zeigen die Antwortart.
+- **Letzte Auswahl bleibt:** Nach Üben oder Test zeigt die Auswahlseite wieder die zuletzt gewählten Einstellungen (bisher wurde alles zurückgesetzt).
+- Beschreibung in [[Aufgaben]] und [[Datenspeicherung]].
+
+Geprüft:
+
+| Plattform | Build | Tests | Angesehen |
+|---|---|---|---|
+| Web | ✅, Lint ohne Hinweise | ✅ 62 | ✅ Chrome: Üben falsch und richtig, Test mit 5 eingetippten Antworten, Datei mit `antwortart: eingabe` |
+| Android | ✅ | ✅ 15 | ✅ Moto: Auswahl mit Antwortart, Zahlenfeld, falsche Eingabe wird geleert. Nur Übungsmodus, Liekes 11 gespeicherte Tests unverändert |
+| Apple | ✅ iOS mit Watch-App | ✅ 15 | ❌ keine Simulatoren |
+
+> [!info] Fernsteuerung des Moto
+> Das Auslesen des Bildschirms (`uiautomator dump`) liefert manchmal eine veraltete Datei. Das Hilfsskript löscht sie jetzt vor jedem Auslesen.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -326,7 +351,6 @@ Geprüft:
 > - Kommen später Klasse 2 bis 4 dazu? Die Klasse kann schon gewählt werden, Inhalte gibt es aber nur für die 1. Klasse.
 > - Sollen mehrere Kinder ein Gerät nutzen können (z. B. Geschwister)?
 > - Sollen mehrere Rechenarten gemischt geübt werden können?
-> - Ab welchem Zahlenraum soll das Kind das Ergebnis eintippen statt aus drei Antworten zu wählen?
 > - Testmodus: Passen die Auswahlwerte (5, 10, 20, 30 Aufgaben; 1, 2, 5, 10 Minuten)? Soll es während des Tests eine Rückmeldung geben?
 
 > [!question] Recht

@@ -1,6 +1,6 @@
 import { ergebnis, rechenartenText, ZEICHEN } from './kern/aufgaben'
 import { minutenText } from './kern/markdown'
-import { bewertung, BEWERTUNGSZEICHEN, zusammenfassen, type Testergebnis } from './kern/test'
+import { ANTWORTART_TEXT, bewertung, BEWERTUNGSZEICHEN, zusammenfassen, type Testergebnis } from './kern/test'
 
 export function Auswertung({ test, fertig }: { test: Testergebnis; fertig: () => void }) {
   const z = zusammenfassen(test)
@@ -19,7 +19,7 @@ export function Auswertung({ test, fertig }: { test: Testergebnis; fertig: () =>
         <span className="offen">⏰ {z.offen} offen</span>
       </p>
       <p className="nebentext">
-        {rechenartenText(test.rechenarten)} bis {test.zahlenraum} · ⏱️ {minutenText(test.dauerSekunden)} von {minutenText(test.zeitSekunden)} Minuten
+        {rechenartenText(test.rechenarten)} bis {test.zahlenraum} · {ANTWORTART_TEXT[test.antwortart]} · ⏱️ {minutenText(test.dauerSekunden)} von {minutenText(test.zeitSekunden)} Minuten
       </p>
 
       <table className="liste karte">

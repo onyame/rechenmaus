@@ -9,6 +9,7 @@ struct Einstellung: Equatable {
     var modus: Modus
     var rechenarten: [Rechenart]
     var zahlenraum: Int
+    var antwortart: Antwortart
     var anzahl: Int
     var minuten: Int
 }
@@ -20,12 +21,14 @@ struct Auswahl: View {
 
     @State private var e: Einstellung
 
-    init(profil: Profil, los: @escaping (Einstellung) -> Void, meineTests: @escaping () -> Void) {
+    /// `letzte`: zuletzt gewählte Einstellung; beim ersten Mal Vorauswahl nach Jahrgang
+    init(profil: Profil, letzte: Einstellung?, los: @escaping (Einstellung) -> Void, meineTests: @escaping () -> Void) {
         self.profil = profil
         self.los = los
         self.meineTests = meineTests
-        _e = State(initialValue: Einstellung(
-            modus: .ueben, rechenarten: [.plus], zahlenraum: Zahlenraum.fuer(jahrgangsstufe: profil.jahrgangsstufe), anzahl: 10, minuten: 5
+        _e = State(initialValue: letzte ?? Einstellung(
+            modus: .ueben, rechenarten: [.plus], zahlenraum: Zahlenraum.fuer(jahrgangsstufe: profil.jahrgangsstufe),
+            antwortart: .auswahl, anzahl: 10, minuten: 5
         ))
     }
 
@@ -55,6 +58,12 @@ struct Auswahl: View {
                     ForEach(Zahlenraum.alle, id: \.self) { n in
                         Wahlknopf(oben: "\(n)", unten: "bis", gewaehlt: n == e.zahlenraum) { e.zahlenraum = n }
                     }
+                }
+
+                Frage("✍️ Wie möchtest du antworten?")
+                HStack(spacing: 6) {
+                    Wahlknopf(oben: "👆", unten: "Auswählen", gewaehlt: e.antwortart == .auswahl) { e.antwortart = .auswahl }
+                    Wahlknopf(oben: "🔢", unten: "Eintippen", gewaehlt: e.antwortart == .eingabe) { e.antwortart = .eingabe }
                 }
 
                 }
@@ -97,5 +106,5 @@ extension Auswahl {
 }
 
 #Preview {
-    Auswahl(profil: Profil(eingabe: "Mia", jahrgangsstufe: 1, erstellt: "2026-11-29"), los: { _ in }, meineTests: {})
+    Auswahl(profil: Profil(eingabe: "Mia", jahrgangsstufe: 1, erstellt: "2026-11-29"), letzte: nil, los: { _ in }, meineTests: {})
 }

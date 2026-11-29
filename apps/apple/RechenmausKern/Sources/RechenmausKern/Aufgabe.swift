@@ -46,8 +46,32 @@ extension Rechenart {
     }
 }
 
+/// Wie das Kind antwortet: aus drei Antworten auswählen oder auf dem Zahlenfeld eintippen.
+public enum Antwortart: String, CaseIterable, Sendable {
+    case auswahl
+    case eingabe
+
+    public var text: String {
+        switch self {
+        case .auswahl: "aus drei ausgewählt"
+        case .eingabe: "eingetippt"
+        }
+    }
+}
+
 public enum Zahlenraum {
     public static let alle = [10, 20, 100, 1000]
+
+    /// Höchstzahl der Ziffern bei der Eingabe, z. B. 4 für den Zahlenraum bis 1000.
+    public static func maxStellen(_ n: Int) -> Int {
+        String(n).count
+    }
+
+    /// Hängt eine Ziffer an die Eingabe an: ohne führende Null und höchstens so lang wie der Zahlenraum.
+    public static func zifferAnhaengen(_ eingabe: String, _ ziffer: Int, bis n: Int) -> String {
+        let neu = eingabe == "0" ? "\(ziffer)" : eingabe + "\(ziffer)"
+        return neu.count <= maxStellen(n) ? neu : eingabe
+    }
 
     /// Vorgewählter Zahlenraum je Jahrgang.
     public static func fuer(jahrgangsstufe: Int) -> Int {

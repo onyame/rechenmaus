@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
                 Scaffold(containerColor = Farben.Hintergrund) { innen ->
                     var profil by remember { mutableStateOf(speicher.profilLaden()) }
                     var seite by remember { mutableStateOf<Seite>(Seite.Auswahl) }
+                    var letzte by remember { mutableStateOf<Einstellung?>(null) }
                     val zurAuswahl = { seite = Seite.Auswahl }
                     val modifier = Modifier.fillMaxSize().padding(innen)
                     val p = profil
@@ -57,17 +58,21 @@ class MainActivity : ComponentActivity() {
                     when (val s = seite) {
                         Seite.Auswahl -> Auswahl(
                             p,
-                            los = { seite = Seite.Laeuft(it) },
+                            letzte,
+                            los = {
+                                letzte = it
+                                seite = Seite.Laeuft(it)
+                            },
                             meineTests = { seite = Seite.MeineTests },
                             modifier = modifier,
                         )
                         is Seite.Laeuft -> {
                             val e = s.einstellung
                             if (e.modus == Modus.UEBEN) {
-                                Ueben(e.rechenarten, e.zahlenraum, zurueck = zurAuswahl, modifier = modifier)
+                                Ueben(e.rechenarten, e.zahlenraum, e.antwortart, zurueck = zurAuswahl, modifier = modifier)
                             } else {
                                 Testlauf(
-                                    p, e.rechenarten, e.zahlenraum, e.anzahl, e.minuten,
+                                    p, e.rechenarten, e.zahlenraum, e.antwortart, e.anzahl, e.minuten,
                                     fertig = { test ->
                                         speicher.testSpeichern(test)
                                         seite = Seite.Ergebnis(test)

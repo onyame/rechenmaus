@@ -62,6 +62,17 @@ private func laden() throws -> AufgabenTestfaelle {
     }
 }
 
+@Test func eingabeAufDemZahlenfeld() {
+    #expect(Zahlenraum.maxStellen(10) == 2)
+    #expect(Zahlenraum.maxStellen(1000) == 4)
+    #expect(Zahlenraum.zifferAnhaengen("1", 2, bis: 20) == "12")
+    #expect(Zahlenraum.zifferAnhaengen("12", 3, bis: 20) == "12")
+    #expect(Zahlenraum.zifferAnhaengen("999", 9, bis: 1000) == "9999")
+    #expect(Zahlenraum.zifferAnhaengen("", 0, bis: 10) == "0")
+    #expect(Zahlenraum.zifferAnhaengen("0", 7, bis: 10) == "7")
+    #expect(Zahlenraum.zifferAnhaengen("0", 0, bis: 10) == "0")
+}
+
 @Test func mischtNurDieGewaehltenRechenarten() {
     #expect(Rechenart.sortiert([.geteilt, .plus, .geteilt]) == [.plus, .geteilt])
     #expect(Rechenart.text([.plus]) == "Plus")

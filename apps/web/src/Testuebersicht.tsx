@@ -37,6 +37,7 @@ export function Testuebersicht({ profil, zurueck }: { profil: Profil; zurueck: (
                 <td>{datumText(t.beginn)}</td>
                 <td>
                   {rechenartenText(t.rechenarten)} bis {t.zahlenraum}
+                  {t.antwortart === 'eingabe' && ' 🔢'}
                 </td>
                 <td className="rechnung">
                   <strong>

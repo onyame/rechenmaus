@@ -31,7 +31,7 @@ struct Testuebersicht: View {
                                 VStack(alignment: .leading) {
                                     Text(Zusammenfassung.datumText(t.beginn))
                                         .foregroundStyle(Farben.text)
-                                    Text("\(Rechenart.text(t.rechenarten)) bis \(t.zahlenraum)")
+                                    Text("\(Rechenart.text(t.rechenarten)) bis \(t.zahlenraum)" + (t.antwortart == .eingabe ? " 🔢" : ""))
                                         .font(.subheadline)
                                         .foregroundStyle(Farben.lavendel)
                                 }

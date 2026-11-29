@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Profil
 import de.rechenmaus.kern.Speicher
 import de.rechenmaus.kern.datumText
@@ -48,7 +49,7 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(datumText(t.beginn), fontSize = 16.sp, color = Farben.Text)
-                            Text("${rechenartenText(t.rechenarten)} bis ${t.zahlenraum}", fontSize = 14.sp, color = Farben.Lavendel)
+                            Text("${rechenartenText(t.rechenarten)} bis ${t.zahlenraum}" + if (t.antwortart == Antwortart.EINGABE) " 🔢" else "", fontSize = 14.sp, color = Farben.Lavendel)
                         }
                         Text("${t.richtig} / ${t.aufgaben}", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Farben.Schullila)
                         Text("⏱️ ${minutenText(t.dauerSekunden)}", fontSize = 16.sp, color = Farben.Text)
