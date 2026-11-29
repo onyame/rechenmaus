@@ -1,0 +1,45 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #3d2c1e;
+  background: #fff8ee;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  text-align: center;
+  padding: 1rem;
+}
+
+.aufgabe {
+  font-size: clamp(2.5rem, 10vw, 5rem);
+  font-weight: 700;
+  margin: 1rem 0;
+}
+
+.antworten {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.antworten button {
+  font-size: 2rem;
+  min-width: 5rem;
+  min-height: 5rem;
+  border: none;
+  border-radius: 1.25rem;
+  background: #f4a261;
+  color: white;
+  cursor: pointer;
+}
+
+.rueckmeldung {
+  font-size: 1.5rem;
+  min-height: 2rem;
+}

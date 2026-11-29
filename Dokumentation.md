@@ -58,10 +58,44 @@ Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule
 > [!note] Noch kein Code
 > Die Projekte selbst (Vite-Projekt, Android-Studio-Projekt, Xcode-Projekt) sind noch nicht angelegt.
 
+## Schritt 4 – Mindestversionen und Projekte angelegt (2026-11-29)
+
+- Mindestversionen festgelegt: **iOS/iPadOS 18**, **watchOS 11**, **Android 8 (API 26)**. Versionsstände in [[Technologie]].
+- Drei lauffähige Projekte angelegt. Jedes zeigt dieselbe Startseite mit einer Beispielaufgabe (3 + 4) und drei großen Antwortknöpfen.
+  - **Web** (`apps/web/`): Vite-Projekt mit React 19 und TypeScript 7, PWA-Manifest auf Deutsch, Maus-Favicon. Logik in `src/kern/aufgaben.ts`.
+  - **Android** (`apps/android/`): Gradle-Projekt mit Gradle Wrapper 9.9.3, AGP 9.5.3, Kotlin 2.4.21 und Jetpack Compose. App-ID `de.rechenmaus`.
+  - **Apple** (`apps/apple/`): `Rechenmaus.xcodeproj` mit iOS-App (iPhone und iPad) und eigenständiger watchOS-App, die in die iOS-App eingebettet ist. Beide nutzen das lokale Swift Package `RechenmausKern`.
+- Die Aufgabenlogik (`Aufgabe`, `ergebnis`, `istRichtig`) gibt es auf jeder Plattform, mit denselben zwei Tests.
+- `.gitignore` um `.kotlin/`, `.build/` und `.swiftpm/` ergänzt, `.gitattributes` für Zeilenenden angelegt, READMEs der Apps und [[CLAUDE|CLAUDE.md]] mit Befehlen ergänzt.
+
+Geprüft:
+
+| Plattform | Build | Tests |
+|---|---|---|
+| Web | ✅ `npm run build` (mit Service Worker), ✅ `npm run lint` | ✅ 2 Tests (Vitest) |
+| Android | ✅ `./gradlew assembleDebug` | ✅ 2 Tests (JUnit) |
+| Apple | ✅ `xcodebuild` für iOS-Geräte ohne Signatur, Watch-App ist eingebettet | ✅ 2 Tests (`swift test`) |
+
+> [!info] Android-SDK 37.2 nachinstalliert
+> Compose braucht mindestens compileSdk 37.1. Gradle hat die Plattform 37.2 beim ersten Build selbst nach `~/Library/Android/sdk` installiert.
+
+> [!info] Xcode-Projekt ohne Generator
+> Eine Installation von XcodeGen über Homebrew war nicht erlaubt. Das Xcode-Projekt ist deshalb direkt geschrieben. Es nutzt synchronisierte Ordner, sodass neue Dateien automatisch dazukommen.
+
+> [!warning] Keine Simulatoren installiert
+> Auf dem Mac mini sind keine iOS- oder watchOS-Simulatoren installiert. Gebaut wurde nur für echte Geräte, ohne Signatur. Zum Ausprobieren in Xcode unter *Settings → Components* die Simulatoren für iOS 27.2 und watchOS 27.2 laden.
+
+> [!warning] npm audit
+> `npm audit` meldet 4 mittlere Schwachstellen in `glob` und `minimatch`. Sie kommen über `vite-plugin-pwa` → `workbox-build`, die nur beim Bauen laufen und nicht in der fertigen App landen.
+
+> [!note] Noch nicht eingebaut
+> Room, DataStore, SwiftData, WatchConnectivity, IndexedDB, Playwright und das Laden der JSON-Inhalte kommen, sobald sie gebraucht werden.
+
 ## Offene Fragen
 
 > [!question] Technik
-> - Welche Mindestversionen? Vorschlag: iOS/iPadOS 18, watchOS 11, Android 8 (API 26). Ältere Schul-iPads und günstige Android-Tablets sollen damit noch laufen.
+> - App-ID und Bundle-IDs sind vorläufig `de.rechenmaus`. Für die Stores sollte die ID zu einer eigenen Domain passen. Welche Domain wird es?
+> - Welches Apple-Developer-Team signiert die Apps?
 > - Wo wird die Web-App gehostet (z. B. GitHub Pages, Netlify oder eigener Server)?
 
 > [!question] Inhalte und Umfang
@@ -77,8 +111,10 @@ Arbeitsprotokoll für [[README|Rechenmaus]]: eine Mathe-App für die Grundschule
 
 - [ ] Namen prüfen (App Store, Google Play, Markenregister, Domain)
 - [x] Technik festlegen
-- [ ] Mindestversionen festlegen
-- [ ] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
+- [x] Mindestversionen festlegen
+- [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
+- [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten
+- [ ] App-IDs und Signatur festlegen
 - [ ] JSON Schema für Inhalte und Testfälle entwerfen
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben
 - [ ] Maskottchen und Farben in `shared/design/` entwerfen

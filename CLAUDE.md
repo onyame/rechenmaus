@@ -22,6 +22,14 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 - Apple: Swift 6, SwiftUI, SwiftData. Ein Xcode-Projekt mit iOS- und watchOS-App und dem gemeinsamen Swift Package `RechenmausKern`
 - Gemeinsame Inhalte als JSON in `shared/inhalte/`. Jede Plattform prüft ihre Logik mit den Testfällen aus `shared/inhalte/testfaelle/`.
 
+## Befehle
+
+- Web (`apps/web/`): `npm run build`, `npm test`, `npm run lint`
+- Android (`apps/android/`): `./gradlew assembleDebug testDebugUnitTest`
+- Apple (`apps/apple/`): `(cd RechenmausKern && swift test)` und `xcodebuild -project Rechenmaus.xcodeproj -scheme Rechenmaus -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build`
+
+Mindestversionen: iOS 18, watchOS 11, Android 8 (API 26).
+
 ## Dokumentation
 
 - Jeden Arbeitsschritt in `Dokumentation.md` festhalten, ohne dass danach gefragt wird.

@@ -23,3 +23,10 @@ Pods/
 # Editor
 .idea/
 .vscode/
+
+# Kotlin
+.kotlin/
+
+# Swift Package Manager
+.build/
+.swiftpm/

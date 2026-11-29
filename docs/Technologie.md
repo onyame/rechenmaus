@@ -20,6 +20,17 @@ Jede Plattform bekommt eine eigene App mit ihrer passenden Technik. Android und 
 | iOS (iPhone und iPad) | Swift 6 | SwiftUI | SwiftData | Swift Testing, XCUITest |
 | watchOS | Swift 6 | SwiftUI | SwiftData | Swift Testing |
 
+## Mindestversionen und Versionsstände
+
+Mindestversionen festgelegt am 2026-11-29: Ältere Schul-iPads und günstige Android-Tablets sollen die App noch nutzen können.
+
+| Plattform | Mindestversion | Werkzeuge im Projekt |
+|---|---|---|
+| iOS / iPadOS | 18 | Xcode 27.2, Swift 6 |
+| watchOS | 11 | Xcode 27.2, Swift 6 |
+| Android | 8 (API 26), Ziel API 37 | AGP 9.5.3, Gradle 9.9.3, Kotlin 2.4.21, Compose BOM 2026.11.01 |
+| Web | aktuelle Browser | React 19, Vite 8, TypeScript 7, vite-plugin-pwa 2 |
+
 ## Web – `apps/web/`
 
 - **TypeScript** mit **React** und **Vite** als Build-Werkzeug.
