@@ -56,6 +56,9 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 | [[#US-010 – Eigene Erfolge im Obsidian-Dashboard sehen\|US-010]] | Eigene Erfolge im Obsidian-Dashboard sehen | Kind | Kann | Entwurf |
 | [[#US-011 – Name und Klasse beim ersten Start angeben\|US-011]] | Name und Klasse beim ersten Start angeben | Kind | Muss | In Arbeit |
 | [[#US-012 – Rechenart und Zahlenraum wählen\|US-012]] | Rechenart und Zahlenraum wählen | Kind | Muss | In Arbeit |
+| [[#US-013 – Üben ohne Zeitbegrenzung\|US-013]] | Üben ohne Zeitbegrenzung | Kind | Muss | In Arbeit |
+| [[#US-014 – Test mit Aufgabenzahl und Zeit\|US-014]] | Test mit Aufgabenzahl und Zeit | Kind | Muss | In Arbeit |
+| [[#US-015 – Testergebnisse speichern und auswerten\|US-015]] | Testergebnisse speichern und auswerten | Kind, Eltern | Muss | In Arbeit |
 
 ## Stories
 
@@ -241,6 +244,52 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 > [!question] Offen
 > - Sollen mehrere Rechenarten gemischt geübt werden können?
 > - Bei drei Antworten zur Auswahl lässt sich gerade im Zahlenraum bis 1000 leicht raten. Ab welchem Zahlenraum soll das Kind das Ergebnis selbst eintippen?
+
+### US-013 – Üben ohne Zeitbegrenzung
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Muss | In Arbeit | Web, Android, iOS, watchOS |
+
+**Als** Kind **möchte ich** ohne Zeitdruck üben, **damit** ich in Ruhe nachdenken und es bei Fehlern noch einmal versuchen kann.
+
+**Akzeptanzkriterien**
+- [x] Auf der Auswahlseite gibt es den Modus 🏋️ Üben.
+- [x] Keine Uhr, kein Ende: Die Aufgaben gehen weiter, bis das Kind mit ⬅️ zurückgeht.
+- [x] Nach einer falschen Antwort darf das Kind es noch einmal versuchen.
+- [ ] Apple Watch: Modus wählen (bisher nur Üben, Plus bis 10).
+
+### US-014 – Test mit Aufgabenzahl und Zeit
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Muss | In Arbeit | Web, Android, iOS |
+
+**Als** Kind **möchte ich** einen Test mit einer festen Zahl von Aufgaben und einer Zeitvorgabe machen, **damit** ich sehe, wie gut und wie schnell ich schon rechnen kann.
+
+**Akzeptanzkriterien**
+- [x] Auf der Auswahlseite gibt es den Modus 📝 Test.
+- [x] Im Test wähle ich die Anzahl der Aufgaben (5, 10, 20, 30) und die Zeit für alle Aufgaben (1, 2, 5, 10 Minuten).
+- [x] Während des Tests sehe ich die Nummer der Aufgabe und die Restzeit. In den letzten 10 Sekunden wird die Uhr rot.
+- [x] Jede Aufgabe wird einmal beantwortet. Danach kommt sofort die nächste.
+- [x] Der Test endet, wenn alle Aufgaben beantwortet sind oder die Zeit um ist. Nicht beantwortete Aufgaben zählen als offen.
+- [x] Mit ⬅️ kann ich den Test abbrechen. Er wird dann nicht gespeichert.
+
+### US-015 – Testergebnisse speichern und auswerten
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind, Eltern | Muss | In Arbeit | Web, Android, iOS |
+
+**Als** Kind oder Elternteil **möchte ich**, dass jedes Testergebnis gespeichert und hinterher ausgewertet wird, **damit** ich sehe, was gut lief und wie ich mich verbessere.
+
+**Akzeptanzkriterien**
+- [x] Jeder Test wird als Markdown-Datei in `Kinder/<id>/Einheiten/` gespeichert (Format in [[Datenspeicherung]]).
+- [x] Direkt nach dem Test zeigt eine Auswertung: Richtige von allen, richtig, falsch, offen, gebrauchte Zeit und jede Aufgabe mit Lösung und meiner Antwort.
+- [x] „📊 Meine Tests“ zeigt alle bisherigen Tests mit Datum, Aufgabenart, Richtigen und Zeit.
+- [x] Web, Android und iOS speichern genau dieselbe Datei (gemeinsame Testfälle in `shared/inhalte/testfaelle/test.json`).
+- [ ] Einen alten Test antippen und seine Aufgabenliste sehen.
+- [ ] Entwicklung über die Zeit, z. B. als Diagramm.
 
 ## Ideen und offene Punkte
 

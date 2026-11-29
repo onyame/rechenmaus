@@ -1,3 +1,5 @@
+import { frontmatter, yamlText } from './markdown'
+
 export const JAHRGANGSSTUFEN = [1, 2, 3, 4] as const
 export type Jahrgangsstufe = (typeof JAHRGANGSSTUFEN)[number]
 
@@ -43,15 +45,6 @@ export function erstelleProfil(eingabe: string, jahrgangsstufe: Jahrgangsstufe, 
   return { id: idAusName(anzeigename), anzeigename, jahrgangsstufe, erstellt }
 }
 
-function yamlText(wert: string): string {
-  return `"${wert.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"`
-}
-
-function yamlTextLesen(wert: string): string {
-  if (!wert.startsWith('"')) return wert
-  return wert.slice(1, -1).replace(/\\(["\\])/g, '$1')
-}
-
 export function profilAlsMarkdown(profil: Profil): string {
   const jahrgang = jahrgangsname(profil.jahrgangsstufe)
   const zeilen = [
@@ -76,16 +69,8 @@ export function profilAlsMarkdown(profil: Profil): string {
 
 /** Liest ein Profil aus der Frontmatter. Gibt `undefined` zurück, wenn Angaben fehlen. */
 export function profilAusMarkdown(markdown: string): Profil | undefined {
-  const teile = markdown.split('\n')
-  if (teile[0] !== '---') return undefined
-  const ende = teile.indexOf('---', 1)
-  if (ende < 0) return undefined
-
-  const werte = new Map<string, string>()
-  for (const zeile of teile.slice(1, ende)) {
-    const treffer = /^([a-z_]+): (.+)$/.exec(zeile)
-    if (treffer) werte.set(treffer[1], yamlTextLesen(treffer[2]))
-  }
+  const werte = frontmatter(markdown)
+  if (!werte) return undefined
 
   const stufe = Number(werte.get('jahrgangsstufe'))
   const id = werte.get('id')

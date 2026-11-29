@@ -1,16 +1,18 @@
 import RechenmausKern
 import SwiftUI
 
-private struct Uebung: Equatable {
-    let rechenart: Rechenart
-    let zahlenraum: Int
+private enum Seite: Equatable {
+    case auswahl
+    case laeuft(Einstellung)
+    case auswertung(Testergebnis)
+    case meineTests
 }
 
 @main
 struct RechenmausApp: App {
     private let speicher = Speicher.dokumente
     @State private var profil: Profil?
-    @State private var uebung: Uebung?
+    @State private var seite = Seite.auswahl
 
     init() {
         _profil = State(initialValue: speicher.profilLaden())
@@ -19,17 +21,32 @@ struct RechenmausApp: App {
     var body: some Scene {
         WindowGroup {
             if let profil {
-                if let uebung {
-                    Ueben(rechenart: uebung.rechenart, zahlenraum: uebung.zahlenraum) { self.uebung = nil }
-                } else {
-                    Auswahl(profil: profil) { r, n in uebung = Uebung(rechenart: r, zahlenraum: n) }
-                }
+                inhalt(profil)
             } else {
                 Anmeldung { neu in
                     try? speicher.profilSpeichern(neu)
                     profil = neu
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private func inhalt(_ profil: Profil) -> some View {
+        switch seite {
+        case .auswahl:
+            Auswahl(profil: profil, los: { seite = .laeuft($0) }, meineTests: { seite = .meineTests })
+        case .laeuft(let e) where e.modus == .ueben:
+            Ueben(rechenart: e.rechenart, zahlenraum: e.zahlenraum) { seite = .auswahl }
+        case .laeuft(let e):
+            Testlauf(profil: profil, einstellung: e, fertig: { test in
+                try? speicher.testSpeichern(test)
+                seite = .auswertung(test)
+            }, abbrechen: { seite = .auswahl })
+        case .auswertung(let test):
+            Auswertung(test: test) { seite = .auswahl }
+        case .meineTests:
+            Testuebersicht(profil: profil, speicher: speicher) { seite = .auswahl }
         }
     }
 }

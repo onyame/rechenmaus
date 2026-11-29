@@ -37,16 +37,16 @@ Rechenmaus-Daten/
     └── mia/
         ├── Profil.md             ← Name, Klasse, Einstellungen
         └── Einheiten/
-            ├── 2026-11-29-1015-ipad.md
-            └── 2026-11-29-1730-watch.md
+            ├── 2026-11-29-101530-ios.md
+            └── 2026-11-30-173005-web.md
 ```
 
-- **Eine Datei pro Übungseinheit und Gerät.** Der Dateiname besteht aus Datum, Uhrzeit und Gerät. So entstehen nie zwei gleichnamige Dateien auf verschiedenen Geräten.
+- **Eine Datei pro Test bzw. Übungseinheit und Gerät.** Der Dateiname besteht aus Datum, Uhrzeit mit Sekunden und Plattform. So entstehen nie zwei gleichnamige Dateien auf verschiedenen Geräten.
 - **Einheiten werden nach dem Speichern nicht mehr verändert.** Es kommen nur neue Dateien dazu. Dadurch gibt es bei der späteren Synchronisation keine Konflikte.
 - **`Profil.md`** ist die einzige Datei, die geändert wird, z. B. wenn sich Einstellungen ändern.
 
 > [!warning] Datei- und Ordnernamen nur mit ASCII
-> Die App erzeugt Pfade ohne Umlaute und Leerzeichen (`Einheiten`, `mia`, `2026-11-29-1015-ipad.md`). macOS, Windows, Android und Sync-Dienste speichern Umlaute in Dateinamen teils unterschiedlich. Das führt sonst zu doppelten Dateien. Umlaute stehen nur im Inhalt, z. B. im Anzeigenamen.
+> Die App erzeugt Pfade ohne Umlaute und Leerzeichen (`Einheiten`, `mia`, `2026-11-29-101530-ios.md`). macOS, Windows, Android und Sync-Dienste speichern Umlaute in Dateinamen teils unterschiedlich. Das führt sonst zu doppelten Dateien. Umlaute stehen nur im Inhalt, z. B. im Anzeigenamen.
 
 ## Dateiformat
 
@@ -80,34 +80,50 @@ Mia gehört zu den Erstis (1. Klasse).
 > [!note] Einstellungen folgen später
 > Einstellungen wie Ton oder Vorlesen kommen als eigener Block `einstellungen:` in das Profil, sobald es sie gibt.
 
-### Übungseinheit (`Kinder/<id>/Einheiten/<datum>-<uhrzeit>-<gerät>.md`)
+### Test (`Kinder/<id>/Einheiten/<datum>-<uhrzeit>-<plattform>.md`)
+
+Nach jedem Test im Testmodus entsteht eine Datei, z. B. `2026-11-29-101530-ios.md`. Die Uhrzeit hat Sekunden, damit zwei Tests in derselben Minute nicht dieselbe Datei treffen. Die Plattform ist `web`, `android`, `ios` oder `watchos`.
 
 ````markdown
 ---
-typ: einheit
+typ: test
 format_version: 1
 kind: "[[Kinder/mia/Profil|Mia]]"
-beginn: 2026-11-29T10:15:00+01:00
-dauer_sekunden: 312
-thema: plus-bis-10
-aufgaben: 10
-richtig: 8
+beginn: 2026-11-29T10:15:30+01:00
+rechenart: plus
+zahlenraum: 20
+aufgaben: 3
+richtig: 1
+falsch: 1
+offen: 1
+zeit_sekunden: 60
+dauer_sekunden: 60
 plattform: ios
-geraet: ipad
-app_version: 0.1.0
 tags:
-  - rechenmaus/einheit
+  - rechenmaus/test
 ---
 
-# Übung am 29.11.2026 um 10:15
+# 📝 Test am 29.11.2026 um 10:15
 
-[[Kinder/mia/Profil|Mia]] hat 8 von 10 Aufgaben richtig gelöst. 🧀🧀🧀🧀🧀🧀🧀🧀
+[[Kinder/mia/Profil|Mia]] hat 1 von 3 Aufgaben richtig gelöst.
 
-| Nr. | Aufgabe | Antwort | Richtig | Zeit (s) |
+- **Aufgaben:** Plus bis 20
+- **Zeit:** 1:00 von 1:00 Minuten
+
+| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |
 |---|---|---|---|---|
-| 1 | 3 + 4 | 7 | ✅ | 4 |
-| 2 | 5 + 2 | 8 | ❌ | 6 |
+| 1 | 3 + 4 = 7 | 7 | ✅ | 4 |
+| 2 | 5 + 2 = 7 | 8 | ❌ | 6 |
+| 3 | 9 + 9 = 18 | – | ⏰ | – |
 ````
+
+- **`richtig`, `falsch`, `offen`:** Offen sind Aufgaben, die beim Ablauf der Zeit noch nicht beantwortet waren (⏰).
+- **`zeit_sekunden`** ist die vorgegebene Zeit, **`dauer_sekunden`** die gebrauchte (höchstens die vorgegebene).
+- **„Zeit (s)“** in der Tabelle ist die Zeit für die einzelne Aufgabe.
+- Die genaue Ausgabe ist in `shared/inhalte/testfaelle/test.json` festgelegt. Ein kleines Python-Skript hat sie als Referenz erzeugt.
+
+> [!note] Übungen werden noch nicht gespeichert
+> Im Übungsmodus entsteht bisher keine Datei. Ein Format mit `typ: uebung` folgt mit [[User-Stories#US-006 – Übungen als Markdown speichern|US-006]].
 
 > [!tip] Dashboard ohne Zusatz-Plugins
 > Weil alle Werte in der Frontmatter stehen, kann das spätere Dashboard sie mit **Obsidian Bases** (ein Kern-Plugin von Obsidian) als Tabellen und Übersichten zeigen, z. B. alle Einheiten eines Kindes oder Richtige pro Woche.

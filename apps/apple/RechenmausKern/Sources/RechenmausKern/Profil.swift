@@ -72,9 +72,9 @@ public struct Profil: Sendable, Equatable {
             "typ: kind",
             "format_version: 1",
             "id: \(id)",
-            "anzeigename: \(Profil.yamlText(anzeigename))",
+            "anzeigename: \(Markdown.yamlText(anzeigename))",
             "jahrgangsstufe: \(jahrgangsstufe)",
-            "jahrgangsname: \(Profil.yamlText(jahrgangsname))",
+            "jahrgangsname: \(Markdown.yamlText(jahrgangsname))",
             "erstellt: \(erstellt)",
             "tags:",
             "  - rechenmaus/kind",
@@ -89,17 +89,7 @@ public struct Profil: Sendable, Equatable {
 
     /// Liest ein Profil aus der Frontmatter. Gibt `nil` zurück, wenn Angaben fehlen.
     public init?(markdown: String) {
-        let teile = markdown.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
-        guard teile.first == "---", let ende = teile.dropFirst().firstIndex(of: "---") else { return nil }
-
-        var werte: [String: String] = [:]
-        for zeile in teile[1..<ende] {
-            guard let trenner = zeile.range(of: ": ") else { continue }
-            let schluessel = String(zeile[..<trenner.lowerBound])
-            guard !schluessel.isEmpty, schluessel.allSatisfy({ $0.isLowercase || $0 == "_" }) else { continue }
-            werte[schluessel] = Profil.yamlTextLesen(String(zeile[trenner.upperBound...]))
-        }
-
+        guard let werte = Markdown.frontmatter(markdown) else { return nil }
         guard werte["typ"] == "kind",
               let id = werte["id"],
               let anzeigename = werte["anzeigename"],
@@ -108,26 +98,5 @@ public struct Profil: Sendable, Equatable {
               Profil.jahrgangsstufen.contains(stufe)
         else { return nil }
         self.init(id: id, anzeigename: anzeigename, jahrgangsstufe: stufe, erstellt: erstellt)
-    }
-
-    private static func yamlText(_ wert: String) -> String {
-        "\"" + wert.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
-    }
-
-    private static func yamlTextLesen(_ wert: String) -> String {
-        guard wert.hasPrefix("\""), wert.hasSuffix("\""), wert.count >= 2 else { return wert }
-        var ergebnis = ""
-        var maskiert = false
-        for zeichen in wert.dropFirst().dropLast() {
-            if maskiert {
-                ergebnis.append(zeichen)
-                maskiert = false
-            } else if zeichen == "\\" {
-                maskiert = true
-            } else {
-                ergebnis.append(zeichen)
-            }
-        }
-        return ergebnis
     }
 }

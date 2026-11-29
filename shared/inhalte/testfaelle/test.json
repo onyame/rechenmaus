@@ -1,0 +1,135 @@
+{
+  "beschreibung": "Testfälle für gespeicherte Tests (Kinder/<id>/Einheiten/<datei>). Alle Plattformen müssen aus 'eingabe' genau 'dateiname' und 'markdown' erzeugen und aus 'markdown' die 'zusammenfassung' lesen. Format in docs/Datenspeicherung.md.",
+  "erstellt": "2026-11-29",
+  "anzahlen": [
+    5,
+    10,
+    20,
+    30
+  ],
+  "zeiten_minuten": [
+    1,
+    2,
+    5,
+    10
+  ],
+  "faelle": [
+    {
+      "eingabe": {
+        "kind_id": "mia",
+        "anzeigename": "Mia",
+        "beginn": "2026-11-29T10:15:30+01:00",
+        "rechenart": "plus",
+        "zahlenraum": 20,
+        "zeit_sekunden": 60,
+        "dauer_sekunden": 60,
+        "plattform": "ios",
+        "eintraege": [
+          {
+            "a": 3,
+            "b": 4,
+            "antwort": 7,
+            "sekunden": 4
+          },
+          {
+            "a": 5,
+            "b": 2,
+            "antwort": 8,
+            "sekunden": 6
+          },
+          {
+            "a": 9,
+            "b": 9,
+            "antwort": null,
+            "sekunden": null
+          }
+        ]
+      },
+      "dateiname": "2026-11-29-101530-ios.md",
+      "markdown": "---\ntyp: test\nformat_version: 1\nkind: \"[[Kinder/mia/Profil|Mia]]\"\nbeginn: 2026-11-29T10:15:30+01:00\nrechenart: plus\nzahlenraum: 20\naufgaben: 3\nrichtig: 1\nfalsch: 1\noffen: 1\nzeit_sekunden: 60\ndauer_sekunden: 60\nplattform: ios\ntags:\n  - rechenmaus/test\n---\n\n# 📝 Test am 29.11.2026 um 10:15\n\n[[Kinder/mia/Profil|Mia]] hat 1 von 3 Aufgaben richtig gelöst.\n\n- **Aufgaben:** Plus bis 20\n- **Zeit:** 1:00 von 1:00 Minuten\n\n| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |\n|---|---|---|---|---|\n| 1 | 3 + 4 = 7 | 7 | ✅ | 4 |\n| 2 | 5 + 2 = 7 | 8 | ❌ | 6 |\n| 3 | 9 + 9 = 18 | – | ⏰ | – |\n",
+      "zusammenfassung": {
+        "beginn": "2026-11-29T10:15:30+01:00",
+        "rechenart": "plus",
+        "zahlenraum": 20,
+        "aufgaben": 3,
+        "richtig": 1,
+        "falsch": 1,
+        "offen": 1,
+        "zeit_sekunden": 60,
+        "dauer_sekunden": 60
+      }
+    },
+    {
+      "eingabe": {
+        "kind_id": "jo-jojo",
+        "anzeigename": "Jo \"Jojo\"",
+        "beginn": "2026-12-01T08:05:09+01:00",
+        "rechenart": "geteilt",
+        "zahlenraum": 100,
+        "zeit_sekunden": 300,
+        "dauer_sekunden": 75,
+        "plattform": "web",
+        "eintraege": [
+          {
+            "a": 56,
+            "b": 8,
+            "antwort": 7,
+            "sekunden": 40
+          },
+          {
+            "a": 0,
+            "b": 5,
+            "antwort": 0,
+            "sekunden": 35
+          }
+        ]
+      },
+      "dateiname": "2026-12-01-080509-web.md",
+      "markdown": "---\ntyp: test\nformat_version: 1\nkind: \"[[Kinder/jo-jojo/Profil|Jo \\\"Jojo\\\"]]\"\nbeginn: 2026-12-01T08:05:09+01:00\nrechenart: geteilt\nzahlenraum: 100\naufgaben: 2\nrichtig: 2\nfalsch: 0\noffen: 0\nzeit_sekunden: 300\ndauer_sekunden: 75\nplattform: web\ntags:\n  - rechenmaus/test\n---\n\n# 📝 Test am 01.12.2026 um 08:05\n\n[[Kinder/jo-jojo/Profil|Jo \"Jojo\"]] hat 2 von 2 Aufgaben richtig gelöst.\n\n- **Aufgaben:** Geteilt bis 100\n- **Zeit:** 1:15 von 5:00 Minuten\n\n| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |\n|---|---|---|---|---|\n| 1 | 56 : 8 = 7 | 7 | ✅ | 40 |\n| 2 | 0 : 5 = 0 | 0 | ✅ | 35 |\n",
+      "zusammenfassung": {
+        "beginn": "2026-12-01T08:05:09+01:00",
+        "rechenart": "geteilt",
+        "zahlenraum": 100,
+        "aufgaben": 2,
+        "richtig": 2,
+        "falsch": 0,
+        "offen": 0,
+        "zeit_sekunden": 300,
+        "dauer_sekunden": 75
+      }
+    },
+    {
+      "eingabe": {
+        "kind_id": "oezlem",
+        "anzeigename": "Özlem",
+        "beginn": "2026-12-24T23:59:00+00:00",
+        "rechenart": "minus",
+        "zahlenraum": 1000,
+        "zeit_sekunden": 600,
+        "dauer_sekunden": 5,
+        "plattform": "android",
+        "eintraege": [
+          {
+            "a": 900,
+            "b": 1,
+            "antwort": 890,
+            "sekunden": 5
+          }
+        ]
+      },
+      "dateiname": "2026-12-24-235900-android.md",
+      "markdown": "---\ntyp: test\nformat_version: 1\nkind: \"[[Kinder/oezlem/Profil|Özlem]]\"\nbeginn: 2026-12-24T23:59:00+00:00\nrechenart: minus\nzahlenraum: 1000\naufgaben: 1\nrichtig: 0\nfalsch: 1\noffen: 0\nzeit_sekunden: 600\ndauer_sekunden: 5\nplattform: android\ntags:\n  - rechenmaus/test\n---\n\n# 📝 Test am 24.12.2026 um 23:59\n\n[[Kinder/oezlem/Profil|Özlem]] hat 0 von 1 Aufgaben richtig gelöst.\n\n- **Aufgaben:** Minus bis 1000\n- **Zeit:** 0:05 von 10:00 Minuten\n\n| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |\n|---|---|---|---|---|\n| 1 | 900 − 1 = 899 | 890 | ❌ | 5 |\n",
+      "zusammenfassung": {
+        "beginn": "2026-12-24T23:59:00+00:00",
+        "rechenart": "minus",
+        "zahlenraum": 1000,
+        "aufgaben": 1,
+        "richtig": 0,
+        "falsch": 1,
+        "offen": 0,
+        "zeit_sekunden": 600,
+        "dauer_sekunden": 5
+      }
+    }
+  ]
+}

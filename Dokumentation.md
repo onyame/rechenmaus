@@ -214,6 +214,41 @@ Geprüft:
 > [!note] Noch nicht gespeichert
 > Die Übungen werden noch nicht als Einheit gespeichert (US-006). Die Käsestücke beginnen bei jedem Start wieder bei 0.
 
+## Schritt 11 – Übungsmodus und Testmodus (2026-11-29)
+
+- Neue User Stories (alle Muss):
+  - [[User-Stories#US-013 – Üben ohne Zeitbegrenzung|US-013]] Üben ohne Zeitbegrenzung
+  - [[User-Stories#US-014 – Test mit Aufgabenzahl und Zeit|US-014]] Test mit Aufgabenzahl und Zeit
+  - [[User-Stories#US-015 – Testergebnisse speichern und auswerten|US-015]] Testergebnisse speichern und auswerten
+- **Auswahlseite:** Oben stehen die Modi 🏋️ Üben und 📝 Test. Im Test kommen dazu „📋 Wie viele Aufgaben?“ (5, 10, 20, 30; vorgewählt 10) und „⏱️ Wie viel Zeit?“ (1, 2, 5, 10 Minuten; vorgewählt 5). Neu ist auch der Knopf „📊 Meine Tests“.
+- **Testlauf:** Oben stehen Nummer und Restzeit, in den letzten 10 Sekunden ist die Uhr rot. Jede Aufgabe wird einmal beantwortet, ohne Rückmeldung. Das Ende kommt nach der letzten Aufgabe oder bei Zeitablauf, dann zählen die restlichen Aufgaben als offen ⏰.
+- **Auswertung** direkt nach dem Test, mit Aufgabenliste (Lösung, Antwort, ✅, ❌ oder ⏰).
+- **📊 Meine Tests:** Liste aller gespeicherten Tests, die neuesten zuerst.
+- **Speichern:** Jeder Test wird als `Kinder/<id>/Einheiten/<JJJJ-MM-TT-hhmmss>-<plattform>.md` mit `typ: test` gespeichert. Format in [[Datenspeicherung]], Modi in [[Aufgaben]].
+- Neue gemeinsame Testfälle `shared/inhalte/testfaelle/test.json`: 3 Tests mit Dateiname, Markdown und Zusammenfassung, erzeugt von einem Python-Referenzskript. Alle Plattformen schreiben die Datei Zeichen für Zeichen gleich und lesen die Zusammenfassung wieder.
+- **Aufräumarbeiten:**
+  - Frontmatter-Lesen, YAML-Text, Zeitstempel und Minutentext je Plattform in ein eigenes Modul ausgelagert (`markdown.ts`, `Markdown.kt`, `Markdown.swift`). Das Profil nutzt es mit.
+  - iOS: Startzeit und Aufgaben des Tests liegen in `@State`, damit sie nicht neu beginnen, wenn SwiftUI die Ansicht neu erzeugt.
+  - Android: Die App übernimmt Drehungen selbst (`configChanges`), damit ein laufender Test beim Drehen nicht neu startet.
+  - Android: Die Auswahlseite lässt sich scrollen, weil sie im Testmodus länger ist.
+
+Geprüft:
+
+| Plattform | Build | Tests |
+|---|---|---|
+| Web | ✅, Lint ohne Hinweise | ✅ 57 Tests |
+| Android | ✅ | ✅ 12 Tests |
+| Apple | ✅ iOS mit Watch-App | ✅ 12 Tests |
+
+> [!warning] Oberflächen nicht ausprobiert
+> Die Logik und das Speichern sind getestet. Testlauf, Uhr und Auswertung wurden noch nicht im Browser, Emulator oder Simulator bedient.
+
+> [!info] Annahmen
+> Die Auswahlwerte für Anzahl (5, 10, 20, 30) und Zeit (1, 2, 5, 10 Minuten) und „keine Rückmeldung während des Tests“ sind Vorschläge. Sie lassen sich leicht ändern.
+
+> [!note] Apple Watch
+> Die Watch hat weiterhin nur den Übungsmodus (Plus bis 10).
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -227,6 +262,7 @@ Geprüft:
 > - Sollen mehrere Kinder ein Gerät nutzen können (z. B. Geschwister)?
 > - Sollen mehrere Rechenarten gemischt geübt werden können?
 > - Ab welchem Zahlenraum soll das Kind das Ergebnis eintippen statt aus drei Antworten zu wählen?
+> - Testmodus: Passen die Auswahlwerte (5, 10, 20, 30 Aufgaben; 1, 2, 5, 10 Minuten)? Soll es während des Tests eine Rückmeldung geben?
 
 > [!question] Recht
 > - Ist „Rechenmaus“ als Name in den App-Stores und als Marke noch frei (DPMA, EUIPO)?
@@ -256,6 +292,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] Anmeldeseiten im Browser, Emulator und Simulator ausprobieren
 - [ ] Name und Klasse ändern können, Watch übernimmt das Profil vom iPhone (US-011)
 - [ ] Übungseinheiten als Markdown speichern (US-006)
+- [ ] Testmodus im Browser, Emulator und Simulator ausprobieren (Uhr, Zeitablauf, Auswertung)
+- [ ] Alte Tests im Detail ansehen, Entwicklung über die Zeit zeigen (US-015)
 - [ ] JSON Schema für Inhalte und Testfälle entwerfen
 - [ ] Markdown-Format aus [[Datenspeicherung]] prüfen und in allen Apps umsetzen (US-006)
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben

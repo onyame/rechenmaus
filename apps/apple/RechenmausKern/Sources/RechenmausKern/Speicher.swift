@@ -1,7 +1,7 @@
 import Foundation
 
 /// Speichert die Daten als Markdown-Dateien, Aufbau wie in docs/Datenspeicherung.md:
-/// `Kinder/<id>/Profil.md`
+/// `Kinder/<id>/Profil.md` und `Kinder/<id>/Einheiten/<datei>.md`
 public struct Speicher: Sendable {
     public let wurzel: URL
 
@@ -33,5 +33,24 @@ public struct Speicher: Sendable {
         let ordner = kinder.appending(path: profil.id, directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
         try profil.alsMarkdown.write(to: ordner.appending(path: "Profil.md"), atomically: true, encoding: .utf8)
+    }
+
+    private func einheiten(_ kindId: String) -> URL {
+        kinder.appending(path: kindId, directoryHint: .isDirectory).appending(path: "Einheiten", directoryHint: .isDirectory)
+    }
+
+    public func testSpeichern(_ test: Testergebnis) throws {
+        let ordner = einheiten(test.kindId)
+        try FileManager.default.createDirectory(at: ordner, withIntermediateDirectories: true)
+        try test.alsMarkdown.write(to: ordner.appending(path: test.dateiname), atomically: true, encoding: .utf8)
+    }
+
+    /// Alle gespeicherten Tests eines Kindes, neueste zuerst.
+    public func testsLaden(_ kindId: String) -> [Zusammenfassung] {
+        let dateien = (try? FileManager.default.contentsOfDirectory(at: einheiten(kindId), includingPropertiesForKeys: nil)) ?? []
+        return dateien
+            .filter { $0.pathExtension == "md" }
+            .compactMap { (try? String(contentsOf: $0, encoding: .utf8)).flatMap(Zusammenfassung.init(markdown:)) }
+            .sorted { $0.beginn > $1.beginn }
     }
 }

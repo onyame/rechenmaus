@@ -44,14 +44,7 @@ data class Profil(
 
         /** Liest ein Profil aus der Frontmatter. Gibt `null` zurück, wenn Angaben fehlen. */
         fun ausMarkdown(markdown: String): Profil? {
-            val teile = markdown.split("\n")
-            if (teile.firstOrNull() != "---") return null
-            val ende = teile.drop(1).indexOf("---").takeIf { it >= 0 }?.plus(1) ?: return null
-
-            val werte = teile.subList(1, ende).mapNotNull { zeile ->
-                Regex("^([a-z_]+): (.+)$").find(zeile)?.destructured?.let { (k, v) -> k to yamlTextLesen(v) }
-            }.toMap()
-
+            val werte = frontmatter(markdown) ?: return null
             if (werte["typ"] != "kind") return null
             val stufe = werte["jahrgangsstufe"]?.toIntOrNull()?.takeIf { it in JAHRGANGSSTUFEN } ?: return null
             return Profil(
@@ -89,9 +82,3 @@ fun jahrgangsname(stufe: Int): String = when (stufe) {
     4 -> "Vierti"
     else -> throw IllegalArgumentException("Jahrgangsstufe $stufe gibt es nicht")
 }
-
-private fun yamlText(wert: String): String =
-    "\"" + wert.replace("\\", "\\\\").replace("\"", "\\\"") + "\""
-
-private fun yamlTextLesen(wert: String): String =
-    if (wert.startsWith("\"")) wert.substring(1, wert.length - 1).replace(Regex("\\\\([\"\\\\])"), "$1") else wert

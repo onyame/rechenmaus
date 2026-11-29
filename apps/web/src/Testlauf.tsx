@@ -1,0 +1,95 @@
+import { useEffect, useRef, useState } from 'react'
+import { antwortmoeglichkeiten, aufgabenText, erzeugeAufgabe, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { minutenText, zeitstempel } from './kern/markdown'
+import type { Profil } from './kern/profil'
+import { neuerTest, type Eintrag, type Testergebnis } from './kern/test'
+
+interface Props {
+  profil: Profil
+  rechenart: Rechenart
+  zahlenraum: Zahlenraum
+  anzahl: number
+  minuten: number
+  fertig: (test: Testergebnis) => void
+  abbrechen: () => void
+}
+
+export function Testlauf({ profil, rechenart, zahlenraum, anzahl, minuten, fertig, abbrechen }: Props) {
+  const zeitSekunden = minuten * 60
+  const [start] = useState(() => ({ ms: Date.now(), beginn: zeitstempel(new Date()) }))
+  const [aufgaben] = useState(() =>
+    Array.from({ length: anzahl }, () => {
+      const aufgabe = erzeugeAufgabe(rechenart, zahlenraum)
+      return { aufgabe, antworten: antwortmoeglichkeiten(aufgabe, zahlenraum) }
+    }),
+  )
+  const [eintraege, setEintraege] = useState<Eintrag[]>([])
+  const [restSekunden, setRestSekunden] = useState(zeitSekunden)
+  const aufgabeSeit = useRef(0)
+  const beendet = useRef(false)
+  const eintraegeRef = useRef(eintraege)
+
+  function beenden(beantwortet: Eintrag[]) {
+    if (beendet.current) return
+    beendet.current = true
+    const dauer = Math.min(zeitSekunden, Math.round((Date.now() - start.ms) / 1000))
+    const offen = aufgaben.slice(beantwortet.length).map(({ aufgabe }) => ({ aufgabe }))
+    fertig({
+      ...neuerTest(profil, start.beginn, rechenart, zahlenraum, zeitSekunden),
+      dauerSekunden: dauer,
+      eintraege: [...beantwortet, ...offen],
+    })
+  }
+
+  const nr = eintraege.length
+
+  useEffect(() => {
+    eintraegeRef.current = eintraege
+    aufgabeSeit.current = Date.now()
+  }, [eintraege])
+
+  // Uhr: mehrmals pro Sekunde neu berechnen, bei 0 beenden
+  useEffect(() => {
+    const uhr = setInterval(() => {
+      const rest = Math.max(0, zeitSekunden - Math.floor((Date.now() - start.ms) / 1000))
+      setRestSekunden(rest)
+      if (rest === 0) beenden(eintraegeRef.current)
+    }, 250)
+    return () => clearInterval(uhr)
+  })
+
+  if (nr >= anzahl) return null
+  const aktuell = aufgaben[nr]
+
+  function waehle(antwort: number) {
+    const jetzt = Date.now()
+    const neu = [...eintraege, { aufgabe: aktuell.aufgabe, antwort, sekunden: Math.round((jetzt - aufgabeSeit.current) / 1000) }]
+    aufgabeSeit.current = jetzt
+    setEintraege(neu)
+    if (neu.length === anzahl) beenden(neu)
+  }
+
+  return (
+    <main>
+      <div className="leiste">
+        <button className="zurueck" onClick={abbrechen} aria-label="Test abbrechen">
+          ⬅️
+        </button>
+        <span>
+          {nr + 1} / {anzahl}
+        </span>
+        <span className={restSekunden <= 10 ? 'uhr knapp' : 'uhr'} aria-label="verbleibende Zeit">
+          ⏱️ {minutenText(restSekunden)}
+        </span>
+      </div>
+      <p className="aufgabe">{aufgabenText(aktuell.aufgabe)}</p>
+      <div className="antworten">
+        {aktuell.antworten.map((antwort) => (
+          <button key={antwort} onClick={() => waehle(antwort)}>
+            {antwort}
+          </button>
+        ))}
+      </div>
+    </main>
+  )
+}

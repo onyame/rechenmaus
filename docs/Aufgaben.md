@@ -33,6 +33,19 @@ Zahlenraum: **bis 10, bis 20, bis 100, bis 1000**.
 > | Zweiti | bis 100 |
 > | Dritti, Vierti | bis 1000 |
 
+## Modi
+
+| Modus | Ablauf | Gespeichert |
+|---|---|---|
+| 🏋️ **Üben** | Ohne Zeitbegrenzung. Bei einer falschen Antwort darf das Kind es noch einmal versuchen. Nach einer richtigen Antwort kommt die nächste Aufgabe. | nein (noch nicht) |
+| 📝 **Test** | Das Kind wählt Anzahl der Aufgaben (**5, 10, 20, 30**) und die Zeit für alle Aufgaben zusammen (**1, 2, 5, 10 Minuten**). Jede Aufgabe wird nur einmal beantwortet, ohne Rückmeldung während des Tests. Oben laufen Fortschritt (z. B. „3 / 10“) und Restzeit mit. | ja, als Markdown ([[Datenspeicherung]]) |
+
+- **Vorauswahl im Test:** 10 Aufgaben in 5 Minuten.
+- **Ende des Tests:** wenn alle Aufgaben beantwortet sind oder die Zeit abgelaufen ist. Nicht beantwortete Aufgaben zählen als **offen** (⏰).
+- **Auswertung:** Direkt danach erscheint eine Seite mit „8 von 10 richtig“, Käsestücken, richtig, falsch und offen, der gebrauchten Zeit und einer Liste aller Aufgaben mit Lösung, Antwort und ✅, ❌ oder ⏰.
+- **📊 Meine Tests:** Die Seite ist von der Auswahlseite aus erreichbar und zeigt alle gespeicherten Tests, die neuesten zuerst, mit Datum, Aufgabenart, Richtigen und Zeit.
+- **Abbrechen:** ⬅️ bricht einen Test ab. Er wird dann nicht gespeichert.
+
 ## Regeln für gültige Aufgaben
 
 Alle Zahlen (Aufgabe und Ergebnis) sind ganze Zahlen von 0 bis zum Zahlenraum *N*.

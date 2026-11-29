@@ -1,0 +1,54 @@
+import { useEffect, useState } from 'react'
+import { NAME } from './kern/aufgaben'
+import { minutenText } from './kern/markdown'
+import type { Profil } from './kern/profil'
+import { testsLaden } from './kern/speicher'
+import { datumText, type Zusammenfassung } from './kern/test'
+
+export function Testuebersicht({ profil, zurueck }: { profil: Profil; zurueck: () => void }) {
+  const [tests, setTests] = useState<Zusammenfassung[]>()
+
+  useEffect(() => {
+    testsLaden(profil.id).then(setTests)
+  }, [profil.id])
+
+  return (
+    <main className="anmeldung">
+      <div className="leiste">
+        <button className="zurueck" onClick={zurueck} aria-label="Zurück zur Auswahl">
+          ⬅️
+        </button>
+      </div>
+      <h1>📊 Meine Tests</h1>
+      {tests?.length === 0 && <p className="frage">Noch keine Tests. 🐭</p>}
+      {tests && tests.length > 0 && (
+        <table className="liste">
+          <thead>
+            <tr>
+              <th>Wann</th>
+              <th>Aufgaben</th>
+              <th>Richtig</th>
+              <th>Zeit</th>
+            </tr>
+          </thead>
+          <tbody>
+            {tests.map((t) => (
+              <tr key={t.beginn}>
+                <td>{datumText(t.beginn)}</td>
+                <td>
+                  {NAME[t.rechenart]} bis {t.zahlenraum}
+                </td>
+                <td>
+                  {t.richtig} / {t.aufgaben}
+                </td>
+                <td>
+                  {minutenText(t.dauerSekunden)} / {minutenText(t.zeitSekunden)}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+    </main>
+  )
+}

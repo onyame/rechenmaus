@@ -15,12 +15,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import de.rechenmaus.kern.Rechenart
+import de.rechenmaus.kern.Testergebnis
 import de.rechenmaus.kern.Speicher
 
 internal val Kaese = Color(0xFFF4A261)
 
-private data class Uebung(val rechenart: Rechenart, val zahlenraum: Int)
+private sealed interface Seite {
+    data object Auswahl : Seite
+    data class Laeuft(val einstellung: Einstellung) : Seite
+    data class Ergebnis(val test: Testergebnis) : Seite
+    data object MeineTests : Seite
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,23 +36,46 @@ class MainActivity : ComponentActivity() {
             MaterialTheme {
                 Scaffold { innen ->
                     var profil by remember { mutableStateOf(speicher.profilLaden()) }
-                    var uebung by remember { mutableStateOf<Uebung?>(null) }
+                    var seite by remember { mutableStateOf<Seite>(Seite.Auswahl) }
+                    val zurAuswahl = { seite = Seite.Auswahl }
                     val modifier = Modifier.fillMaxSize().padding(innen)
                     val p = profil
-                    val u = uebung
-                    when {
-                        p == null -> Anmeldung(
+                    if (p == null) {
+                        Anmeldung(
                             fertig = { neu ->
                                 speicher.profilSpeichern(neu)
                                 profil = neu
                             },
                             modifier = modifier,
                         )
-                        u != null -> {
-                            BackHandler { uebung = null }
-                            Ueben(u.rechenart, u.zahlenraum, zurueck = { uebung = null }, modifier = modifier)
+                        return@Scaffold
+                    }
+                    if (seite != Seite.Auswahl) BackHandler(onBack = zurAuswahl)
+                    when (val s = seite) {
+                        Seite.Auswahl -> Auswahl(
+                            p,
+                            los = { seite = Seite.Laeuft(it) },
+                            meineTests = { seite = Seite.MeineTests },
+                            modifier = modifier,
+                        )
+                        is Seite.Laeuft -> {
+                            val e = s.einstellung
+                            if (e.modus == Modus.UEBEN) {
+                                Ueben(e.rechenart, e.zahlenraum, zurueck = zurAuswahl, modifier = modifier)
+                            } else {
+                                Testlauf(
+                                    p, e.rechenart, e.zahlenraum, e.anzahl, e.minuten,
+                                    fertig = { test ->
+                                        speicher.testSpeichern(test)
+                                        seite = Seite.Ergebnis(test)
+                                    },
+                                    abbrechen = zurAuswahl,
+                                    modifier = modifier,
+                                )
+                            }
                         }
-                        else -> Auswahl(p, los = { r, n -> uebung = Uebung(r, n) }, modifier = modifier)
+                        is Seite.Ergebnis -> Auswertung(s.test, fertig = zurAuswahl, modifier = modifier)
+                        Seite.MeineTests -> Testuebersicht(p, speicher, zurueck = zurAuswahl, modifier = modifier)
                     }
                 }
             }

@@ -27,7 +27,8 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 
 - Alle Daten lokal als Markdown-Dateien im Obsidian-Format speichern (YAML-Frontmatter, Wikilinks). Keine Datenbank, kein Server. Format in `docs/Datenspeicherung.md`.
 - Die Frontmatter ist die Datenquelle, der Text darunter wird für Menschen erzeugt.
-- Eine Datei pro Übungseinheit und Gerät, nach dem Speichern nicht mehr ändern. Pfade nur mit ASCII.
+- Eine Datei pro Test bzw. Übungseinheit und Gerät (`Kinder/<id>/Einheiten/<JJJJ-MM-TT-hhmmss>-<plattform>.md`), nach dem Speichern nicht mehr ändern. Pfade nur mit ASCII.
+- Neue Dateiformate zuerst als gemeinsame Testfälle in `shared/inhalte/testfaelle/` festlegen, dann auf allen Plattformen dagegen testen.
 - Später: Synchronisation zwischen den Plattformen und ein Obsidian-Vault als Dashboard für Eltern, Lehrkräfte und Kinder.
 
 ## Befehle

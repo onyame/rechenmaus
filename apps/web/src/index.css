@@ -108,3 +108,29 @@ main {
   border: none;
   cursor: pointer;
 }
+
+.nebenknopf {
+  font-size: 1.25rem;
+  padding: 0.5rem 1.25rem;
+  border: 2px solid #2a9d8f;
+  border-radius: 1rem;
+  background: white;
+  color: #2a9d8f;
+  cursor: pointer;
+}
+
+.uhr.knapp {
+  color: #e63946;
+  font-weight: 700;
+}
+
+.liste {
+  border-collapse: collapse;
+  font-size: 1.1rem;
+}
+
+.liste th,
+.liste td {
+  padding: 0.35rem 0.75rem;
+  border-bottom: 1px solid #e9d8c4;
+}
