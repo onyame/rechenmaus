@@ -10,7 +10,7 @@ Plattformen: Web (Desktop und mobil), Android, iOS (iPhone und iPad) und watchOS
 - `apps/apple/`: iOS- und watchOS-App
 - `shared/inhalte/`: Aufgaben und Lernziele, die alle Plattformen gemeinsam nutzen
 - `shared/design/`: Farben, Maskottchen, Icons
-- `docs/`: Konzepte, u. a. `docs/Technologie.md`
+- `docs/`: Konzepte, u. a. `docs/Technologie.md` und `docs/User-Stories.md`
 - `Dokumentation.md`: laufendes Arbeitsprotokoll
 
 ## Technologie
@@ -38,3 +38,8 @@ Mindestversionen: iOS 18, watchOS 11, Android 8 (API 26).
 - Neue Schritte als `## Schritt N – …` mit Datum anhängen; „Offene Fragen“ und „Nächste Schritte“ aktuell halten.
 - Dokumentation zusammen mit der jeweiligen Änderung committen.
 - Sprache: Deutsch.
+
+## User Stories
+
+- Neue Anforderungen als User Story in `docs/User-Stories.md` festhalten (Vorlage und Regeln stehen dort).
+- Status und Akzeptanzkriterien aktuell halten, wenn eine Story umgesetzt wird.

@@ -91,6 +91,19 @@ Geprüft:
 > [!note] Noch nicht eingebaut
 > Room, DataStore, SwiftData, WatchConnectivity, IndexedDB, Playwright und das Laden der JSON-Inhalte kommen, sobald sie gebraucht werden.
 
+## Schritt 5 – Datei für User Stories angelegt (2026-11-29)
+
+- [[User-Stories]] in `docs/User-Stories.md` angelegt mit:
+  - Rollen (Kind, Eltern, Lehrkraft)
+  - Vorlage für neue Stories („Als … möchte ich … damit …“ mit Akzeptanzkriterien)
+  - Regeln für Nummern (`US-001` …), Priorität (Muss, Soll, Kann) und Status (Entwurf → Bereit → In Arbeit → Fertig)
+  - Übersichtstabelle mit Links zu den einzelnen Stories
+- Fünf erste Stories aus dem bisherigen Stand abgeleitet: Plus-Aufgabe lösen, Rückmeldung zur Antwort, Ohne Lesen bedienen, Ohne Internet üben, Kurz auf der Apple Watch üben.
+- Verweis auf die Datei in [[CLAUDE|CLAUDE.md]] ergänzt.
+
+> [!note] Erste Stories sind Entwürfe
+> Die Stories beruhen auf den bisherigen Entscheidungen. Sie sollten geprüft und ergänzt werden.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -115,6 +128,7 @@ Geprüft:
 - [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
 - [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten
 - [ ] App-IDs und Signatur festlegen
+- [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
 - [ ] JSON Schema für Inhalte und Testfälle entwerfen
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben
 - [ ] Maskottchen und Farben in `shared/design/` entwerfen
