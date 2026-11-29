@@ -11,7 +11,7 @@ Plattformen: Web (Desktop und mobil), Android, iOS (iPhone und iPad) und watchOS
 - `apps/apple/`: iOS- und watchOS-App
 - `shared/inhalte/`: Aufgaben und Lernziele, die alle Plattformen gemeinsam nutzen
 - `shared/design/`: Farben, Maskottchen, Icons
-- `docs/`: Konzepte, u. a. `docs/Technologie.md`, `docs/Datenspeicherung.md` und `docs/User-Stories.md`
+- `docs/`: Konzepte, u. a. `docs/Technologie.md`, `docs/Datenspeicherung.md`, `docs/Aufgaben.md` (Regeln für Aufgaben) und `docs/User-Stories.md`
 - `Dokumentation.md`: laufendes Arbeitsprotokoll
 
 ## Technologie

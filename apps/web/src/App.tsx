@@ -1,15 +1,19 @@
 import { useEffect, useState } from 'react'
 import { Anmeldung } from './Anmeldung'
-import { istRichtig, type Aufgabe } from './kern/aufgaben'
+import { Auswahl } from './Auswahl'
+import type { Rechenart, Zahlenraum } from './kern/aufgaben'
 import type { Profil } from './kern/profil'
 import { profilLaden, profilSpeichern } from './kern/speicher'
+import { Ueben } from './Ueben'
 
-const aufgabe: Aufgabe = { a: 3, b: 4, rechenart: 'plus' }
-const antworten = [6, 7, 8]
+interface Uebung {
+  rechenart: Rechenart
+  zahlenraum: Zahlenraum
+}
 
 function App() {
   const [profil, setProfil] = useState<Profil | null>()
-  const [rueckmeldung, setRueckmeldung] = useState('')
+  const [uebung, setUebung] = useState<Uebung>()
 
   useEffect(() => {
     profilLaden().then((p) => setProfil(p ?? null))
@@ -28,25 +32,11 @@ function App() {
     )
   }
 
-  return (
-    <main>
-      <h1>🐭 Hallo {profil.anzeigename}!</h1>
-      <p className="aufgabe">
-        {aufgabe.a} + {aufgabe.b} = ?
-      </p>
-      <div className="antworten">
-        {antworten.map((antwort) => (
-          <button
-            key={antwort}
-            onClick={() => setRueckmeldung(istRichtig(aufgabe, antwort) ? 'Super! 🧀' : 'Versuch es noch mal!')}
-          >
-            {antwort}
-          </button>
-        ))}
-      </div>
-      <p className="rueckmeldung">{rueckmeldung}</p>
-    </main>
-  )
+  if (uebung) {
+    return <Ueben {...uebung} zurueck={() => setUebung(undefined)} />
+  }
+
+  return <Auswahl profil={profil} los={(rechenart, zahlenraum) => setUebung({ rechenart, zahlenraum })} />
 }
 
 export default App

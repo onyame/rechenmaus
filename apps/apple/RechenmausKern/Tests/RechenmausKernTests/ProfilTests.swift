@@ -16,11 +16,7 @@ private struct Testfaelle: Decodable {
     let faelle: [Fall]
 
     static func laden() throws -> Testfaelle {
-        // ProfilTests.swift liegt in apps/apple/RechenmausKern/Tests/RechenmausKernTests/
-        var projekt = URL(filePath: #filePath)
-        for _ in 1...6 { projekt.deleteLastPathComponent() }
-        let datei = projekt.appending(path: "shared/inhalte/testfaelle/profil.json")
-        return try JSONDecoder().decode(Testfaelle.self, from: Data(contentsOf: datei))
+        try testfall("profil.json", als: Testfaelle.self)
     }
 }
 

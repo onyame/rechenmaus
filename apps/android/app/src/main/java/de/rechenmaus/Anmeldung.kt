@@ -1,12 +1,9 @@
 package de.rechenmaus
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -20,7 +17,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -34,8 +30,6 @@ import de.rechenmaus.kern.bereinigeName
 import de.rechenmaus.kern.jahrgangsname
 import java.time.LocalDate
 
-private val Gewaehlt = Color(0xFFE76F51)
-private val Los = Color(0xFF2A9D8F)
 
 @Composable
 fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
@@ -59,21 +53,9 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
             modifier = Modifier.width(280.dp),
         )
         Text("🎒 In welche Klasse gehst du?", fontSize = 26.sp)
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             JAHRGANGSSTUFEN.forEach { s ->
-                Button(
-                    onClick = { stufe = s },
-                    modifier = Modifier.size(width = 88.dp, height = 88.dp),
-                    contentPadding = PaddingValues(4.dp),
-                    shape = RoundedCornerShape(20.dp),
-                    border = if (s == stufe) BorderStroke(4.dp, Color(0xFF3D2C1E)) else null,
-                    colors = ButtonDefaults.buttonColors(containerColor = if (s == stufe) Gewaehlt else Kaese),
-                ) {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text("$s", fontSize = 28.sp)
-                        Text(jahrgangsname(s), fontSize = 13.sp, maxLines = 1)
-                    }
-                }
+                Wahlknopf("$s", jahrgangsname(s), s == stufe) { stufe = s }
             }
         }
         Button(

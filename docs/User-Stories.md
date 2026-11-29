@@ -55,6 +55,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 | [[#US-009 – Klassenübersicht im Obsidian-Dashboard\|US-009]] | Klassenübersicht im Obsidian-Dashboard | Lehrkraft | Kann | Entwurf |
 | [[#US-010 – Eigene Erfolge im Obsidian-Dashboard sehen\|US-010]] | Eigene Erfolge im Obsidian-Dashboard sehen | Kind | Kann | Entwurf |
 | [[#US-011 – Name und Klasse beim ersten Start angeben\|US-011]] | Name und Klasse beim ersten Start angeben | Kind | Muss | In Arbeit |
+| [[#US-012 – Rechenart und Zahlenraum wählen\|US-012]] | Rechenart und Zahlenraum wählen | Kind | Muss | In Arbeit |
 
 ## Stories
 
@@ -69,10 +70,10 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 **Akzeptanzkriterien**
 - [x] Die Aufgabe steht groß in der Mitte, z. B. „3 + 4 = ?“.
 - [x] Es gibt mehrere große Antwortknöpfe zur Auswahl.
-- [ ] Die Aufgaben wechseln und kommen aus `shared/inhalte/`.
+- [x] Die Aufgaben wechseln: Nach einer richtigen Antwort kommt automatisch eine neue zufällige Aufgabe (siehe [[#US-012 – Rechenart und Zahlenraum wählen|US-012]]).
 
 > [!note] Stand
-> Alle Apps zeigen bisher eine feste Beispielaufgabe (Schritt 4 in [[Dokumentation]]).
+> Seit Schritt 10 in [[Dokumentation]] gibt es zufällige Aufgaben aller vier Rechenarten. Die Regeln stehen in [[Aufgaben]].
 
 ### US-002 – Rückmeldung zur Antwort
 
@@ -218,6 +219,28 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 > [!question] Offen
 > - Sollen mehrere Kinder dasselbe Gerät nutzen können, z. B. Geschwister? Bisher gibt es ein Profil pro Gerät.
 > - Es gibt Inhalte bisher nur für die 1. Klasse. Was sehen Kinder der Klassen 2 bis 4?
+
+### US-012 – Rechenart und Zahlenraum wählen
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Muss | In Arbeit | Web, Android, iOS, watchOS |
+
+**Als** Kind **möchte ich** auswählen, welche Art von Aufgaben ich rechne und bis zu welcher Zahl, **damit** die Aufgaben zu dem passen, was ich gerade lerne.
+
+**Akzeptanzkriterien**
+- [x] Rechenart wählbar: Addition (Plus), Subtraktion (Minus), Multiplikation (Mal), Division (Geteilt).
+- [x] Zahlenraum wählbar: bis 10, bis 20, bis 100, bis 1000.
+- [x] Vorbelegt mit Plus und dem Zahlenraum des Jahrgangs (Ersti bis 20, Zweiti bis 100, Dritti und Vierti bis 1000).
+- [x] Die Aufgaben folgen den Regeln in [[Aufgaben]]: keine negativen Ergebnisse, Geteilt immer ohne Rest, alle Zahlen im gewählten Zahlenraum.
+- [x] Nach einer richtigen Antwort kommt automatisch die nächste Aufgabe. Für jede richtige Antwort gibt es ein Käsestück 🧀.
+- [x] Mit ⬅️ geht es zurück zur Auswahl.
+- [ ] Apple Watch: Auswahl kommt vom iPhone (bisher fest Plus bis 10).
+- [ ] Die Übung wird als Einheit gespeichert ([[#US-006 – Übungen als Markdown speichern|US-006]]).
+
+> [!question] Offen
+> - Sollen mehrere Rechenarten gemischt geübt werden können?
+> - Bei drei Antworten zur Auswahl lässt sich gerade im Zahlenraum bis 1000 leicht raten. Ab welchem Zahlenraum soll das Kind das Ergebnis selbst eintippen?
 
 ## Ideen und offene Punkte
 

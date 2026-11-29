@@ -1,0 +1,40 @@
+{
+  "beschreibung": "Testfälle für Aufgaben. Alle Plattformen müssen dieselben Rechenarten und Zahlenräume anbieten, gleich rechnen und dieselben Aufgaben als gültig oder ungültig erkennen. Regeln in docs/Aufgaben.md.",
+  "erstellt": "2026-11-29",
+  "rechenarten": [
+    { "id": "plus", "zeichen": "+", "name": "Plus", "fachbegriff": "Addition" },
+    { "id": "minus", "zeichen": "−", "name": "Minus", "fachbegriff": "Subtraktion" },
+    { "id": "mal", "zeichen": "·", "name": "Mal", "fachbegriff": "Multiplikation" },
+    { "id": "geteilt", "zeichen": ":", "name": "Geteilt", "fachbegriff": "Division" }
+  ],
+  "zahlenraeume": [10, 20, 100, 1000],
+  "ergebnisse": [
+    { "rechenart": "plus", "a": 3, "b": 4, "ergebnis": 7, "text": "3 + 4 = ?" },
+    { "rechenart": "minus", "a": 9, "b": 5, "ergebnis": 4, "text": "9 − 5 = ?" },
+    { "rechenart": "mal", "a": 6, "b": 7, "ergebnis": 42, "text": "6 · 7 = ?" },
+    { "rechenart": "geteilt", "a": 56, "b": 8, "ergebnis": 7, "text": "56 : 8 = ?" }
+  ],
+  "gueltigkeit": [
+    { "rechenart": "plus", "zahlenraum": 10, "a": 3, "b": 4, "gueltig": true },
+    { "rechenart": "plus", "zahlenraum": 10, "a": 0, "b": 10, "gueltig": true },
+    { "rechenart": "plus", "zahlenraum": 10, "a": 6, "b": 5, "gueltig": false },
+    { "rechenart": "plus", "zahlenraum": 1000, "a": 456, "b": 544, "gueltig": true },
+    { "rechenart": "plus", "zahlenraum": 20, "a": -1, "b": 5, "gueltig": false },
+    { "rechenart": "minus", "zahlenraum": 10, "a": 9, "b": 5, "gueltig": true },
+    { "rechenart": "minus", "zahlenraum": 10, "a": 7, "b": 7, "gueltig": true },
+    { "rechenart": "minus", "zahlenraum": 10, "a": 4, "b": 7, "gueltig": false },
+    { "rechenart": "minus", "zahlenraum": 20, "a": 21, "b": 3, "gueltig": false },
+    { "rechenart": "mal", "zahlenraum": 20, "a": 4, "b": 5, "gueltig": true },
+    { "rechenart": "mal", "zahlenraum": 20, "a": 5, "b": 5, "gueltig": false },
+    { "rechenart": "mal", "zahlenraum": 100, "a": 11, "b": 9, "gueltig": true },
+    { "rechenart": "mal", "zahlenraum": 1000, "a": 7, "b": 142, "gueltig": true },
+    { "rechenart": "mal", "zahlenraum": 1000, "a": 11, "b": 12, "gueltig": false },
+    { "rechenart": "geteilt", "zahlenraum": 100, "a": 56, "b": 8, "gueltig": true },
+    { "rechenart": "geteilt", "zahlenraum": 100, "a": 0, "b": 5, "gueltig": true },
+    { "rechenart": "geteilt", "zahlenraum": 100, "a": 57, "b": 8, "gueltig": false },
+    { "rechenart": "geteilt", "zahlenraum": 100, "a": 5, "b": 0, "gueltig": false },
+    { "rechenart": "geteilt", "zahlenraum": 100, "a": 99, "b": 11, "gueltig": false },
+    { "rechenart": "geteilt", "zahlenraum": 20, "a": 30, "b": 3, "gueltig": false },
+    { "rechenart": "geteilt", "zahlenraum": 1000, "a": 840, "b": 7, "gueltig": true }
+  ]
+}

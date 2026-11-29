@@ -32,38 +32,17 @@ struct Anmeldung: View {
 
             Text("🎒 In welche Klasse gehst du?")
                 .font(.title)
-            HStack(spacing: 16) {
+            HStack(spacing: 8) {
                 ForEach(Array(Profil.jahrgangsstufen), id: \.self) { s in
-                    Button { stufe = s } label: {
-                        VStack(spacing: 2) {
-                            Text("\(s)")
-                                .font(.system(size: 32, weight: .semibold, design: .rounded))
-                            Text(Profil.jahrgangsname(s))
-                                .font(.system(size: 14, weight: .medium, design: .rounded))
-                        }
-                    }
-                        .frame(width: 88, height: 88)
-                        .background(s == stufe ? Color.red.opacity(0.8) : .orange, in: .rect(cornerRadius: 20))
-                        .overlay(RoundedRectangle(cornerRadius: 20).stroke(.primary, lineWidth: s == stufe ? 4 : 0))
-                        .foregroundStyle(.white)
-                        .accessibilityAddTraits(s == stufe ? .isSelected : [])
+                    Wahlknopf(oben: "\(s)", unten: Profil.jahrgangsname(s), gewaehlt: s == stufe) { stufe = s }
                 }
             }
 
-            Button {
+            Losknopf(aktiv: bereit) {
                 if let stufe {
                     fertig(Profil(eingabe: name, jahrgangsstufe: stufe, erstellt: Date.now.formatted(.iso8601.year().month().day())))
                 }
-            } label: {
-                Text("Los geht's! ▶️")
-                    .font(.title.weight(.semibold))
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 12)
             }
-            .background(.teal, in: .rect(cornerRadius: 20))
-            .foregroundStyle(.white)
-            .disabled(!bereit)
-            .opacity(bereit ? 1 : 0.4)
         }
         .padding()
     }

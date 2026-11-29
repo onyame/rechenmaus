@@ -184,6 +184,36 @@ Geprüft:
 > [!note] Format-Version bleibt 1
 > Es gibt noch keine gespeicherten Profile außerhalb der Entwicklung. Deshalb bleibt `format_version: 1`.
 
+## Schritt 10 – Rechenart und Zahlenraum wählen (2026-11-29)
+
+- Neue User Story [[User-Stories#US-012 – Rechenart und Zahlenraum wählen|US-012]] (Muss).
+- Nach der Begrüßung kommt eine **Auswahlseite**:
+  - „🧮 Was möchtest du rechnen?“: Plus `+`, Minus `−`, Mal `·`, Geteilt `:`
+  - „🔢 Bis zu welcher Zahl?“: bis 10, 20, 100, 1000
+  - vorbelegt mit Plus und dem Zahlenraum des Jahrgangs
+- Danach kommt die **Übungsseite**: Sie zeigt zufällige Aufgaben mit drei Antworten zur Auswahl und zählt Käsestücke 🧀 für richtige Antworten. Nach einer richtigen Antwort kommt nach kurzer Pause die nächste Aufgabe. ⬅️ führt zurück zur Auswahl.
+- Regeln für gültige Aufgaben, Erzeugung und Antwortmöglichkeiten in [[Aufgaben]] (`docs/Aufgaben.md`) festgelegt. Wichtigste Punkte:
+  - keine negativen Ergebnisse
+  - Geteilt immer ohne Rest
+  - bei Mal und Geteilt ist ein Faktor bzw. der Teiler höchstens 10
+- Neue gemeinsame Testfälle `shared/inhalte/testfaelle/aufgaben.json`: Rechenarten, Zahlenräume, 4 Rechenbeispiele, 21 gültige oder ungültige Aufgaben. Zusätzlich erzeugt jede Plattform je Rechenart und Zahlenraum 500 Zufallsaufgaben und prüft sie.
+- Umgesetzt in Web (`Auswahl.tsx`, `Ueben.tsx`), Android (`Auswahl.kt`, `Ueben.kt`, gemeinsamer `Wahlknopf`) und iOS (`Auswahl.swift`, `Ueben.swift`, `Wahlknopf.swift`). Die Watch zeigt jetzt zufällige Plus-Aufgaben bis 10.
+- Android: Auswahlknöpfe auf 76 dp verkleinert, damit vier nebeneinander auch auf schmale Handys (360 dp) passen.
+
+Geprüft:
+
+| Plattform | Build | Tests |
+|---|---|---|
+| Web | ✅ | ✅ 50 Tests |
+| Android | ✅ | ✅ 7 Tests |
+| Apple | ✅ iOS mit Watch-App | ✅ 7 Tests (davon 1 mit 16 Kombinationen) |
+
+> [!warning] Oberflächen nicht ausprobiert
+> Wie in Schritt 8: Geprüft sind Build und Logik. Die Seiten wurden noch nicht im Browser, Emulator oder Simulator bedient.
+
+> [!note] Noch nicht gespeichert
+> Die Übungen werden noch nicht als Einheit gespeichert (US-006). Die Käsestücke beginnen bei jedem Start wieder bei 0.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -195,6 +225,8 @@ Geprüft:
 > - Welche Themen der 1. Klasse kommen zuerst (Zahlen bis 10 oder 20, Plus und Minus, Formen, Mengen)?
 > - Kommen später Klasse 2 bis 4 dazu? Die Klasse kann schon gewählt werden, Inhalte gibt es aber nur für die 1. Klasse.
 > - Sollen mehrere Kinder ein Gerät nutzen können (z. B. Geschwister)?
+> - Sollen mehrere Rechenarten gemischt geübt werden können?
+> - Ab welchem Zahlenraum soll das Kind das Ergebnis eintippen statt aus drei Antworten zu wählen?
 
 > [!question] Recht
 > - Ist „Rechenmaus“ als Name in den App-Stores und als Marke noch frei (DPMA, EUIPO)?
@@ -223,6 +255,7 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
 - [ ] Anmeldeseiten im Browser, Emulator und Simulator ausprobieren
 - [ ] Name und Klasse ändern können, Watch übernimmt das Profil vom iPhone (US-011)
+- [ ] Übungseinheiten als Markdown speichern (US-006)
 - [ ] JSON Schema für Inhalte und Testfälle entwerfen
 - [ ] Markdown-Format aus [[Datenspeicherung]] prüfen und in allen Apps umsetzen (US-006)
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben

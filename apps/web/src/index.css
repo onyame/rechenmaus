@@ -90,3 +90,21 @@ main {
   opacity: 0.4;
   cursor: not-allowed;
 }
+
+.antworten {
+  flex-wrap: wrap;
+}
+
+.leiste {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.75rem;
+}
+
+.zurueck {
+  font-size: 2rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
