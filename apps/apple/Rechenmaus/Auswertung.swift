@@ -23,7 +23,7 @@ struct Auswertung: View {
                 Text("⏰ \(z.offen) offen").foregroundStyle(Farben.offen)
             }
             .font(.system(size: 17, weight: .bold, design: .rounded))
-            Text("\(test.rechenart.name) bis \(test.zahlenraum) · ⏱️ \(Markdown.minutenText(test.dauerSekunden)) von \(Markdown.minutenText(test.zeitSekunden)) Minuten")
+            Text("\(Rechenart.text(test.rechenarten)) bis \(test.zahlenraum) · ⏱️ \(Markdown.minutenText(test.dauerSekunden)) von \(Markdown.minutenText(test.zeitSekunden)) Minuten")
                 .font(.subheadline)
                 .foregroundStyle(Farben.lavendel)
 

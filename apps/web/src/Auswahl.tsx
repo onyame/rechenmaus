@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { NAME, RECHENARTEN, ZAHLENRAEUME, ZEICHEN, zahlenraumFuer, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { NAME, RECHENARTEN, sortiereRechenarten, ZAHLENRAEUME, ZEICHEN, zahlenraumFuer, type Rechenart, type Zahlenraum } from './kern/aufgaben'
 import type { Profil } from './kern/profil'
 import { ANZAHLEN, ZEITEN_MINUTEN } from './kern/test'
 
@@ -7,7 +7,7 @@ export type Modus = 'ueben' | 'test'
 
 export interface Einstellung {
   modus: Modus
-  rechenart: Rechenart
+  rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
   anzahl: number
   minuten: number
@@ -21,26 +21,35 @@ function Wahl<T extends string | number>({
   unten,
 }: {
   werte: readonly T[]
-  gewaehlt: T
+  gewaehlt: T | readonly T[]
   waehle: (wert: T) => void
   oben: (wert: T) => string
   unten: (wert: T) => string
 }) {
   return (
     <div className="antworten">
-      {werte.map((w) => (
-        <button key={w} className={w === gewaehlt ? 'wahl gewaehlt' : 'wahl'} aria-pressed={w === gewaehlt} onClick={() => waehle(w)}>
-          {oben(w)}
-          <span className="jahrgang">{unten(w)}</span>
-        </button>
-      ))}
+      {werte.map((w) => {
+        const an = Array.isArray(gewaehlt) ? gewaehlt.includes(w) : w === gewaehlt
+        return (
+          <button key={w} className={an ? 'wahl gewaehlt' : 'wahl'} aria-pressed={an} onClick={() => waehle(w)}>
+            {oben(w)}
+            <span className="jahrgang">{unten(w)}</span>
+          </button>
+        )
+      })}
     </div>
   )
 }
 
 export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (einstellung: Einstellung) => void; meineTests: () => void }) {
   const [modus, setModus] = useState<Modus>('ueben')
-  const [rechenart, setRechenart] = useState<Rechenart>('plus')
+  const [rechenarten, setRechenarten] = useState<Rechenart[]>(['plus'])
+
+  // Mehrfachauswahl: an- und abwählen, mindestens eine Rechenart bleibt gewählt
+  function umschalten(r: Rechenart) {
+    if (!rechenarten.includes(r)) setRechenarten(sortiereRechenarten([...rechenarten, r]))
+    else if (rechenarten.length > 1) setRechenarten(rechenarten.filter((x) => x !== r))
+  }
   const [zahlenraum, setZahlenraum] = useState<Zahlenraum>(zahlenraumFuer(profil.jahrgangsstufe))
   const [anzahl, setAnzahl] = useState(10)
   const [minuten, setMinuten] = useState(5)
@@ -62,7 +71,8 @@ export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (ein
 
       <section className="karte">
       <p className="frage">🧮 Was möchtest du rechnen?</p>
-      <Wahl werte={RECHENARTEN} gewaehlt={rechenart} waehle={setRechenart} oben={(r) => ZEICHEN[r]} unten={(r) => NAME[r]} />
+      <p className="hinweis">Du kannst mehrere wählen.</p>
+      <Wahl werte={RECHENARTEN} gewaehlt={rechenarten} waehle={umschalten} oben={(r) => ZEICHEN[r]} unten={(r) => NAME[r]} />
 
       <p className="frage">🔢 Bis zu welcher Zahl?</p>
       <Wahl werte={ZAHLENRAEUME} gewaehlt={zahlenraum} waehle={setZahlenraum} oben={String} unten={() => 'bis'} />
@@ -77,7 +87,7 @@ export function Auswahl({ profil, los, meineTests }: { profil: Profil; los: (ein
         </section>
       )}
 
-      <button className="los" onClick={() => los({ modus, rechenart, zahlenraum, anzahl, minuten })}>
+      <button className="los" onClick={() => los({ modus, rechenarten, zahlenraum, anzahl, minuten })}>
         Los geht's! ▶️
       </button>
       <button className="nebenknopf" onClick={meineTests}>

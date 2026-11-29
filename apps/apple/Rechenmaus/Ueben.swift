@@ -2,7 +2,7 @@ import RechenmausKern
 import SwiftUI
 
 struct Ueben: View {
-    let rechenart: Rechenart
+    let rechenarten: [Rechenart]
     let zahlenraum: Int
     let zurueck: () -> Void
 
@@ -12,11 +12,11 @@ struct Ueben: View {
     @State private var geloest = false
     @State private var kaese = 0
 
-    init(rechenart: Rechenart, zahlenraum: Int, zurueck: @escaping () -> Void) {
-        self.rechenart = rechenart
+    init(rechenarten: [Rechenart], zahlenraum: Int, zurueck: @escaping () -> Void) {
+        self.rechenarten = rechenarten
         self.zahlenraum = zahlenraum
         self.zurueck = zurueck
-        let aufgabe = Aufgabe.erzeugen(rechenart, bis: zahlenraum)
+        let aufgabe = Aufgabe.erzeugen(aus: rechenarten, bis: zahlenraum)
         _aufgabe = State(initialValue: aufgabe)
         _antworten = State(initialValue: aufgabe.antwortmoeglichkeiten(bis: zahlenraum))
     }
@@ -64,7 +64,7 @@ struct Ueben: View {
     }
 
     private func neueAufgabe() {
-        aufgabe = Aufgabe.erzeugen(rechenart, bis: zahlenraum)
+        aufgabe = Aufgabe.erzeugen(aus: rechenarten, bis: zahlenraum)
         antworten = aufgabe.antwortmoeglichkeiten(bis: zahlenraum)
         rueckmeldung = ""
         geloest = false
@@ -72,5 +72,5 @@ struct Ueben: View {
 }
 
 #Preview {
-    Ueben(rechenart: .mal, zahlenraum: 100) {}
+    Ueben(rechenarten: [.mal, .geteilt], zahlenraum: 100) {}
 }

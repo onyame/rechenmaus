@@ -26,8 +26,8 @@ import kotlinx.coroutines.delay
 private const val PAUSE_NACH_RICHTIG_MS = 1200L
 
 @Composable
-fun Ueben(rechenart: Rechenart, zahlenraum: Int, zurueck: () -> Unit, modifier: Modifier = Modifier) {
-    var aufgabe by remember { mutableStateOf(Aufgabe.erzeugen(rechenart, zahlenraum)) }
+fun Ueben(rechenarten: List<Rechenart>, zahlenraum: Int, zurueck: () -> Unit, modifier: Modifier = Modifier) {
+    var aufgabe by remember { mutableStateOf(Aufgabe.erzeugenGemischt(rechenarten, zahlenraum)) }
     val antworten = remember(aufgabe) { aufgabe.antwortmoeglichkeiten(zahlenraum) }
     var rueckmeldung by remember { mutableStateOf("") }
     var geloest by remember { mutableStateOf(false) }
@@ -36,7 +36,7 @@ fun Ueben(rechenart: Rechenart, zahlenraum: Int, zurueck: () -> Unit, modifier: 
     LaunchedEffect(geloest) {
         if (geloest) {
             delay(PAUSE_NACH_RICHTIG_MS)
-            aufgabe = Aufgabe.erzeugen(rechenart, zahlenraum)
+            aufgabe = Aufgabe.erzeugenGemischt(rechenarten, zahlenraum)
             rueckmeldung = ""
             geloest = false
         }

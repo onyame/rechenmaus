@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
-import { antwortmoeglichkeiten, aufgabenText, erzeugeAufgabe, istRichtig, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { antwortmoeglichkeiten, aufgabenText, erzeugeGemischteAufgabe, istRichtig, type Rechenart, type Zahlenraum } from './kern/aufgaben'
 
 const PAUSE_NACH_RICHTIG_MS = 1200
 
-function neueRunde(rechenart: Rechenart, zahlenraum: Zahlenraum) {
-  const aufgabe = erzeugeAufgabe(rechenart, zahlenraum)
+function neueRunde(rechenarten: Rechenart[], zahlenraum: Zahlenraum) {
+  const aufgabe = erzeugeGemischteAufgabe(rechenarten, zahlenraum)
   return { aufgabe, antworten: antwortmoeglichkeiten(aufgabe, zahlenraum) }
 }
 
-export function Ueben({ rechenart, zahlenraum, zurueck }: { rechenart: Rechenart; zahlenraum: Zahlenraum; zurueck: () => void }) {
-  const [runde, setRunde] = useState(() => neueRunde(rechenart, zahlenraum))
+export function Ueben({ rechenarten, zahlenraum, zurueck }: { rechenarten: Rechenart[]; zahlenraum: Zahlenraum; zurueck: () => void }) {
+  const [runde, setRunde] = useState(() => neueRunde(rechenarten, zahlenraum))
   const [rueckmeldung, setRueckmeldung] = useState('')
   const [richtig, setRichtig] = useState(false)
   const [geloest, setGeloest] = useState(false)
@@ -18,12 +18,12 @@ export function Ueben({ rechenart, zahlenraum, zurueck }: { rechenart: Rechenart
   useEffect(() => {
     if (!geloest) return
     const zeit = setTimeout(() => {
-      setRunde(neueRunde(rechenart, zahlenraum))
+      setRunde(neueRunde(rechenarten, zahlenraum))
       setRueckmeldung('')
       setGeloest(false)
     }, PAUSE_NACH_RICHTIG_MS)
     return () => clearTimeout(zeit)
-  }, [geloest, rechenart, zahlenraum])
+  }, [geloest, rechenarten, zahlenraum])
 
   function antworten(antwort: number) {
     if (geloest) return

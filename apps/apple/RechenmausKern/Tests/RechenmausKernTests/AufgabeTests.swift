@@ -62,6 +62,18 @@ private func laden() throws -> AufgabenTestfaelle {
     }
 }
 
+@Test func mischtNurDieGewaehltenRechenarten() {
+    #expect(Rechenart.sortiert([.geteilt, .plus, .geteilt]) == [.plus, .geteilt])
+    #expect(Rechenart.text([.plus]) == "Plus")
+    #expect(Rechenart.text([.minus, .plus]) == "Plus und Minus")
+    #expect(Rechenart.text([.geteilt, .plus, .mal]) == "Plus, Mal und Geteilt")
+
+    let gewaehlt: [Rechenart] = [.minus, .mal]
+    let aufgaben = (0..<500).map { _ in Aufgabe.erzeugen(aus: gewaehlt, bis: 100) }
+    #expect(aufgaben.allSatisfy { gewaehlt.contains($0.rechenart) && $0.istGueltig(bis: 100) })
+    #expect(Set(aufgaben.map(\.rechenart)) == Set(gewaehlt))
+}
+
 @Test(arguments: Rechenart.allCases, Zahlenraum.alle)
 func zufaelligeAufgabenSindGueltig(rechenart: Rechenart, n: Int) {
     for _ in 0..<500 {

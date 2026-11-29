@@ -87,40 +87,44 @@ Nach jedem Test im Testmodus entsteht eine Datei, z. B. `2026-11-29-101530-ios.m
 ````markdown
 ---
 typ: test
-format_version: 1
-kind: "[[Kinder/mia/Profil|Mia]]"
-beginn: 2026-11-29T10:15:30+01:00
-rechenart: plus
-zahlenraum: 20
+format_version: 2
+kind: "[[Kinder/jo-jojo/Profil|Jo \"Jojo\"]]"
+beginn: 2026-12-01T08:05:09+01:00
+rechenarten: [mal, geteilt]
+zahlenraum: 100
 aufgaben: 3
-richtig: 1
-falsch: 1
-offen: 1
-zeit_sekunden: 60
-dauer_sekunden: 60
-plattform: ios
+richtig: 3
+falsch: 0
+offen: 0
+zeit_sekunden: 300
+dauer_sekunden: 75
+plattform: web
 tags:
   - rechenmaus/test
 ---
 
-# 📝 Test am 29.11.2026 um 10:15
+# 📝 Test am 01.12.2026 um 08:05
 
-[[Kinder/mia/Profil|Mia]] hat 1 von 3 Aufgaben richtig gelöst.
+[[Kinder/jo-jojo/Profil|Jo "Jojo"]] hat 3 von 3 Aufgaben richtig gelöst.
 
-- **Aufgaben:** Plus bis 20
-- **Zeit:** 1:00 von 1:00 Minuten
+- **Aufgaben:** Mal und Geteilt bis 100
+- **Zeit:** 1:15 von 5:00 Minuten
 
 | Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |
 |---|---|---|---|---|
-| 1 | 3 + 4 = 7 | 7 | ✅ | 4 |
-| 2 | 5 + 2 = 7 | 8 | ❌ | 6 |
-| 3 | 9 + 9 = 18 | – | ⏰ | – |
+| 1 | 56 : 8 = 7 | 7 | ✅ | 40 |
+| 2 | 6 · 7 = 42 | 42 | ✅ | 20 |
+| 3 | 0 : 5 = 0 | 0 | ✅ | 15 |
 ````
 
+- **`rechenarten`:** die gewählten Rechenarten als Liste, immer in der Reihenfolge `plus`, `minus`, `mal`, `geteilt`. Jede Zeile der Tabelle zeigt die Rechenart ihrer Aufgabe.
 - **`richtig`, `falsch`, `offen`:** Offen sind Aufgaben, die beim Ablauf der Zeit noch nicht beantwortet waren (⏰).
 - **`zeit_sekunden`** ist die vorgegebene Zeit, **`dauer_sekunden`** die gebrauchte (höchstens die vorgegebene).
 - **„Zeit (s)“** in der Tabelle ist die Zeit für die einzelne Aufgabe.
-- Die genaue Ausgabe ist in `shared/inhalte/testfaelle/test.json` festgelegt. Ein kleines Python-Skript hat sie als Referenz erzeugt.
+- Die genaue Ausgabe ist in `shared/inhalte/testfaelle/test.json` festgelegt. Das Referenzskript `shared/inhalte/testfaelle/erzeuge_test.py` erzeugt die Datei (`python3 erzeuge_test.py` im selben Ordner).
+
+> [!important] Format-Version 2
+> Seit Schritt 14 in [[Dokumentation]] steht dort `format_version: 2` mit `rechenarten: [plus, minus]`. Dateien im Format 1 (`rechenart: plus`) lesen alle Apps weiterhin.
 
 > [!note] Übungen werden noch nicht gespeichert
 > Im Übungsmodus entsteht bisher keine Datei. Ein Format mit `typ: uebung` folgt mit [[User-Stories#US-006 – Übungen als Markdown speichern|US-006]].

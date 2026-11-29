@@ -42,11 +42,11 @@ function App() {
       return <Auswahl profil={profil} los={(einstellung) => setSeite({ art: 'laeuft', einstellung })} meineTests={() => setSeite({ art: 'meineTests' })} />
     case 'laeuft': {
       const e = seite.einstellung
-      if (e.modus === 'ueben') return <Ueben rechenart={e.rechenart} zahlenraum={e.zahlenraum} zurueck={zurAuswahl} />
+      if (e.modus === 'ueben') return <Ueben rechenarten={e.rechenarten} zahlenraum={e.zahlenraum} zurueck={zurAuswahl} />
       return (
         <Testlauf
           profil={profil}
-          rechenart={e.rechenart}
+          rechenarten={e.rechenarten}
           zahlenraum={e.zahlenraum}
           anzahl={e.anzahl}
           minuten={e.minuten}

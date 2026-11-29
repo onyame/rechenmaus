@@ -113,6 +113,13 @@ input:focus-visible {
   margin-top: 0.25rem;
 }
 
+.hinweis {
+  margin: -0.5rem 0 0.75rem;
+  color: var(--lavendel);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
 .nebentext {
   color: var(--lavendel);
   margin: 0;

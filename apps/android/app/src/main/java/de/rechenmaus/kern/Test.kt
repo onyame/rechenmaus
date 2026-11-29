@@ -21,7 +21,7 @@ data class Eintrag(
 
 data class Zusammenfassung(
     val beginn: String,
-    val rechenart: Rechenart,
+    val rechenarten: List<Rechenart>,
     val zahlenraum: Int,
     val aufgaben: Int,
     val richtig: Int,
@@ -36,11 +36,15 @@ data class Zusammenfassung(
             val w = frontmatter(markdown) ?: return null
             if (w["typ"] != "test") return null
             fun zahl(k: String) = w[k]?.toIntOrNull()
-            val rechenart = Rechenart.entries.firstOrNull { it.id == w["rechenart"] } ?: return null
+            // Format 2: `rechenarten: [plus, minus]`, Format 1: `rechenart: plus`
+            val ids = w["rechenarten"]?.removePrefix("[")?.removeSuffix("]")?.split(",")?.map { it.trim() }
+                ?: listOfNotNull(w["rechenart"])
+            val arten = ids.map { id -> Rechenart.entries.firstOrNull { it.id == id } ?: return null }
+            if (arten.isEmpty()) return null
             val zahlenraum = zahl("zahlenraum")?.takeIf { it in ZAHLENRAEUME } ?: return null
             return Zusammenfassung(
                 beginn = w["beginn"] ?: return null,
-                rechenart = rechenart,
+                rechenarten = sortiereRechenarten(arten),
                 zahlenraum = zahlenraum,
                 aufgaben = zahl("aufgaben") ?: return null,
                 richtig = zahl("richtig") ?: return null,
@@ -62,7 +66,8 @@ data class Testergebnis(
     val anzeigename: String,
     /** Zeitpunkt mit Zeitzone, z. B. `2026-11-29T10:15:30+01:00` */
     val beginn: String,
-    val rechenart: Rechenart,
+    /** gewählte Rechenarten; jede Aufgabe hat ihre eigene */
+    val rechenarten: List<Rechenart>,
     val zahlenraum: Int,
     val zeitSekunden: Int,
     val dauerSekunden: Int,
@@ -73,7 +78,7 @@ data class Testergebnis(
         get() {
             fun zaehle(b: Bewertung) = eintraege.count { it.bewertung == b }
             return Zusammenfassung(
-                beginn, rechenart, zahlenraum, eintraege.size,
+                beginn, sortiereRechenarten(rechenarten), zahlenraum, eintraege.size,
                 zaehle(Bewertung.RICHTIG), zaehle(Bewertung.FALSCH), zaehle(Bewertung.OFFEN),
                 zeitSekunden, dauerSekunden,
             )
@@ -90,10 +95,10 @@ data class Testergebnis(
         val zeilen = listOf(
             "---",
             "typ: test",
-            "format_version: 1",
+            "format_version: 2",
             "kind: ${yamlText(link)}",
             "beginn: $beginn",
-            "rechenart: ${rechenart.id}",
+            "rechenarten: [${z.rechenarten.joinToString(", ") { it.id }}]",
             "zahlenraum: $zahlenraum",
             "aufgaben: ${z.aufgaben}",
             "richtig: ${z.richtig}",
@@ -110,7 +115,7 @@ data class Testergebnis(
             "",
             "$link hat ${z.richtig} von ${z.aufgaben} Aufgaben richtig gelöst.",
             "",
-            "- **Aufgaben:** ${rechenart.bezeichnung} bis $zahlenraum",
+            "- **Aufgaben:** ${rechenartenText(z.rechenarten)} bis $zahlenraum",
             "- **Zeit:** ${minutenText(dauerSekunden)} von ${minutenText(zeitSekunden)} Minuten",
             "",
             "| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |",

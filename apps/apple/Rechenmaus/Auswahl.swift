@@ -7,7 +7,7 @@ enum Modus {
 
 struct Einstellung: Equatable {
     var modus: Modus
-    var rechenart: Rechenart
+    var rechenarten: [Rechenart]
     var zahlenraum: Int
     var anzahl: Int
     var minuten: Int
@@ -25,7 +25,7 @@ struct Auswahl: View {
         self.los = los
         self.meineTests = meineTests
         _e = State(initialValue: Einstellung(
-            modus: .ueben, rechenart: .plus, zahlenraum: Zahlenraum.fuer(jahrgangsstufe: profil.jahrgangsstufe), anzahl: 10, minuten: 5
+            modus: .ueben, rechenarten: [.plus], zahlenraum: Zahlenraum.fuer(jahrgangsstufe: profil.jahrgangsstufe), anzahl: 10, minuten: 5
         ))
     }
 
@@ -41,9 +41,12 @@ struct Auswahl: View {
 
                 Karte {
                 Frage("🧮 Was möchtest du rechnen?")
+                Text("Du kannst mehrere wählen.")
+                    .font(.system(size: 15, weight: .semibold, design: .rounded))
+                    .foregroundStyle(Farben.lavendel)
                 HStack(spacing: 6) {
                     ForEach(Rechenart.allCases, id: \.self) { r in
-                        Wahlknopf(oben: r.zeichen, unten: r.name, gewaehlt: r == e.rechenart) { e.rechenart = r }
+                        Wahlknopf(oben: r.zeichen, unten: r.name, gewaehlt: e.rechenarten.contains(r)) { umschalten(r) }
                     }
                 }
 
@@ -78,6 +81,17 @@ struct Auswahl: View {
             }
             .padding()
             .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+extension Auswahl {
+    /// Mehrfachauswahl: an- und abwählen, mindestens eine Rechenart bleibt gewählt.
+    private func umschalten(_ r: Rechenart) {
+        if !e.rechenarten.contains(r) {
+            e.rechenarten = Rechenart.sortiert(e.rechenarten + [r])
+        } else if e.rechenarten.count > 1 {
+            e.rechenarten.removeAll { $0 == r }
         }
     }
 }

@@ -4,22 +4,37 @@ import type { Rechenart, Zahlenraum } from './aufgaben'
 import { minutenText, zeitstempel } from './markdown'
 import { ANZAHLEN, testAlsMarkdown, testDateiname, ZEITEN_MINUTEN, zusammenfassen, zusammenfassungAusMarkdown, type Plattform, type Testergebnis } from './test'
 
-function ausEingabe(e: (typeof testfaelle.faelle)[number]['eingabe']): Testergebnis {
-  const rechenart = e.rechenart as Rechenart
+type Fall = (typeof testfaelle.faelle)[number]
+
+function ausEingabe(e: Fall['eingabe']): Testergebnis {
   return {
     kindId: e.kind_id,
     anzeigename: e.anzeigename,
     beginn: e.beginn,
-    rechenart,
+    rechenarten: e.rechenarten as Rechenart[],
     zahlenraum: e.zahlenraum as Zahlenraum,
     zeitSekunden: e.zeit_sekunden,
     dauerSekunden: e.dauer_sekunden,
     plattform: e.plattform as Plattform,
     eintraege: e.eintraege.map((x) => ({
-      aufgabe: { a: x.a, b: x.b, rechenart },
+      aufgabe: { a: x.a, b: x.b, rechenart: x.rechenart as Rechenart },
       antwort: x.antwort ?? undefined,
       sekunden: x.sekunden ?? undefined,
     })),
+  }
+}
+
+function erwartet(z: Fall['zusammenfassung']) {
+  return {
+    beginn: z.beginn,
+    rechenarten: z.rechenarten,
+    zahlenraum: z.zahlenraum,
+    aufgaben: z.aufgaben,
+    richtig: z.richtig,
+    falsch: z.falsch,
+    offen: z.offen,
+    zeitSekunden: z.zeit_sekunden,
+    dauerSekunden: z.dauer_sekunden,
   }
 }
 
@@ -32,24 +47,17 @@ describe('test (gemeinsame Testfälle)', () => {
   for (const fall of testfaelle.faelle) {
     it(fall.dateiname, () => {
       const test = ausEingabe(fall.eingabe)
-      const z = fall.zusammenfassung
-      const erwartet = {
-        beginn: z.beginn,
-        rechenart: z.rechenart,
-        zahlenraum: z.zahlenraum,
-        aufgaben: z.aufgaben,
-        richtig: z.richtig,
-        falsch: z.falsch,
-        offen: z.offen,
-        zeitSekunden: z.zeit_sekunden,
-        dauerSekunden: z.dauer_sekunden,
-      }
+      const erwartung = erwartet(fall.zusammenfassung)
       expect(testDateiname(test)).toBe(fall.dateiname)
       expect(testAlsMarkdown(test)).toBe(fall.markdown)
-      expect(zusammenfassen(test)).toEqual(erwartet)
-      expect(zusammenfassungAusMarkdown(fall.markdown)).toEqual(erwartet)
+      expect(zusammenfassen(test)).toEqual(erwartung)
+      expect(zusammenfassungAusMarkdown(fall.markdown)).toEqual(erwartung)
     })
   }
+
+  it('liest Dateien im alten Format 1', () => {
+    expect(zusammenfassungAusMarkdown(testfaelle.alt_v1.markdown)).toEqual(erwartet(testfaelle.alt_v1.zusammenfassung))
+  })
 
   it('erkennt Dateien, die kein Test sind', () => {
     expect(zusammenfassungAusMarkdown(testfaelle.faelle[0].markdown.replace('typ: test', 'typ: kind'))).toBeUndefined()

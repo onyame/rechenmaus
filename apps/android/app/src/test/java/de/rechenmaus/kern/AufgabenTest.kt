@@ -56,6 +56,19 @@ class AufgabenTest {
     }
 
     @Test
+    fun mischtNurDieGewaehltenRechenarten() {
+        assertEquals(listOf(Rechenart.PLUS, Rechenart.GETEILT), sortiereRechenarten(listOf(Rechenart.GETEILT, Rechenart.PLUS)))
+        assertEquals("Plus", rechenartenText(listOf(Rechenart.PLUS)))
+        assertEquals("Plus und Minus", rechenartenText(listOf(Rechenart.MINUS, Rechenart.PLUS)))
+        assertEquals("Plus, Mal und Geteilt", rechenartenText(listOf(Rechenart.GETEILT, Rechenart.PLUS, Rechenart.MAL)))
+
+        val gewaehlt = listOf(Rechenart.MINUS, Rechenart.MAL)
+        val gesehen = List(500) { Aufgabe.erzeugenGemischt(gewaehlt, 100) }
+        assertTrue(gesehen.all { it.rechenart in gewaehlt && it.istGueltig(100) })
+        assertEquals(gewaehlt.toSet(), gesehen.map { it.rechenart }.toSet())
+    }
+
+    @Test
     fun zufaelligeAufgabenSindGueltig() {
         for (rechenart in Rechenart.entries) {
             for (n in ZAHLENRAEUME) {

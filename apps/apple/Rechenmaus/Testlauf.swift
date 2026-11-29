@@ -21,7 +21,7 @@ struct Testlauf: View {
         self.fertig = fertig
         self.abbrechen = abbrechen
         _aufgaben = State(initialValue: (0..<einstellung.anzahl).map { _ in
-            let aufgabe = Aufgabe.erzeugen(einstellung.rechenart, bis: einstellung.zahlenraum)
+            let aufgabe = Aufgabe.erzeugen(aus: einstellung.rechenarten, bis: einstellung.zahlenraum)
             return (aufgabe, aufgabe.antwortmoeglichkeiten(bis: einstellung.zahlenraum))
         })
     }
@@ -74,7 +74,7 @@ struct Testlauf: View {
         let dauer = min(zeitSekunden, Int(Date.now.timeIntervalSince(start).rounded()))
         let offen = aufgaben.dropFirst(eintraege.count).map { Eintrag(aufgabe: $0.aufgabe) }
         fertig(Testergebnis(
-            kindId: profil.id, anzeigename: profil.anzeigename, beginn: beginn, rechenart: einstellung.rechenart,
+            kindId: profil.id, anzeigename: profil.anzeigename, beginn: beginn, rechenarten: einstellung.rechenarten,
             zahlenraum: einstellung.zahlenraum, zeitSekunden: zeitSekunden, dauerSekunden: dauer,
             plattform: Testergebnis.plattformIOS, eintraege: eintraege + offen
         ))

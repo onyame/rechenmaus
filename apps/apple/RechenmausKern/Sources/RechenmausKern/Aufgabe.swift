@@ -32,6 +32,20 @@ public enum Rechenart: String, CaseIterable, Sendable {
     }
 }
 
+extension Rechenart {
+    /// Rechenarten ohne Doppelte in fester Reihenfolge: Plus, Minus, Mal, Geteilt.
+    public static func sortiert(_ rechenarten: some Sequence<Rechenart>) -> [Rechenart] {
+        let menge = Set(rechenarten)
+        return allCases.filter(menge.contains)
+    }
+
+    /// z. B. „Plus“, „Plus und Minus“, „Plus, Minus und Mal“
+    public static func text(_ rechenarten: some Sequence<Rechenart>) -> String {
+        let namen = sortiert(rechenarten).map(\.name)
+        return namen.count == 1 ? namen[0] : namen.dropLast().joined(separator: ", ") + " und " + (namen.last ?? "")
+    }
+}
+
 public enum Zahlenraum {
     public static let alle = [10, 20, 100, 1000]
 
@@ -125,6 +139,11 @@ public struct Aufgabe: Sendable, Equatable {
             let q = Int.random(in: 1...(n / b), using: &zufall)
             return Aufgabe(a: b * q, b: b, rechenart: rechenart)
         }
+    }
+
+    /// Aufgabe mit einer zufällig gewählten Rechenart aus der Auswahl.
+    public static func erzeugen(aus rechenarten: [Rechenart], bis n: Int) -> Aufgabe {
+        erzeugen(rechenarten.randomElement() ?? .plus, bis: n)
     }
 
     public static func erzeugen(_ rechenart: Rechenart, bis n: Int) -> Aufgabe {

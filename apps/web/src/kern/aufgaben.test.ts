@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import testfaelle from '../../../../shared/inhalte/testfaelle/aufgaben.json'
 import {
   antwortmoeglichkeiten,
+  erzeugeGemischteAufgabe,
+  rechenartenText,
+  sortiereRechenarten,
   aufgabenText,
   ergebnis,
   erzeugeAufgabe,
@@ -40,6 +43,26 @@ describe('aufgaben (gemeinsame Testfälle)', () => {
       expect(istGueltig({ a: fall.a, b: fall.b, rechenart: fall.rechenart as Rechenart }, fall.zahlenraum)).toBe(fall.gueltig)
     })
   }
+})
+
+describe('mehrere Rechenarten', () => {
+  it('sortiert und beschreibt die Auswahl', () => {
+    expect(sortiereRechenarten(['geteilt', 'plus', 'geteilt'])).toEqual(['plus', 'geteilt'])
+    expect(rechenartenText(['plus'])).toBe('Plus')
+    expect(rechenartenText(['minus', 'plus'])).toBe('Plus und Minus')
+    expect(rechenartenText(['geteilt', 'plus', 'mal'])).toBe('Plus, Mal und Geteilt')
+  })
+
+  it('mischt nur die gewählten Rechenarten und nutzt alle', () => {
+    const gesehen = new Set<Rechenart>()
+    for (let i = 0; i < 500; i++) {
+      const aufgabe = erzeugeGemischteAufgabe(['minus', 'mal'], 100)
+      expect(['minus', 'mal']).toContain(aufgabe.rechenart)
+      expect(istGueltig(aufgabe, 100)).toBe(true)
+      gesehen.add(aufgabe.rechenart)
+    }
+    expect(gesehen.size).toBe(2)
+  })
 })
 
 describe('zufällige Aufgaben', () => {

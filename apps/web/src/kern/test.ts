@@ -1,4 +1,4 @@
-import { ergebnis, istRichtig, NAME, RECHENARTEN, ZEICHEN, ZAHLENRAEUME, type Aufgabe, type Rechenart, type Zahlenraum } from './aufgaben'
+import { ergebnis, istRichtig, RECHENARTEN, rechenartenText, sortiereRechenarten, ZEICHEN, ZAHLENRAEUME, type Aufgabe, type Rechenart, type Zahlenraum } from './aufgaben'
 import { frontmatter, minutenText, yamlText } from './markdown'
 import type { Profil } from './profil'
 
@@ -19,7 +19,8 @@ export interface Testergebnis {
   anzeigename: string
   /** Zeitpunkt mit Zeitzone, z. B. `2026-11-29T10:15:30+01:00` */
   beginn: string
-  rechenart: Rechenart
+  /** gewählte Rechenarten; jede Aufgabe hat ihre eigene */
+  rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
   zeitSekunden: number
   dauerSekunden: number
@@ -29,7 +30,7 @@ export interface Testergebnis {
 
 export interface Zusammenfassung {
   beginn: string
-  rechenart: Rechenart
+  rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
   aufgaben: number
   richtig: number
@@ -52,7 +53,7 @@ export function zusammenfassen(test: Testergebnis): Zusammenfassung {
   const zaehle = (b: Bewertung) => test.eintraege.filter((e) => bewertung(e) === b).length
   return {
     beginn: test.beginn,
-    rechenart: test.rechenart,
+    rechenarten: sortiereRechenarten(test.rechenarten),
     zahlenraum: test.zahlenraum,
     aufgaben: test.eintraege.length,
     richtig: zaehle('richtig'),
@@ -63,8 +64,8 @@ export function zusammenfassen(test: Testergebnis): Zusammenfassung {
   }
 }
 
-export function neuerTest(profil: Profil, beginn: string, rechenart: Rechenart, zahlenraum: Zahlenraum, zeitSekunden: number): Testergebnis {
-  return { kindId: profil.id, anzeigename: profil.anzeigename, beginn, rechenart, zahlenraum, zeitSekunden, dauerSekunden: 0, plattform: 'web', eintraege: [] }
+export function neuerTest(profil: Profil, beginn: string, rechenarten: Rechenart[], zahlenraum: Zahlenraum, zeitSekunden: number): Testergebnis {
+  return { kindId: profil.id, anzeigename: profil.anzeigename, beginn, rechenarten, zahlenraum, zeitSekunden, dauerSekunden: 0, plattform: 'web', eintraege: [] }
 }
 
 /** z. B. `2026-11-29-101530-web.md` */
@@ -84,10 +85,10 @@ export function testAlsMarkdown(test: Testergebnis): string {
   const zeilen = [
     '---',
     'typ: test',
-    'format_version: 1',
+    'format_version: 2',
     `kind: ${yamlText(link)}`,
     `beginn: ${test.beginn}`,
-    `rechenart: ${test.rechenart}`,
+    `rechenarten: [${z.rechenarten.join(', ')}]`,
     `zahlenraum: ${test.zahlenraum}`,
     `aufgaben: ${z.aufgaben}`,
     `richtig: ${z.richtig}`,
@@ -104,7 +105,7 @@ export function testAlsMarkdown(test: Testergebnis): string {
     '',
     `${link} hat ${z.richtig} von ${z.aufgaben} Aufgaben richtig gelöst.`,
     '',
-    `- **Aufgaben:** ${NAME[test.rechenart]} bis ${test.zahlenraum}`,
+    `- **Aufgaben:** ${rechenartenText(z.rechenarten)} bis ${test.zahlenraum}`,
     `- **Zeit:** ${minutenText(test.dauerSekunden)} von ${minutenText(test.zeitSekunden)} Minuten`,
     '',
     '| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |',
@@ -122,13 +123,16 @@ export function zusammenfassungAusMarkdown(markdown: string): Zusammenfassung | 
   const w = frontmatter(markdown)
   if (!w || w.get('typ') !== 'test') return undefined
   const zahl = (k: string) => Number(w.get(k))
-  const rechenart = w.get('rechenart') as Rechenart
+  // Format 2: `rechenarten: [plus, minus]`, Format 1: `rechenart: plus`
+  const liste = w.get('rechenarten')?.replace(/^\[|\]$/g, '').split(',').map((r) => r.trim()) ?? [w.get('rechenart') ?? '']
+  if (!liste.every((r) => RECHENARTEN.includes(r as Rechenart))) return undefined
+  const rechenarten = sortiereRechenarten(liste as Rechenart[])
   const zahlenraum = zahl('zahlenraum') as Zahlenraum
   const beginn = w.get('beginn')
-  if (!beginn || !RECHENARTEN.includes(rechenart) || !ZAHLENRAEUME.includes(zahlenraum)) return undefined
+  if (!beginn || rechenarten.length === 0 || !ZAHLENRAEUME.includes(zahlenraum)) return undefined
   const z: Zusammenfassung = {
     beginn,
-    rechenart,
+    rechenarten,
     zahlenraum,
     aufgaben: zahl('aufgaben'),
     richtig: zahl('richtig'),
@@ -137,5 +141,5 @@ export function zusammenfassungAusMarkdown(markdown: string): Zusammenfassung | 
     zeitSekunden: zahl('zeit_sekunden'),
     dauerSekunden: zahl('dauer_sekunden'),
   }
-  return Object.values(z).every((v) => typeof v === 'string' || Number.isInteger(v)) ? z : undefined
+  return Object.values(z).every((v) => typeof v === 'string' || Array.isArray(v) || Number.isInteger(v)) ? z : undefined
 }

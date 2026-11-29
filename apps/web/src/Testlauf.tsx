@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
-import { antwortmoeglichkeiten, aufgabenText, erzeugeAufgabe, type Rechenart, type Zahlenraum } from './kern/aufgaben'
+import { antwortmoeglichkeiten, aufgabenText, erzeugeGemischteAufgabe, type Rechenart, type Zahlenraum } from './kern/aufgaben'
 import { minutenText, zeitstempel } from './kern/markdown'
 import type { Profil } from './kern/profil'
 import { neuerTest, type Eintrag, type Testergebnis } from './kern/test'
 
 interface Props {
   profil: Profil
-  rechenart: Rechenart
+  rechenarten: Rechenart[]
   zahlenraum: Zahlenraum
   anzahl: number
   minuten: number
@@ -14,12 +14,12 @@ interface Props {
   abbrechen: () => void
 }
 
-export function Testlauf({ profil, rechenart, zahlenraum, anzahl, minuten, fertig, abbrechen }: Props) {
+export function Testlauf({ profil, rechenarten, zahlenraum, anzahl, minuten, fertig, abbrechen }: Props) {
   const zeitSekunden = minuten * 60
   const [start] = useState(() => ({ ms: Date.now(), beginn: zeitstempel(new Date()) }))
   const [aufgaben] = useState(() =>
     Array.from({ length: anzahl }, () => {
-      const aufgabe = erzeugeAufgabe(rechenart, zahlenraum)
+      const aufgabe = erzeugeGemischteAufgabe(rechenarten, zahlenraum)
       return { aufgabe, antworten: antwortmoeglichkeiten(aufgabe, zahlenraum) }
     }),
   )
@@ -35,7 +35,7 @@ export function Testlauf({ profil, rechenart, zahlenraum, anzahl, minuten, ferti
     const dauer = Math.min(zeitSekunden, Math.round((Date.now() - start.ms) / 1000))
     const offen = aufgaben.slice(beantwortet.length).map(({ aufgabe }) => ({ aufgabe }))
     fertig({
-      ...neuerTest(profil, start.beginn, rechenart, zahlenraum, zeitSekunden),
+      ...neuerTest(profil, start.beginn, rechenarten, zahlenraum, zeitSekunden),
       dauerSekunden: dauer,
       eintraege: [...beantwortet, ...offen],
     })

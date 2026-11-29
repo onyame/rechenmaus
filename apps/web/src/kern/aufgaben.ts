@@ -99,6 +99,23 @@ export function erzeugeAufgabe(rechenart: Rechenart, n: Zahlenraum, zufall: Zufa
   }
 }
 
+/** Rechenarten ohne Doppelte in fester Reihenfolge: Plus, Minus, Mal, Geteilt. */
+export function sortiereRechenarten(rechenarten: Iterable<Rechenart>): Rechenart[] {
+  const menge = new Set(rechenarten)
+  return RECHENARTEN.filter((r) => menge.has(r))
+}
+
+/** z. B. „Plus“, „Plus und Minus“, „Plus, Minus und Mal“ */
+export function rechenartenText(rechenarten: readonly Rechenart[]): string {
+  const namen = sortiereRechenarten(rechenarten).map((r) => NAME[r])
+  return namen.length === 1 ? namen[0] : `${namen.slice(0, -1).join(', ')} und ${namen[namen.length - 1]}`
+}
+
+/** Aufgabe mit einer zufällig gewählten Rechenart aus der Auswahl. */
+export function erzeugeGemischteAufgabe(rechenarten: readonly Rechenart[], n: Zahlenraum, zufall: Zufall = Math.random): Aufgabe {
+  return erzeugeAufgabe(rechenarten[zufallszahl(0, rechenarten.length - 1, zufall)], n, zufall)
+}
+
 /** Drei verschiedene Antworten zwischen 0 und n, darunter das richtige Ergebnis. */
 export function antwortmoeglichkeiten(aufgabe: Aufgabe, n: Zahlenraum, zufall: Zufall = Math.random): number[] {
   const richtig = ergebnis(aufgabe)

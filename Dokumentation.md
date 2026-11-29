@@ -293,6 +293,27 @@ Geprüft:
 > [!note] Apple Watch
 > Die Watch-App hat das neue Design noch nicht.
 
+## Schritt 14 – Rechenarten kombinieren (2026-11-29)
+
+- Die Rechenart ist jetzt eine **Mehrfachauswahl**: Antippen wählt an oder ab, mindestens eine bleibt gewählt. Unter der Frage steht „Du kannst mehrere wählen.“
+- Jede Aufgabe bekommt zufällig eine der gewählten Rechenarten, im Übungs- und im Testmodus.
+- Texte nennen die Auswahl in fester Reihenfolge, z. B. „Plus, Minus und Mal bis 20“ (Auswertung, Meine Tests, Markdown).
+- **Testformat 2:** `rechenarten: [plus, minus]` statt `rechenart: plus`. Dateien im Format 1 bleiben lesbar. Beschreibung in [[Datenspeicherung]], Regeln in [[Aufgaben]].
+- Das Referenzskript `shared/inhalte/testfaelle/erzeuge_test.py` liegt jetzt im Repository und erzeugt `test.json`. Neu darin: gemischte Tests und eine Datei im alten Format 1.
+- Neue Funktionen je Plattform: Rechenarten sortieren, als Text zusammenfassen, gemischte Aufgabe erzeugen. Tests prüfen, dass nur gewählte Rechenarten vorkommen und alle gewählten auch auftreten.
+- [[User-Stories#US-012 – Rechenart und Zahlenraum wählen|US-012]] ergänzt.
+
+Geprüft:
+
+| Plattform | Build | Tests | Angesehen |
+|---|---|---|---|
+| Web | ✅ | ✅ 60 | ✅ Chrome: Plus, Minus und Mal im Test gemischt, Datei mit `rechenarten: [plus, minus, mal]` |
+| Android | ✅ | ✅ 14 | ❌ Moto war nicht mehr verbunden, neue Version nicht installiert |
+| Apple | ✅ iOS mit Watch-App | ✅ 14 | ❌ keine Simulatoren |
+
+> [!warning] Moto aktualisieren
+> Die neue Version ist noch nicht auf dem Moto. Nach dem Anschließen: `adb install -r apps/android/app/build/outputs/apk/debug/app-debug.apk`
+
 ## Offene Fragen
 
 > [!question] Technik

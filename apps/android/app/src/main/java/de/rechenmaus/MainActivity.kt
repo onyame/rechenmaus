@@ -64,10 +64,10 @@ class MainActivity : ComponentActivity() {
                         is Seite.Laeuft -> {
                             val e = s.einstellung
                             if (e.modus == Modus.UEBEN) {
-                                Ueben(e.rechenart, e.zahlenraum, zurueck = zurAuswahl, modifier = modifier)
+                                Ueben(e.rechenarten, e.zahlenraum, zurueck = zurAuswahl, modifier = modifier)
                             } else {
                                 Testlauf(
-                                    p, e.rechenart, e.zahlenraum, e.anzahl, e.minuten,
+                                    p, e.rechenarten, e.zahlenraum, e.anzahl, e.minuten,
                                     fertig = { test ->
                                         speicher.testSpeichern(test)
                                         seite = Seite.Ergebnis(test)

@@ -42,7 +42,7 @@ struct RechenmausApp: App {
         case .auswahl:
             Auswahl(profil: profil, los: { seite = .laeuft($0) }, meineTests: { seite = .meineTests })
         case .laeuft(let e) where e.modus == .ueben:
-            Ueben(rechenart: e.rechenart, zahlenraum: e.zahlenraum) { seite = .auswahl }
+            Ueben(rechenarten: e.rechenarten, zahlenraum: e.zahlenraum) { seite = .auswahl }
         case .laeuft(let e):
             Testlauf(profil: profil, einstellung: e, fertig: { test in
                 try? speicher.testSpeichern(test)

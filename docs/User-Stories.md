@@ -233,6 +233,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 
 **Akzeptanzkriterien**
 - [x] Rechenart wählbar: Addition (Plus), Subtraktion (Minus), Multiplikation (Mal), Division (Geteilt).
+- [x] Rechenarten lassen sich kombinieren (Mehrfachauswahl, mindestens eine). Die Aufgaben werden dann zufällig gemischt.
 - [x] Zahlenraum wählbar: bis 10, bis 20, bis 100, bis 1000.
 - [x] Vorbelegt mit Plus und dem Zahlenraum des Jahrgangs (Ersti bis 20, Zweiti bis 100, Dritti und Vierti bis 1000).
 - [x] Die Aufgaben folgen den Regeln in [[Aufgaben]]: keine negativen Ergebnisse, Geteilt immer ohne Rest, alle Zahlen im gewählten Zahlenraum.
@@ -242,7 +243,6 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 - [ ] Die Übung wird als Einheit gespeichert ([[#US-006 – Übungen als Markdown speichern|US-006]]).
 
 > [!question] Offen
-> - Sollen mehrere Rechenarten gemischt geübt werden können?
 > - Bei drei Antworten zur Auswahl lässt sich gerade im Zahlenraum bis 1000 leicht raten. Ab welchem Zahlenraum soll das Kind das Ergebnis selbst eintippen?
 
 ### US-013 – Üben ohne Zeitbegrenzung

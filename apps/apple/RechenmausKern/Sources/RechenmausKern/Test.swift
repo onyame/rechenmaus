@@ -37,7 +37,7 @@ public struct Eintrag: Sendable, Equatable {
 
 public struct Zusammenfassung: Sendable, Equatable, Identifiable {
     public let beginn: String
-    public let rechenart: Rechenart
+    public let rechenarten: [Rechenart]
     public let zahlenraum: Int
     public let aufgaben: Int
     public let richtig: Int
@@ -48,9 +48,9 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
 
     public var id: String { beginn }
 
-    public init(beginn: String, rechenart: Rechenart, zahlenraum: Int, aufgaben: Int, richtig: Int, falsch: Int, offen: Int, zeitSekunden: Int, dauerSekunden: Int) {
+    public init(beginn: String, rechenarten: [Rechenart], zahlenraum: Int, aufgaben: Int, richtig: Int, falsch: Int, offen: Int, zeitSekunden: Int, dauerSekunden: Int) {
         self.beginn = beginn
-        self.rechenart = rechenart
+        self.rechenarten = Rechenart.sortiert(rechenarten)
         self.zahlenraum = zahlenraum
         self.aufgaben = aufgaben
         self.richtig = richtig
@@ -62,9 +62,14 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
 
     /// Liest die Zusammenfassung aus der Frontmatter. `nil`, wenn die Datei kein Test ist.
     public init?(markdown: String) {
-        guard let w = Markdown.frontmatter(markdown), w["typ"] == "test",
+        guard let w = Markdown.frontmatter(markdown), w["typ"] == "test" else { return nil }
+        // Format 2: `rechenarten: [plus, minus]`, Format 1: `rechenart: plus`
+        let ids = w["rechenarten"].map {
+            $0.trimmingCharacters(in: CharacterSet(charactersIn: "[]")).split(separator: ",").map { $0.trimmingCharacters(in: .whitespaces) }
+        } ?? [w["rechenart"] ?? ""]
+        let arten = ids.compactMap(Rechenart.init(rawValue:))
+        guard arten.count == ids.count, !arten.isEmpty,
               let beginn = w["beginn"],
-              let rechenart = w["rechenart"].flatMap(Rechenart.init(rawValue:)),
               let zahlenraum = w["zahlenraum"].flatMap(Int.init), Zahlenraum.alle.contains(zahlenraum),
               let aufgaben = w["aufgaben"].flatMap(Int.init),
               let richtig = w["richtig"].flatMap(Int.init),
@@ -73,7 +78,7 @@ public struct Zusammenfassung: Sendable, Equatable, Identifiable {
               let zeit = w["zeit_sekunden"].flatMap(Int.init),
               let dauer = w["dauer_sekunden"].flatMap(Int.init)
         else { return nil }
-        self.init(beginn: beginn, rechenart: rechenart, zahlenraum: zahlenraum, aufgaben: aufgaben, richtig: richtig, falsch: falsch, offen: offen, zeitSekunden: zeit, dauerSekunden: dauer)
+        self.init(beginn: beginn, rechenarten: arten, zahlenraum: zahlenraum, aufgaben: aufgaben, richtig: richtig, falsch: falsch, offen: offen, zeitSekunden: zeit, dauerSekunden: dauer)
     }
 
     /// z. B. `29.11.2026 um 10:15`
@@ -91,18 +96,19 @@ public struct Testergebnis: Sendable, Equatable {
     public var anzeigename: String
     /// Zeitpunkt mit Zeitzone, z. B. `2026-11-29T10:15:30+01:00`
     public var beginn: String
-    public var rechenart: Rechenart
+    /// gewählte Rechenarten; jede Aufgabe hat ihre eigene
+    public var rechenarten: [Rechenart]
     public var zahlenraum: Int
     public var zeitSekunden: Int
     public var dauerSekunden: Int
     public var plattform: String
     public var eintraege: [Eintrag]
 
-    public init(kindId: String, anzeigename: String, beginn: String, rechenart: Rechenart, zahlenraum: Int, zeitSekunden: Int, dauerSekunden: Int, plattform: String, eintraege: [Eintrag]) {
+    public init(kindId: String, anzeigename: String, beginn: String, rechenarten: [Rechenart], zahlenraum: Int, zeitSekunden: Int, dauerSekunden: Int, plattform: String, eintraege: [Eintrag]) {
         self.kindId = kindId
         self.anzeigename = anzeigename
         self.beginn = beginn
-        self.rechenart = rechenart
+        self.rechenarten = rechenarten
         self.zahlenraum = zahlenraum
         self.zeitSekunden = zeitSekunden
         self.dauerSekunden = dauerSekunden
@@ -113,7 +119,7 @@ public struct Testergebnis: Sendable, Equatable {
     public var zusammenfassung: Zusammenfassung {
         func zaehle(_ b: Bewertung) -> Int { eintraege.filter { $0.bewertung == b }.count }
         return Zusammenfassung(
-            beginn: beginn, rechenart: rechenart, zahlenraum: zahlenraum, aufgaben: eintraege.count,
+            beginn: beginn, rechenarten: rechenarten, zahlenraum: zahlenraum, aufgaben: eintraege.count,
             richtig: zaehle(.richtig), falsch: zaehle(.falsch), offen: zaehle(.offen),
             zeitSekunden: zeitSekunden, dauerSekunden: dauerSekunden
         )
@@ -132,10 +138,10 @@ public struct Testergebnis: Sendable, Equatable {
         var zeilen = [
             "---",
             "typ: test",
-            "format_version: 1",
+            "format_version: 2",
             "kind: \(Markdown.yamlText(link))",
             "beginn: \(beginn)",
-            "rechenart: \(rechenart.rawValue)",
+            "rechenarten: [\(z.rechenarten.map(\.rawValue).joined(separator: ", "))]",
             "zahlenraum: \(zahlenraum)",
             "aufgaben: \(z.aufgaben)",
             "richtig: \(z.richtig)",
@@ -152,7 +158,7 @@ public struct Testergebnis: Sendable, Equatable {
             "",
             "\(link) hat \(z.richtig) von \(z.aufgaben) Aufgaben richtig gelöst.",
             "",
-            "- **Aufgaben:** \(rechenart.name) bis \(zahlenraum)",
+            "- **Aufgaben:** \(Rechenart.text(z.rechenarten)) bis \(zahlenraum)",
             "- **Zeit:** \(Markdown.minutenText(dauerSekunden)) von \(Markdown.minutenText(zeitSekunden)) Minuten",
             "",
             "| Nr. | Aufgabe | Antwort | Bewertung | Zeit (s) |",

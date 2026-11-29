@@ -26,24 +26,23 @@ class TestTest {
     private fun JsonObject.zahlOderNull(k: String) = this[k]!!.takeUnless { it is JsonNull }?.jsonPrimitive?.int
 
     private fun ausEingabe(e: JsonObject): Testergebnis {
-        val rechenart = Rechenart.ausId(e.text("rechenart"))
         return Testergebnis(
             kindId = e.text("kind_id"),
             anzeigename = e.text("anzeigename"),
             beginn = e.text("beginn"),
-            rechenart = rechenart,
+            rechenarten = e["rechenarten"]!!.jsonArray.map { Rechenart.ausId(it.jsonPrimitive.content) },
             zahlenraum = e.zahl("zahlenraum"),
             zeitSekunden = e.zahl("zeit_sekunden"),
             dauerSekunden = e.zahl("dauer_sekunden"),
             plattform = e.text("plattform"),
             eintraege = e["eintraege"]!!.jsonArray.map { it.jsonObject }.map {
-                Eintrag(Aufgabe(it.zahl("a"), it.zahl("b"), rechenart), it.zahlOderNull("antwort"), it.zahlOderNull("sekunden"))
+                Eintrag(Aufgabe(it.zahl("a"), it.zahl("b"), Rechenart.ausId(it.text("rechenart"))), it.zahlOderNull("antwort"), it.zahlOderNull("sekunden"))
             },
         )
     }
 
     private fun erwartet(z: JsonObject) = Zusammenfassung(
-        z.text("beginn"), Rechenart.ausId(z.text("rechenart")), z.zahl("zahlenraum"), z.zahl("aufgaben"),
+        z.text("beginn"), z["rechenarten"]!!.jsonArray.map { Rechenart.ausId(it.jsonPrimitive.content) }, z.zahl("zahlenraum"), z.zahl("aufgaben"),
         z.zahl("richtig"), z.zahl("falsch"), z.zahl("offen"), z.zahl("zeit_sekunden"), z.zahl("dauer_sekunden"),
     )
 
@@ -66,6 +65,12 @@ class TestTest {
             assertEquals(z, test.zusammenfassung)
             assertEquals(z, Zusammenfassung.ausMarkdown(fall.text("markdown")))
         }
+    }
+
+    @Test
+    fun liestDateienImAltenFormat1() {
+        val alt = testfaelle["alt_v1"]!!.jsonObject
+        assertEquals(erwartet(alt["zusammenfassung"]!!.jsonObject), Zusammenfassung.ausMarkdown(alt.text("markdown")))
     }
 
     @Test

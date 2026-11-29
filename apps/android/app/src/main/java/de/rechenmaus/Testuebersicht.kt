@@ -23,6 +23,7 @@ import de.rechenmaus.kern.Profil
 import de.rechenmaus.kern.Speicher
 import de.rechenmaus.kern.datumText
 import de.rechenmaus.kern.minutenText
+import de.rechenmaus.kern.rechenartenText
 
 @Composable
 fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modifier: Modifier = Modifier) {
@@ -47,7 +48,7 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(datumText(t.beginn), fontSize = 16.sp, color = Farben.Text)
-                            Text("${t.rechenart.bezeichnung} bis ${t.zahlenraum}", fontSize = 14.sp, color = Farben.Lavendel)
+                            Text("${rechenartenText(t.rechenarten)} bis ${t.zahlenraum}", fontSize = 14.sp, color = Farben.Lavendel)
                         }
                         Text("${t.richtig} / ${t.aufgaben}", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Farben.Schullila)
                         Text("⏱️ ${minutenText(t.dauerSekunden)}", fontSize = 16.sp, color = Farben.Text)

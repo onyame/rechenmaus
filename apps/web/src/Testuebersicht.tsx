@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { NAME } from './kern/aufgaben'
+import { rechenartenText } from './kern/aufgaben'
 import { minutenText } from './kern/markdown'
 import type { Profil } from './kern/profil'
 import { testsLaden } from './kern/speicher'
@@ -36,7 +36,7 @@ export function Testuebersicht({ profil, zurueck }: { profil: Profil; zurueck: (
               <tr key={t.beginn}>
                 <td>{datumText(t.beginn)}</td>
                 <td>
-                  {NAME[t.rechenart]} bis {t.zahlenraum}
+                  {rechenartenText(t.rechenarten)} bis {t.zahlenraum}
                 </td>
                 <td className="rechnung">
                   <strong>

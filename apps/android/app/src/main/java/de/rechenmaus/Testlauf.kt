@@ -38,7 +38,7 @@ import kotlinx.coroutines.delay
 @Composable
 fun Testlauf(
     profil: Profil,
-    rechenart: Rechenart,
+    rechenarten: List<Rechenart>,
     zahlenraum: Int,
     anzahl: Int,
     minuten: Int,
@@ -50,7 +50,7 @@ fun Testlauf(
     val startMs = remember { System.currentTimeMillis() }
     val beginn = remember { zeitstempel() }
     val aufgaben = remember {
-        List(anzahl) { Aufgabe.erzeugen(rechenart, zahlenraum).let { it to it.antwortmoeglichkeiten(zahlenraum) } }
+        List(anzahl) { Aufgabe.erzeugenGemischt(rechenarten, zahlenraum).let { it to it.antwortmoeglichkeiten(zahlenraum) } }
     }
     val eintraege = remember { mutableStateListOf<Eintrag>() }
     var aufgabeSeit by remember { mutableLongStateOf(startMs) }
@@ -64,7 +64,7 @@ fun Testlauf(
         val offen = aufgaben.drop(eintraege.size).map { (aufgabe, _) -> Eintrag(aufgabe) }
         fertig(
             Testergebnis(
-                profil.id, profil.anzeigename, beginn, rechenart, zahlenraum, zeitSekunden, dauer,
+                profil.id, profil.anzeigename, beginn, rechenarten, zahlenraum, zeitSekunden, dauer,
                 Testergebnis.PLATTFORM, eintraege.toList() + offen,
             )
         )

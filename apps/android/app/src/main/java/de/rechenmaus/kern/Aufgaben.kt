@@ -55,6 +55,10 @@ data class Aufgabe(val a: Int, val b: Int, val rechenart: Rechenart) {
     }
 
     companion object {
+        /** Aufgabe mit einer zufällig gewählten Rechenart aus der Auswahl. */
+        fun erzeugenGemischt(rechenarten: List<Rechenart>, n: Int, zufall: Random = Random.Default): Aufgabe =
+            erzeugen(rechenarten.random(zufall), n, zufall)
+
         fun erzeugen(rechenart: Rechenart, n: Int, zufall: Random = Random.Default): Aufgabe = when (rechenart) {
             Rechenart.PLUS -> {
                 val summe = zufall.nextInt(1, n + 1)
@@ -77,6 +81,16 @@ data class Aufgabe(val a: Int, val b: Int, val rechenart: Rechenart) {
             }
         }
     }
+}
+
+/** Rechenarten ohne Doppelte in fester Reihenfolge: Plus, Minus, Mal, Geteilt. */
+fun sortiereRechenarten(rechenarten: Collection<Rechenart>): List<Rechenart> =
+    Rechenart.entries.filter { it in rechenarten }
+
+/** z. B. „Plus“, „Plus und Minus“, „Plus, Minus und Mal“ */
+fun rechenartenText(rechenarten: Collection<Rechenart>): String {
+    val namen = sortiereRechenarten(rechenarten).map { it.bezeichnung }
+    return if (namen.size == 1) namen[0] else namen.dropLast(1).joinToString(", ") + " und " + namen.last()
 }
 
 /** Vorgewählter Zahlenraum je Jahrgang. */

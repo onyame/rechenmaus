@@ -5,6 +5,7 @@ import Testing
 private struct TestTestfaelle: Decodable {
     struct Eingabe: Decodable {
         struct Zeile: Decodable {
+            let rechenart: String
             let a: Int
             let b: Int
             let antwort: Int?
@@ -14,7 +15,7 @@ private struct TestTestfaelle: Decodable {
         let kind_id: String
         let anzeigename: String
         let beginn: String
-        let rechenart: String
+        let rechenarten: [String]
         let zahlenraum: Int
         let zeit_sekunden: Int
         let dauer_sekunden: Int
@@ -24,7 +25,7 @@ private struct TestTestfaelle: Decodable {
 
     struct Zusammen: Decodable {
         let beginn: String
-        let rechenart: String
+        let rechenarten: [String]
         let zahlenraum: Int
         let aufgaben: Int
         let richtig: Int
@@ -41,27 +42,38 @@ private struct TestTestfaelle: Decodable {
         let zusammenfassung: Zusammen
     }
 
+    struct Alt: Decodable {
+        let markdown: String
+        let zusammenfassung: Zusammen
+    }
+
     let anzahlen: [Int]
     let zeiten_minuten: [Int]
     let faelle: [Fall]
+    let alt_v1: Alt
 }
 
 private func laden() throws -> TestTestfaelle {
     try testfall("test.json", als: TestTestfaelle.self)
 }
 
+private func arten(_ ids: [String]) throws -> [Rechenart] {
+    try ids.map { try #require(Rechenart(rawValue: $0)) }
+}
+
 private func testergebnis(_ e: TestTestfaelle.Eingabe) throws -> Testergebnis {
-    let rechenart = try #require(Rechenart(rawValue: e.rechenart))
-    return Testergebnis(
-        kindId: e.kind_id, anzeigename: e.anzeigename, beginn: e.beginn, rechenart: rechenart, zahlenraum: e.zahlenraum,
+    Testergebnis(
+        kindId: e.kind_id, anzeigename: e.anzeigename, beginn: e.beginn, rechenarten: try arten(e.rechenarten), zahlenraum: e.zahlenraum,
         zeitSekunden: e.zeit_sekunden, dauerSekunden: e.dauer_sekunden, plattform: e.plattform,
-        eintraege: e.eintraege.map { Eintrag(aufgabe: Aufgabe(a: $0.a, b: $0.b, rechenart: rechenart), antwort: $0.antwort, sekunden: $0.sekunden) }
+        eintraege: try e.eintraege.map {
+            Eintrag(aufgabe: Aufgabe(a: $0.a, b: $0.b, rechenart: try #require(Rechenart(rawValue: $0.rechenart))), antwort: $0.antwort, sekunden: $0.sekunden)
+        }
     )
 }
 
 private func zusammenfassung(_ z: TestTestfaelle.Zusammen) throws -> Zusammenfassung {
     Zusammenfassung(
-        beginn: z.beginn, rechenart: try #require(Rechenart(rawValue: z.rechenart)), zahlenraum: z.zahlenraum, aufgaben: z.aufgaben,
+        beginn: z.beginn, rechenarten: try arten(z.rechenarten), zahlenraum: z.zahlenraum, aufgaben: z.aufgaben,
         richtig: z.richtig, falsch: z.falsch, offen: z.offen, zeitSekunden: z.zeit_sekunden, dauerSekunden: z.dauer_sekunden
     )
 }
@@ -83,6 +95,11 @@ private func zusammenfassung(_ z: TestTestfaelle.Zusammen) throws -> Zusammenfas
         #expect(test.zusammenfassung == z)
         #expect(Zusammenfassung(markdown: fall.markdown) == z)
     }
+}
+
+@Test func liestDateienImAltenFormat1() throws {
+    let alt = try laden().alt_v1
+    #expect(Zusammenfassung(markdown: alt.markdown) == (try zusammenfassung(alt.zusammenfassung)))
 }
 
 @Test func erkenntDateienDieKeinTestSind() throws {

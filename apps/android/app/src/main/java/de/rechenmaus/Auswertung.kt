@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.Bewertung
 import de.rechenmaus.kern.Testergebnis
 import de.rechenmaus.kern.minutenText
+import de.rechenmaus.kern.rechenartenText
 
 @Composable
 fun Auswertung(test: Testergebnis, fertig: () -> Unit, modifier: Modifier = Modifier) {
@@ -42,7 +43,7 @@ fun Auswertung(test: Testergebnis, fertig: () -> Unit, modifier: Modifier = Modi
             Text("⏰ ${z.offen} offen", color = Farben.Offen, fontWeight = FontWeight.Bold)
         }
         Text(
-            "${test.rechenart.bezeichnung} bis ${test.zahlenraum} · ⏱️ ${minutenText(test.dauerSekunden)} von ${minutenText(test.zeitSekunden)} Minuten",
+            "${rechenartenText(test.rechenarten)} bis ${test.zahlenraum} · ⏱️ ${minutenText(test.dauerSekunden)} von ${minutenText(test.zeitSekunden)} Minuten",
             color = Farben.Lavendel,
             fontSize = 14.sp,
         )

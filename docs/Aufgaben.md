@@ -13,7 +13,7 @@ Welche Aufgaben [[README|Rechenmaus]] stellt und nach welchen Regeln sie entsteh
 
 ## Auswahl
 
-Vor dem Üben wählt das Kind die **Rechenart** und den **Zahlenraum**.
+Vor dem Üben wählt das Kind eine oder mehrere **Rechenarten** und den **Zahlenraum**.
 
 | Rechenart | Zeichen | Im Knopf | ID |
 |---|---|---|---|
@@ -23,6 +23,9 @@ Vor dem Üben wählt das Kind die **Rechenart** und den **Zahlenraum**.
 | Division | `:` | Geteilt | `geteilt` |
 
 Zahlenraum: **bis 10, bis 20, bis 100, bis 1000**.
+
+> [!info] Kombinationen
+> Rechenarten lassen sich kombinieren, z. B. Plus und Minus oder alle vier. Antippen wählt eine Rechenart an oder ab, mindestens eine bleibt immer gewählt. Jede Aufgabe bekommt zufällig eine der gewählten Rechenarten, gleich wahrscheinlich. Angezeigt wird die Auswahl immer in der Reihenfolge Plus, Minus, Mal, Geteilt, z. B. „Plus, Minus und Mal bis 20“.
 
 > [!tip] Vorauswahl nach Jahrgang
 > Die Auswahl ist mit **Plus** und dem Zahlenraum des Jahrgangs vorbelegt. Das Kind kann beides ändern.
