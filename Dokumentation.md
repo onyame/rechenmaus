@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – Dokumentation
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-04
 tags:
   - projekt/rechenmaus
   - dokumentation
@@ -339,6 +339,19 @@ Geprüft:
 > [!info] Fernsteuerung des Moto
 > Das Auslesen des Bildschirms (`uiautomator dump`) liefert manchmal eine veraltete Datei. Das Hilfsskript löscht sie jetzt vor jedem Auslesen.
 
+## Schritt 16 – Vorschläge für Android-Design-Richtlinien (2026-12-04)
+
+- Die Android-App mit den Richtlinien unter developer.android.com/design abgeglichen und Vorschläge in [[Android-Design-Vorschlaege]] festgehalten (noch nicht umgesetzt).
+- Wichtigste Punkte:
+  - Querformat: Die Übungsseite mit Zahlenfeld ist zu hoch (etwa 550 dp bei etwa 390 dp Höhe auf dem Moto).
+  - Es fehlt ein eigenes App-Symbol.
+  - Emojis bei Bedienelementen durch Material Symbols ersetzen.
+  - Barrierefreiheit: Mehrfachauswahl als Checkbox, Uhr für TalkBack, große Schrift.
+  - Predictive Back mit Rückfrage im Test.
+
+> [!question] Entscheidung offen
+> Welche Vorschläge sollen umgesetzt werden? Vorgeschlagene Reihenfolge am Ende von [[Android-Design-Vorschlaege]].
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -378,6 +391,7 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
 - [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten (Design auf iPhone und iPad prüfen)
 - [ ] Design auf die Apple Watch übertragen
+- [ ] Vorschläge aus [[Android-Design-Vorschlaege]] auswählen und umsetzen
 - [ ] App-IDs und Signatur festlegen
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
 - [ ] Anmeldeseiten im Browser, Emulator und Simulator ausprobieren
