@@ -9,25 +9,30 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.zifferAnhaengen
 
 private val DunkelGruen = Color(0xFF0F4D29)
 
-/** Großes Zahlenfeld zum Eintippen des Ergebnisses. */
+/** Großes Zahlenfeld zum Eintippen des Ergebnisses. `kompakt`: kleinere Tasten bei wenig Höhe. */
 @Composable
-fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, zahlenraum: Int) {
-    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, zahlenraum: Int, kompakt: Boolean = false) {
+    val abstand = if (kompakt) 6.dp else 10.dp
+    val groesse = if (kompakt) DpSize(80.dp, 50.dp) else DpSize(84.dp, 62.dp)
+    Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(abstand)) {
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = Farben.Karte,
@@ -36,47 +41,54 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
         ) {
             Text(
                 eingabe.ifEmpty { " " },
-                fontSize = 44.sp,
+                fontSize = if (kompakt) 34.sp else 44.sp,
                 fontWeight = FontWeight.Black,
                 color = Farben.Schullila,
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
         }
         listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { reihe ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                reihe.forEach { z -> Taste("$z") { aendern(zifferAnhaengen(eingabe, z, zahlenraum)) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(abstand)) {
+                reihe.forEach { z -> Taste(groesse, onClick = { aendern(zifferAnhaengen(eingabe, z, zahlenraum)) }) { Ziffer("$z") } }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            Taste("⌫", Farben.LavendelHell, Farben.Lavendel, beschreibung = "Löschen") { aendern(eingabe.dropLast(1)) }
-            Taste("0") { aendern(zifferAnhaengen(eingabe, 0, zahlenraum)) }
-            Taste("✔", Farben.Richtig, DunkelGruen, Color.White, aktiv = eingabe.isNotEmpty(), beschreibung = "Fertig", onClick = fertig)
+        Row(horizontalArrangement = Arrangement.spacedBy(abstand)) {
+            Taste(groesse, Farben.LavendelHell, Farben.Lavendel, onClick = { aendern(eingabe.dropLast(1)) }) {
+                Icon(painterResource(R.drawable.symbol_backspace), contentDescription = "Löschen", tint = Farben.Schullila, modifier = Modifier.size(30.dp))
+            }
+            Taste(groesse, onClick = { aendern(zifferAnhaengen(eingabe, 0, zahlenraum)) }) { Ziffer("0") }
+            Taste(groesse, Farben.Richtig, DunkelGruen, aktiv = eingabe.isNotEmpty(), onClick = fertig) {
+                Icon(painterResource(R.drawable.symbol_check), contentDescription = "Fertig", tint = Color.White, modifier = Modifier.size(34.dp))
+            }
         }
     }
 }
 
 @Composable
+private fun Ziffer(text: String) {
+    Text(text, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+}
+
+@Composable
 private fun Taste(
-    text: String,
+    groesse: DpSize,
     flaeche: Color = Farben.Kaese,
     sockel: Color = Farben.KaeseDunkel,
-    schrift: Color = Farben.Schullila,
     aktiv: Boolean = true,
-    beschreibung: String? = null,
     onClick: () -> Unit,
+    inhalt: @Composable () -> Unit,
 ) {
     val form = RoundedCornerShape(20.dp)
-    Box(Modifier.size(width = 84.dp, height = 68.dp)) {
-        Surface(shape = form, color = if (aktiv) sockel else Color.Transparent, modifier = Modifier.size(width = 84.dp, height = 68.dp)) {}
+    Box(Modifier.size(groesse.width, groesse.height + 6.dp)) {
+        Surface(shape = form, color = if (aktiv) sockel else Color.Transparent, modifier = Modifier.size(groesse.width, groesse.height + 6.dp)) {}
         Surface(
             onClick = onClick,
             enabled = aktiv,
             shape = form,
             color = if (aktiv) flaeche else flaeche.copy(alpha = 0.35f),
-            contentColor = schrift,
-            modifier = Modifier.size(width = 84.dp, height = 62.dp).semantics { if (beschreibung != null) contentDescription = beschreibung },
+            modifier = Modifier.size(groesse),
         ) {
-            Box(contentAlignment = Alignment.Center) { Text(text, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold) }
+            Box(contentAlignment = Alignment.Center) { inhalt() }
         }
     }
 }

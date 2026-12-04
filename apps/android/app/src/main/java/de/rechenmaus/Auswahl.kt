@@ -1,7 +1,11 @@
 package de.rechenmaus
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -54,17 +58,8 @@ fun Auswahl(
     var anzahl by remember { mutableIntStateOf(letzte?.anzahl ?: 10) }
     var minuten by remember { mutableIntStateOf(letzte?.minuten ?: 5) }
 
-    Column(
-        modifier = modifier.verticalScroll(rememberScrollState()).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Kopf("Hallo ${profil.anzeigename}! 🐭")
-        Wahlreihe {
-            Wahlknopf("🏋️", "Üben", modus == Modus.UEBEN, Modifier.width(96.dp)) { modus = Modus.UEBEN }
-            Wahlknopf("📝", "Test", modus == Modus.TEST, Modifier.width(96.dp)) { modus = Modus.TEST }
-        }
-        Karte {
+    val rechnenKarte: @Composable (Modifier) -> Unit = { karteModifier ->
+        Karte(karteModifier) {
             Frage("🧮 Was möchtest du rechnen?")
             Text("Du kannst mehrere wählen.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Farben.Lavendel)
             Wahlreihe {
@@ -89,19 +84,45 @@ fun Auswahl(
                 Wahlknopf("🔢", "Eintippen", antwortart == Antwortart.EINGABE, Modifier.width(96.dp)) { antwortart = Antwortart.EINGABE }
             }
         }
-        if (modus == Modus.TEST) {
-            Karte {
-                Frage("📋 Wie viele Aufgaben?")
-                Wahlreihe {
-                    ANZAHLEN.forEach { n -> Wahlknopf("$n", "Aufgaben", n == anzahl, Modifier.weight(1f)) { anzahl = n } }
-                }
-                Frage("⏱️ Wie viel Zeit?")
-                Wahlreihe {
-                    ZEITEN_MINUTEN.forEach { m -> Wahlknopf("$m", "Minuten", m == minuten, Modifier.weight(1f)) { minuten = m } }
-                }
+    }
+
+    val testKarte: @Composable (Modifier) -> Unit = { karteModifier ->
+        Karte(karteModifier) {
+            Frage("📋 Wie viele Aufgaben?")
+            Wahlreihe {
+                ANZAHLEN.forEach { n -> Wahlknopf("$n", "Aufgaben", n == anzahl, Modifier.weight(1f)) { anzahl = n } }
+            }
+            Frage("⏱️ Wie viel Zeit?")
+            Wahlreihe {
+                ZEITEN_MINUTEN.forEach { m -> Wahlknopf("$m", "Minuten", m == minuten, Modifier.weight(1f)) { minuten = m } }
             }
         }
-        Hauptknopf("Los geht's! ▶️") { los(Einstellung(modus, rechenarten, zahlenraum, antwortart, anzahl, minuten)) }
-        Nebenknopf("📊 Meine Tests", meineTests)
+    }
+
+    BoxWithConstraints(modifier) {
+        // Tablet im Testmodus: Rechnen- und Test-Karte nebeneinander
+        val nebeneinander = maxWidth >= 720.dp && modus == Modus.TEST
+        Column(
+            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Kopf("Hallo ${profil.anzeigename}! 🐭")
+            Wahlreihe {
+                Wahlknopf("🏋️", "Üben", modus == Modus.UEBEN, Modifier.width(96.dp)) { modus = Modus.UEBEN }
+                Wahlknopf("📝", "Test", modus == Modus.TEST, Modifier.width(96.dp)) { modus = Modus.TEST }
+            }
+            if (nebeneinander) {
+                Row(Modifier.widthIn(max = 1060.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                    rechnenKarte(Modifier.weight(1f))
+                    testKarte(Modifier.weight(1f))
+                }
+            } else {
+                rechnenKarte(Modifier)
+                if (modus == Modus.TEST) testKarte(Modifier)
+            }
+            Hauptknopf("Los geht's", R.drawable.symbol_play_arrow) { los(Einstellung(modus, rechenarten, zahlenraum, antwortart, anzahl, minuten)) }
+            Nebenknopf("📊 Meine Tests", meineTests)
+        }
     }
 }

@@ -55,6 +55,17 @@ Festgelegt in `shared/design/farben.json`. Alle Plattformen nutzen genau diese W
 
 Schrift: abgerundete Systemschrift (iOS: SF Rounded; Web: `ui-rounded` mit Ersatzschriften; Android: Systemschrift, fett).
 
+## Symbole (Android)
+
+- **Bedienelemente** nutzen Material Symbols Rounded (gefüllt) als Vektorgrafiken in `apps/android/app/src/main/res/drawable/symbol_*.xml`: Zurück, Löschen, Fertig, Los, Uhr, richtig, falsch, offen. Zurück und Löschen spiegeln sich bei Rechts-nach-links-Sprachen.
+- **Emojis** nur als Schmuck (🐭, 🧀, 🎉) und auf den bunten Wahlknöpfen. Für TalkBack haben Käse-Reihe und Zähler eine Beschreibung („4 Käsestücke“).
+
+## App-Symbol (Android)
+
+Adaptives Symbol: weißer Mäusekopf mit gelben Innenohren, gelber Nase und lila Schnurrhaaren auf Schul-Lila, dazu eine einfarbige Fassung für themenfarbige Symbole ab Android 13. Alle Teile liegen im sicheren Bereich (Kreis mit Radius 33 um die Mitte von 108 × 108).
+
+![[bilder/android-app-symbol.jpg]]
+
 ## Logo
 
 - Quelle: Logo „Mainzig Artig – KGS“ von der Website der KGS Mainzer Straße.

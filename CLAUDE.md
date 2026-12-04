@@ -11,6 +11,7 @@ Plattformen: Web (Desktop und mobil), Android, iOS (iPhone und iPad) und watchOS
 - `apps/apple/`: iOS- und watchOS-App
 - `shared/inhalte/`: Aufgaben und Lernziele, die alle Plattformen gemeinsam nutzen
 - `shared/design/`: Farben, Maskottchen, Icons
+- `werkzeuge/`: Hilfsskripte für Prüfungen von Hand (z. B. `android_geraet.py` für ein per USB verbundenes Gerät)
 - `docs/`: Konzepte, u. a. `docs/Technologie.md`, `docs/Datenspeicherung.md`, `docs/Aufgaben.md` (Regeln für Aufgaben), `docs/Design.md` (Farben, Bausteine, Logo) und `docs/User-Stories.md`
 - `Dokumentation.md`: laufendes Arbeitsprotokoll
 
@@ -35,7 +36,9 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 ## Design
 
 - Farben nur aus `shared/design/farben.json` (Schul-Lila `#332565`, Käse-Gelb, Signalfarben). Je Plattform: `index.css` (CSS-Variablen), `Design.kt` (`Farben`), `Design.swift` (`Farben`).
-- Bausteine wiederverwenden: Wahlknopf, Antwortknopf, Hauptknopf, Nebenknopf, Pille, Karte, Kopf.
+- Bausteine wiederverwenden: Wahlknopf, Antwortknopf, Hauptknopf, Nebenknopf, Pille, Karte, Kopf; Android zusätzlich `Aufgabenseite` (hochkant/quer) und `SymbolText`.
+- Android-Bedienelemente mit Material Symbols (`res/drawable/symbol_*.xml`), keine Emojis. Emojis nur als Schmuck.
+- Compose: Breitengrenzen als `widthIn(max = …).fillMaxWidth()`, nicht umgekehrt.
 - Textfarben brauchen mindestens 4,5 : 1 Kontrast.
 
 ## Befehle

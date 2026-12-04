@@ -20,18 +20,27 @@ Abgleich der Android-App von [[README|Rechenmaus]] mit den Richtlinien unter [de
 
 ## Hohe Priorität
 
-### 1. Querformat und große Bildschirme (adaptive Layouts)
+### 1. Querformat und große Bildschirme (adaptive Layouts) ✅
+
+> [!tip] Umgesetzt in Schritt 17
+> Siehe [[Dokumentation]].
 
 - **Problem:** Die App lässt sich drehen. Im Querformat hat das Moto nur etwa 390 dp Höhe. Die Übungsseite mit Zahlenfeld braucht etwa 550 dp (Kopfzeile 56, Aufgabe 70, Anzeige 60, vier Tastenreihen 300, Abstände). Unten wird abgeschnitten, und es lässt sich nicht scrollen.
 - **Vorschlag:** Window Size Classes nutzen. Bei geringer Höhe oder im Querformat zweispaltig: links Aufgabe und Rückmeldung, rechts Antworten bzw. Zahlenfeld. Auf Tablets die Auswahlseite zweispaltig (Rechenart und Zahlenraum links, Test-Einstellungen rechts).
 - **Prüfen:** mit dem Emulator in veränderbarer Größe und auf dem Moto im Querformat.
 
-### 2. App-Symbol
+### 2. App-Symbol ✅
+
+> [!tip] Umgesetzt in Schritt 17
+> Siehe [[Dokumentation]].
 
 - **Problem:** Die App hat kein eigenes Symbol, der Startbildschirm zeigt das Android-Standardsymbol.
 - **Vorschlag:** Adaptives Symbol mit Vordergrund (Maus oder „+“ in Weiß/Gelb), Hintergrund in Schul-Lila und einer **einfarbigen Fassung** für themenfarbige Symbole ab Android 13.
 
-### 3. Symbole statt Emojis für Bedienelemente
+### 3. Symbole statt Emojis für Bedienelemente ✅
+
+> [!tip] Umgesetzt in Schritt 17
+> Zurück, Löschen, Fertig, Los, Uhr, richtig, falsch, offen. Emojis bleiben als Schmuck (🐭, 🧀, 🎉) und bei den bunten Wahlknöpfen (🏋️, 📝, 👆, 🔢).
 
 - **Problem:** Emojis sehen je nach Android-Version unterschiedlich aus. Auf Android 9 war ✅ nur ein blasser grauer Haken. ⬅️ und ⌫ sind als Emoji klein und uneinheitlich.
 - **Vorschlag:** Für Bedienelemente Material Symbols nutzen (Zurück-Pfeil `ArrowBack` gespiegelt für Rechts-nach-links, Löschen `Backspace`, Fertig `Check`, Richtig/Falsch `CheckCircle`/`Cancel`, Uhr `Timer`). Emojis nur als Schmuck (🐭, 🧀) und dann ohne Bedeutung für die Bedienung.

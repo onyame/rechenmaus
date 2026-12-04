@@ -352,6 +352,41 @@ Geprüft:
 > [!question] Entscheidung offen
 > Welche Vorschläge sollen umgesetzt werden? Vorgeschlagene Reihenfolge am Ende von [[Android-Design-Vorschlaege]].
 
+## Schritt 17 – Android: Querformat, App-Symbol, Symbole statt Emojis (2026-12-04)
+
+Umsetzung der Punkte 1 bis 3 aus [[Android-Design-Vorschlaege]].
+
+- **Querformat und große Bildschirme:**
+  - Neue Seitenvorlage `Aufgabenseite` in `Design.kt` für Üben und Test: hochkant untereinander, bei wenig Höhe (Querformat) zweispaltig. Links stehen Kopfzeile, Aufgabe und Rückmeldung, rechts Antworten bzw. Zahlenfeld.
+  - Bei unter 600 dp Höhe wird das Zahlenfeld kompakt (Tasten 80 × 50 dp).
+  - Auswertung im Querformat zweispaltig (links Zusammenfassung und „Fertig“, rechts die Aufgabenliste).
+  - Auswahlseite: Ab 720 dp Breite stehen im Testmodus Rechnen- und Test-Karte nebeneinander (Tablets).
+  - Fehler behoben: `fillMaxWidth().widthIn(max = …)` hob die Breitengrenze auf. Jetzt `widthIn(max = …).fillMaxWidth()`, Karten und Kopfleiste bleiben auf breiten Bildschirmen mittig und begrenzt.
+- **App-Symbol:** adaptives Symbol (`mipmap-anydpi-v26/ic_launcher.xml`) mit Mäusekopf auf Schul-Lila und einfarbiger Fassung für Android 13+. Beschreibung in [[Design]].
+- **Symbole statt Emojis:**
+  - Material Symbols Rounded als Vektorgrafiken (`res/drawable/symbol_*.xml`, aus dem offiziellen Google-Repository, Apache-Lizenz 2.0) für Zurück, Löschen, Fertig, Los, Uhr, richtig, falsch, offen.
+  - Neue Bausteine `SymbolText` und `Pille` mit Symbol, `Hauptknopf` mit Symbol.
+  - Käse-Zähler, Käse-Reihe, Aufgabennummer und Restzeit haben eine Beschreibung für TalkBack, die Rückmeldung wird angesagt (Live-Region).
+- **Werkzeug:** `werkzeuge/android_geraet.py` steuert ein per USB verbundenes Android-Gerät: Texte und Beschreibungen finden, antippen, Screenshots, Drehen mit Wiederherstellen der Einstellungen. Bisher lag das Skript in `/tmp` und wurde von macOS gelöscht.
+
+Geprüft auf dem Moto g6 plus (Android 9, Dichte 3,0, im Querformat etwa 670 × 335 dp):
+
+| Prüfung | Ergebnis |
+|---|---|
+| App-Symbol im App-Menü | ✅ Mäusekopf auf Lila |
+| Üben quer, Auswählen | ✅ Aufgabe links, Antworten rechts |
+| Üben quer, Zahlenfeld | ✅ passt vollständig, falsche Eingabe wird geleert |
+| Auswertung hoch und quer | ✅ Symbole statt ✅/❌, quer zweispaltig |
+| Auswahlseite quer | ✅ Karten begrenzt und mittig, scrollbar |
+| Auswahlseite Tablet (720 dp) | ❌ nicht geprüft, kein Tablet und kein Emulator gestartet |
+
+![[bilder/android-querformat-zahlenfeld.jpg]]
+
+![[bilder/android-auswertung-hoch-quer.jpg]]
+
+> [!note] Daten auf dem Moto
+> Für die Prüfung der Auswertung wurde ein kurzer Test gemacht und die entstandene Datei danach gezielt gelöscht. Liekes 13 Tests sind unverändert. Die Bildschirmdrehung wurde nach jeder Prüfung auf die vorige Einstellung zurückgesetzt.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -391,7 +426,9 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
 - [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten (Design auf iPhone und iPad prüfen)
 - [ ] Design auf die Apple Watch übertragen
-- [ ] Vorschläge aus [[Android-Design-Vorschlaege]] auswählen und umsetzen
+- [x] Android: Querformat, App-Symbol, Symbole statt Emojis (Punkte 1–3 aus [[Android-Design-Vorschlaege]])
+- [ ] Android: Barrierefreiheit, Predictive Back, Theme, Startbildschirm (Punkte 4–9)
+- [ ] Tablet-Layout im Emulator prüfen
 - [ ] App-IDs und Signatur festlegen
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben
 - [ ] Anmeldeseiten im Browser, Emulator und Simulator ausprobieren

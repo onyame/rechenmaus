@@ -14,5 +14,6 @@ Mathe-App für die Grundschule, zuerst für die 1. Klasse (Erstis).
 | `shared/inhalte/` | Aufgaben, Lernziele, Level – plattformunabhängig |
 | `shared/design/` | Farben, Schriften, Maskottchen, Icons |
 | `docs/` | Konzepte und Hintergrundtexte |
+| `werkzeuge/` | Hilfsskripte für Prüfungen von Hand |
 
 Arbeitsfortschritt: siehe [[Dokumentation]].

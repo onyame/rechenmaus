@@ -1,16 +1,8 @@
 package de.rechenmaus
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,12 +12,10 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Aufgabe
 import de.rechenmaus.kern.Eintrag
@@ -93,29 +83,27 @@ fun Testlauf(
         if (eintraege.size == anzahl) beenden()
     }
 
-    Column(modifier = modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+    Aufgabenseite(
+        modifier = modifier,
+        kopfzeile = {
             Zurueckknopf("Test abbrechen", abbrechen)
-            Pille("${nr + 1} / $anzahl")
-            Pille("⏱️ ${minutenText(restSekunden)}", if (restSekunden <= 10) Farben.Falsch else Farben.Schullila)
-        }
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(if (antwortart == Antwortart.EINGABE) 14.dp else 24.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Aufgabentext(aufgabe.text)
+            Pille("${nr + 1} / $anzahl", modifier = Modifier.semantics { contentDescription = "Aufgabe ${nr + 1} von $anzahl" })
+            Pille(
+                minutenText(restSekunden),
+                if (restSekunden <= 10) Farben.Falsch else Farben.Schullila,
+                symbol = R.drawable.symbol_timer,
+                modifier = Modifier.semantics { contentDescription = "Restzeit ${minutenText(restSekunden)}" },
+            )
+        },
+        aufgabe = { Aufgabentext(aufgabe.text) },
+        antworten = { kompakt ->
             if (antwortart == Antwortart.EINGABE) {
-                Zahlenfeld(eingabe, { eingabe = it }, { waehle(eingabe.toInt()) }, zahlenraum)
+                Zahlenfeld(eingabe, { eingabe = it }, { waehle(eingabe.toInt()) }, zahlenraum, kompakt)
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     antworten.forEach { antwort -> Antwortknopf(antwort) { waehle(antwort) } }
                 }
             }
-        }
-    }
+        },
+    )
 }

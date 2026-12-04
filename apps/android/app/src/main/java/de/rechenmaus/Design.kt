@@ -5,6 +5,9 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,6 +22,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -117,7 +121,7 @@ fun Wahlknopf(oben: String, unten: String, gewaehlt: Boolean, modifier: Modifier
 @Composable
 fun Wahlreihe(inhalt: @Composable RowScope.() -> Unit) {
     Row(
-        modifier = Modifier.fillMaxWidth().widthIn(max = 440.dp),
+        modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterHorizontally),
         content = inhalt,
     )
@@ -141,9 +145,9 @@ fun Antwortknopf(antwort: Int, onClick: () -> Unit) {
     }
 }
 
-/** Lila Hauptknopf, z. B. „Los geht's!“. */
+/** Lila Hauptknopf, z. B. „Los geht's!“, optional mit Symbol dahinter. */
 @Composable
-fun Hauptknopf(text: String, enabled: Boolean = true, onClick: () -> Unit) {
+fun Hauptknopf(text: String, symbol: Int? = null, enabled: Boolean = true, onClick: () -> Unit) {
     Box(Modifier.background(if (enabled) Farben.SchullilaDunkel else Color.Transparent, CircleShape).padding(bottom = 6.dp)) {
         Button(
             onClick = onClick,
@@ -153,6 +157,9 @@ fun Hauptknopf(text: String, enabled: Boolean = true, onClick: () -> Unit) {
             colors = ButtonDefaults.buttonColors(containerColor = Farben.Schullila, disabledContainerColor = Farben.Schullila.copy(alpha = 0.35f), disabledContentColor = Color.White),
         ) {
             Text(text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+            if (symbol != null) {
+                Icon(painterResource(symbol), contentDescription = null, modifier = Modifier.padding(start = 8.dp).size(28.dp))
+            }
         }
     }
 }
@@ -174,26 +181,86 @@ fun Zurueckknopf(beschreibung: String, onClick: () -> Unit) {
         border = BorderStroke(3.dp, Farben.Lavendel),
         modifier = Modifier.size(56.dp).semantics { role = Role.Button },
     ) {
-        Box(contentAlignment = Alignment.Center) { Text("⬅️", fontSize = 24.sp) }
+        Box(contentAlignment = Alignment.Center) {
+            Icon(painterResource(R.drawable.symbol_arrow_back), contentDescription = beschreibung, tint = Farben.Schullila, modifier = Modifier.size(30.dp))
+        }
     }
 }
 
-/** Lila Kapsel für Zähler und Uhr. */
+/** Lila Kapsel für Zähler und Uhr, optional mit Symbol davor. */
 @Composable
-fun Pille(text: String, farbe: Color = Farben.Schullila) {
-    Text(
-        text,
-        color = Color.White,
-        fontSize = 20.sp,
-        fontWeight = FontWeight.ExtraBold,
-        modifier = Modifier.clip(CircleShape).background(farbe).padding(horizontal = 16.dp, vertical = 6.dp),
-    )
+fun Pille(text: String, farbe: Color = Farben.Schullila, symbol: Int? = null, modifier: Modifier = Modifier) {
+    Row(
+        modifier = modifier.clip(CircleShape).background(farbe).padding(horizontal = 14.dp, vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        if (symbol != null) Icon(painterResource(symbol), contentDescription = null, tint = Color.White, modifier = Modifier.size(22.dp))
+        Text(text, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold)
+    }
+}
+
+/** Symbol mit farbigem Text, z. B. für „4 richtig“. */
+@Composable
+fun SymbolText(symbol: Int, text: String, farbe: Color, groesse: Dp = 20.dp) {
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        Icon(painterResource(symbol), contentDescription = null, tint = farbe, modifier = Modifier.size(groesse))
+        Text(text, color = farbe, fontWeight = FontWeight.Bold)
+    }
+}
+
+/**
+ * Seite mit Aufgabe und Antworten. Hochkant untereinander; bei wenig Höhe (Querformat)
+ * zweispaltig: links Kopfzeile, Aufgabe und Rückmeldung, rechts die Antworten.
+ * `antworten` bekommt `kompakt = true`, wenn wenig Höhe da ist.
+ */
+@Composable
+fun Aufgabenseite(
+    kopfzeile: @Composable RowScope.() -> Unit,
+    aufgabe: @Composable () -> Unit,
+    antworten: @Composable (kompakt: Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    unten: @Composable () -> Unit = {},
+) {
+    BoxWithConstraints(modifier) {
+        val querformat = maxWidth > maxHeight && maxHeight < 600.dp
+        val kompakt = maxHeight < 600.dp
+        if (querformat) {
+            Row(Modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically, content = kopfzeile)
+                    Column(
+                        Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        aufgabe()
+                        unten()
+                    }
+                }
+                Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.Center) { antworten(true) }
+            }
+        } else {
+            Column(Modifier.fillMaxSize().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically, content = kopfzeile)
+                Column(
+                    Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(if (kompakt) 12.dp else 20.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    aufgabe()
+                    antworten(kompakt)
+                    unten()
+                }
+            }
+        }
+    }
 }
 
 /** Weiße Karte mit runden Ecken. */
 @Composable
 fun Karte(modifier: Modifier = Modifier, inhalt: @Composable ColumnScope.() -> Unit) {
-    Surface(shape = EckenKarte, color = Farben.Karte, shadowElevation = 3.dp, modifier = modifier.fillMaxWidth().widthIn(max = 520.dp)) {
+    Surface(shape = EckenKarte, color = Farben.Karte, shadowElevation = 3.dp, modifier = modifier.widthIn(max = 520.dp).fillMaxWidth()) {
         Column(
             modifier = Modifier.padding(16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -212,7 +279,7 @@ fun Frage(text: String) {
 /** Lila Kopfleiste mit weißem Schullogo und Begrüßung. */
 @Composable
 fun Kopf(text: String) {
-    MitSockel(Farben.SchullilaDunkel, 6.dp, Modifier.fillMaxWidth().widthIn(max = 520.dp)) {
+    MitSockel(Farben.SchullilaDunkel, 6.dp, Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
         Row(
             modifier = Modifier.fillMaxWidth().background(Farben.Schullila, EckenKnopf).padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,

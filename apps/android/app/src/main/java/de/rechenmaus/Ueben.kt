@@ -1,11 +1,8 @@
 package de.rechenmaus
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,8 +11,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,37 +63,32 @@ fun Ueben(
         }
     }
 
-    Column(modifier = modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+    Aufgabenseite(
+        modifier = modifier,
+        kopfzeile = {
             Zurueckknopf("Zurück zur Auswahl", zurueck)
-            Pille("🧀 $kaese")
-        }
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(if (antwortart == Antwortart.EINGABE) 14.dp else 24.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Aufgabentext(aufgabe.text)
+            Pille("🧀 $kaese", modifier = Modifier.semantics { contentDescription = "$kaese Käsestücke" })
+        },
+        aufgabe = { Aufgabentext(aufgabe.text) },
+        antworten = { kompakt ->
             if (antwortart == Antwortart.EINGABE) {
-                Zahlenfeld(eingabe, { eingabe = it }, { antworten(eingabe.toInt()) }, zahlenraum)
+                Zahlenfeld(eingabe, { eingabe = it }, { antworten(eingabe.toInt()) }, zahlenraum, kompakt)
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                     antworten.forEach { antwort -> Antwortknopf(antwort) { antworten(antwort) } }
                 }
             }
+        },
+        unten = {
             Text(
                 rueckmeldung,
                 fontSize = 26.sp,
                 fontWeight = FontWeight.ExtraBold,
                 color = if (geloest) Farben.Richtig else Farben.Falsch,
-                modifier = Modifier.heightIn(min = 36.dp),
+                modifier = Modifier.heightIn(min = 36.dp).semantics { liveRegion = LiveRegionMode.Polite },
             )
-        }
-    }
+        },
+    )
 }
 
 /** Große lila Aufgabe, z. B. „3 + 4 = ?“. */

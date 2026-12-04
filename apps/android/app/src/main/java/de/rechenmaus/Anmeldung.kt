@@ -63,7 +63,7 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
                 }
             }
         }
-        Hauptknopf("Los geht's! ▶️", enabled = bereit) {
+        Hauptknopf("Los geht's", R.drawable.symbol_play_arrow, enabled = bereit) {
             stufe?.let { fertig(Profil.erstellen(name, it, LocalDate.now().toString())) }
         }
     }

@@ -52,7 +52,7 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
                             Text("${rechenartenText(t.rechenarten)} bis ${t.zahlenraum}" + if (t.antwortart == Antwortart.EINGABE) " 🔢" else "", fontSize = 14.sp, color = Farben.Lavendel)
                         }
                         Text("${t.richtig} / ${t.aufgaben}", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Farben.Schullila)
-                        Text("⏱️ ${minutenText(t.dauerSekunden)}", fontSize = 16.sp, color = Farben.Text)
+                        SymbolText(R.drawable.symbol_timer, minutenText(t.dauerSekunden), Farben.Text, 18.dp)
                     }
                 }
             }
