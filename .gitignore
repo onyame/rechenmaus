@@ -30,3 +30,6 @@ Pods/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# Python
+__pycache__/
