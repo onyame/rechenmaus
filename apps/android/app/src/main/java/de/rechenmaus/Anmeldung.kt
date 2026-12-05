@@ -18,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -43,9 +44,9 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         GrossesLogo()
-        Text("Hallo! 🐭", fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+        Text(stringResource(R.string.hallo), fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
         Karte {
-            Frage("✏️ Wie heißt du?")
+            Frage(stringResource(R.string.frage_name))
             OutlinedTextField(
                 value = name,
                 onValueChange = { if (it.length <= MAX_NAMENSLAENGE) name = it },
@@ -56,14 +57,14 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
                 colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Farben.Schullila, unfocusedBorderColor = Farben.Lavendel),
                 modifier = Modifier.fillMaxWidth(),
             )
-            Frage("🎒 In welche Klasse gehst du?")
+            Frage(stringResource(R.string.frage_klasse))
             Wahlreihe {
                 JAHRGANGSSTUFEN.forEach { s ->
-                    Wahlknopf("$s", jahrgangsname(s), s == stufe, Modifier.weight(1f), beschreibung = "$s. Klasse, ${jahrgangsname(s)}") { stufe = s }
+                    Wahlknopf("$s", jahrgangsname(s), s == stufe, Modifier.weight(1f), beschreibung = stringResource(R.string.klasse_beschreibung, s, jahrgangsname(s))) { stufe = s }
                 }
             }
         }
-        Hauptknopf("Los geht's", R.drawable.symbol_play_arrow, enabled = bereit) {
+        Hauptknopf(stringResource(R.string.los), R.drawable.symbol_play_arrow, enabled = bereit) {
             stufe?.let { fertig(Profil.erstellen(name, it, LocalDate.now().toString())) }
         }
     }

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fenster der App: Papier-Hintergrund, damit beim Start nichts weiß aufblitzt -->
+    <style name="Theme.Rechenmaus" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/hintergrund_papier</item>
+    </style>
+
+    <!-- Startbildschirm (core-splashscreen, auch unter Android 9): Mäusekopf auf Schul-Lila -->
+    <style name="Theme.Rechenmaus.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/ic_launcher_hintergrund</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_vordergrund</item>
+        <item name="postSplashScreenTheme">@style/Theme.Rechenmaus</item>
+    </style>
+</resources>

@@ -74,18 +74,27 @@ Abgleich der Android-App von [[README|Rechenmaus]] mit den Richtlinien unter [de
 - **Dunkles Design:** Ein dunkles Farbschema für den Abend. Für Kinder optional; mindestens die Anzeige prüfen, wenn das System dunkel eingestellt ist.
 - **Dynamische Farben** (Farben aus dem Hintergrundbild) bewusst **nicht** nutzen, weil die Schulfarben zur Marke gehören.
 
-### 7. Startbildschirm (Splash Screen)
+### 7. Startbildschirm (Splash Screen) ✅
+
+> [!tip] Umgesetzt in Schritt 19
+> Siehe [[Dokumentation]].
 
 - Ab Android 12 zeigt das System beim Start automatisch einen Startbildschirm. Mit der SplashScreen-API (`core-splashscreen`) Schul-Lila als Hintergrund und das App-Symbol festlegen, auch für Android 9 (Moto) einheitlich.
 - Das Fenster-Theme im Manifest (`Theme.Material.Light.NoActionBar`) auf ein eigenes Theme mit dem Papier-Hintergrund umstellen, damit beim Start kein weißes Aufblitzen entsteht.
 
-### 8. Bewegung und Haptik
+### 8. Bewegung und Haptik ✅
+
+> [!tip] Umgesetzt in Schritt 19
+> Vibration folgt der Systemeinstellung; eine eigene Einstellung in der App gibt es noch nicht.
 
 - Übergänge zwischen den Seiten mit `AnimatedContent` (kurzes Gleiten oder Überblenden).
 - Kurzes Vibrieren bei richtig/falsch über `HapticFeedback`, sparsam und abschaltbar.
 - Kleine Belohnungsanimation bei „Super! 🧀“ (Käse springt in den Zähler).
 
-### 9. Texte in Ressourcen
+### 9. Texte in Ressourcen ✅
+
+> [!tip] Umgesetzt in Schritt 19
+> Siehe [[Dokumentation]].
 
 - Alle Texte stehen fest im Kotlin-Code. In `strings.xml` verschieben: Voraussetzung für Übersetzungen und für die App-Sprache pro App ab Android 13. Mehrzahl über `plurals` („1 Aufgabe“, „5 Aufgaben“).
 

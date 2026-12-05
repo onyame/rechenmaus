@@ -24,7 +24,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -41,11 +43,12 @@ import de.rechenmaus.kern.zeitstempel
 import kotlinx.coroutines.delay
 
 /** Ansage für TalkBack; ändert sich nur an wenigen Zeitpunkten. */
+@Composable
 private fun zeitansage(rest: Int): String = when {
-    rest <= 0 -> "Die Zeit ist um"
-    rest <= 10 -> "Noch 10 Sekunden"
-    rest <= 30 -> "Noch 30 Sekunden"
-    rest <= 60 -> "Noch 1 Minute"
+    rest <= 0 -> stringResource(R.string.ansage_zeit_um)
+    rest <= 10 -> stringResource(R.string.ansage_10_sekunden)
+    rest <= 30 -> stringResource(R.string.ansage_30_sekunden)
+    rest <= 60 -> stringResource(R.string.ansage_1_minute)
     else -> ""
 }
 
@@ -86,14 +89,14 @@ fun Testlauf(
     if (abbrechenFragen) {
         AlertDialog(
             onDismissRequest = { abbrechenFragen = false },
-            title = { Text("Test abbrechen?", fontWeight = FontWeight.ExtraBold, color = Farben.Schullila) },
-            text = { Text("Der Test wird nicht gespeichert.", fontSize = 18.sp) },
+            title = { Text(stringResource(R.string.test_abbrechen_frage), fontWeight = FontWeight.ExtraBold, color = Farben.Schullila) },
+            text = { Text(stringResource(R.string.test_abbrechen_hinweis), fontSize = 18.sp) },
             confirmButton = {
-                TextButton(onClick = abbrechen) { Text("Abbrechen", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Farben.Falsch) }
+                TextButton(onClick = abbrechen) { Text(stringResource(R.string.abbrechen), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Farben.Falsch) }
             },
             dismissButton = {
                 TextButton(onClick = { abbrechenFragen = false }) {
-                    Text("Weiter rechnen", fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Farben.Schullila)
+                    Text(stringResource(R.string.weiter_rechnen), fontSize = 18.sp, fontWeight = FontWeight.Bold, color = Farben.Schullila)
                 }
             },
             containerColor = Farben.Karte,
@@ -136,23 +139,26 @@ fun Testlauf(
     Aufgabenseite(
         modifier = modifier,
         kopfzeile = {
-            Zurueckknopf("Test abbrechen") { abbrechenFragen = true }
-            Pille("${nr + 1} / $anzahl", modifier = Modifier.semantics { contentDescription = "Aufgabe ${nr + 1} von $anzahl" })
+            Zurueckknopf(stringResource(R.string.test_abbrechen)) { abbrechenFragen = true }
+            val nummer = stringResource(R.string.aufgabe_von, nr + 1, anzahl)
+            Pille("${nr + 1} / $anzahl", modifier = Modifier.clearAndSetSemantics { contentDescription = nummer })
+            val restzeit = stringResource(R.string.restzeit, minutenText(restSekunden))
+            val ansage = zeitansage(restSekunden)
             Box {
                 Pille(
                     minutenText(restSekunden),
                     if (restSekunden <= 10) Farben.Falsch else Farben.Schullila,
                     symbol = R.drawable.symbol_timer,
-                    modifier = Modifier.semantics { contentDescription = "Restzeit ${minutenText(restSekunden)}" },
+                    modifier = Modifier.clearAndSetSemantics { contentDescription = restzeit },
                 )
                 // TalkBack sagt die Restzeit nur bei 1 Minute, 30 und 10 Sekunden an, nicht jede Sekunde
                 Box(Modifier.size(1.dp).semantics {
                     liveRegion = LiveRegionMode.Polite
-                    contentDescription = zeitansage(restSekunden)
+                    contentDescription = ansage
                 })
             }
         },
-        aufgabe = { Aufgabentext(aufgabe.text) },
+        aufgabe = { Aufgabentext(aufgabe) },
         antworten = { kompakt ->
             if (antwortart == Antwortart.EINGABE) {
                 Zahlenfeld(eingabe, { eingabe = it }, { waehle(eingabe.toInt()) }, zahlenraum, kompakt)

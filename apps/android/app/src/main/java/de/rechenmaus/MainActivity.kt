@@ -6,6 +6,13 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -48,6 +55,13 @@ private val SeitenSpeicher = Saver<Seite, String>(
     },
 )
 
+private fun seitenSchluessel(seite: Seite): String = when (seite) {
+    Seite.Auswahl -> "auswahl"
+    is Seite.Laeuft -> "laeuft:" + seite.einstellung.alsText()
+    is Seite.Ergebnis -> "ergebnis:" + seite.test.beginn
+    Seite.MeineTests -> "tests"
+}
+
 private val EinstellungsSpeicher = Saver<Einstellung?, String>(
     save = { it?.alsText() ?: "" },
     restore = { if (it.isEmpty()) null else Einstellung.ausText(it) },
@@ -55,6 +69,7 @@ private val EinstellungsSpeicher = Saver<Einstellung?, String>(
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
         // Helle Seiten: dunkle Symbole in Status- und Navigationsleiste
         val hell = Farben.Hintergrund.toArgb()
@@ -83,35 +98,47 @@ class MainActivity : ComponentActivity() {
                         return@Scaffold
                     }
                     if (seite != Seite.Auswahl) BackHandler(onBack = zurAuswahl)
-                    when (val s = seite) {
-                        Seite.Auswahl -> Auswahl(
-                            p,
-                            letzte,
-                            los = {
-                                letzte = it
-                                seite = Seite.Laeuft(it)
-                            },
-                            meineTests = { seite = Seite.MeineTests },
-                            modifier = modifier,
-                        )
-                        is Seite.Laeuft -> {
-                            val e = s.einstellung
-                            if (e.modus == Modus.UEBEN) {
-                                Ueben(e.rechenarten, e.zahlenraum, e.antwortart, zurueck = zurAuswahl, modifier = modifier)
-                            } else {
-                                Testlauf(
-                                    p, e.rechenarten, e.zahlenraum, e.antwortart, e.anzahl, e.minuten,
-                                    fertig = { test ->
-                                        speicher.testSpeichern(test)
-                                        seite = Seite.Ergebnis(test)
-                                    },
-                                    abbrechen = zurAuswahl,
-                                    modifier = modifier,
-                                )
+                    // Seitenwechsel weich überblenden (bei „Animationen entfernen“ sofort)
+                    AnimatedContent(
+                        targetState = seite,
+                        transitionSpec = {
+                            (fadeIn(tween(220)) + slideInHorizontally(tween(220)) { it / 10 }) togetherWith fadeOut(tween(120))
+                        },
+                        // Stabiler Text-Schlüssel: Aufzählungswerte haben in jedem Prozess andere Hashwerte,
+                        // sonst passt der aufbewahrte Zustand nach dem Beenden der App nicht mehr zur Seite.
+                        contentKey = { seitenSchluessel(it) },
+                        label = "Seitenwechsel",
+                    ) { s ->
+                        when (s) {
+                            Seite.Auswahl -> Auswahl(
+                                p,
+                                letzte,
+                                los = {
+                                    letzte = it
+                                    seite = Seite.Laeuft(it)
+                                },
+                                meineTests = { seite = Seite.MeineTests },
+                                modifier = modifier,
+                            )
+                            is Seite.Laeuft -> {
+                                val e = s.einstellung
+                                if (e.modus == Modus.UEBEN) {
+                                    Ueben(e.rechenarten, e.zahlenraum, e.antwortart, zurueck = zurAuswahl, modifier = modifier)
+                                } else {
+                                    Testlauf(
+                                        p, e.rechenarten, e.zahlenraum, e.antwortart, e.anzahl, e.minuten,
+                                        fertig = { test ->
+                                            speicher.testSpeichern(test)
+                                            seite = Seite.Ergebnis(test)
+                                        },
+                                        abbrechen = zurAuswahl,
+                                        modifier = modifier,
+                                    )
+                                }
                             }
+                            is Seite.Ergebnis -> Auswertung(s.test, fertig = zurAuswahl, modifier = modifier)
+                            Seite.MeineTests -> Testuebersicht(p, speicher, zurueck = zurAuswahl, modifier = modifier)
                         }
-                        is Seite.Ergebnis -> Auswertung(s.test, fertig = zurAuswahl, modifier = modifier)
-                        Seite.MeineTests -> Testuebersicht(p, speicher, zurueck = zurAuswahl, modifier = modifier)
                     }
                 }
             }

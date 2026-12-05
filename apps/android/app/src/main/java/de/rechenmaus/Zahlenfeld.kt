@@ -15,10 +15,13 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
@@ -32,12 +35,13 @@ private val DunkelGruen = Color(0xFF0F4D29)
 fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, zahlenraum: Int, kompakt: Boolean = false) {
     val abstand = if (kompakt) 6.dp else 10.dp
     val groesse = if (kompakt) DpSize(80.dp, 50.dp) else DpSize(84.dp, 62.dp)
+    val antwortText = stringResource(R.string.deine_antwort, eingabe)
     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(abstand)) {
         Surface(
             shape = RoundedCornerShape(20.dp),
             color = Farben.Karte,
             border = BorderStroke(4.dp, Farben.Kaese),
-            modifier = Modifier.widthIn(min = 150.dp).semantics { contentDescription = "Deine Antwort: $eingabe" },
+            modifier = Modifier.widthIn(min = 150.dp).clearAndSetSemantics { contentDescription = antwortText },
         ) {
             Box(Modifier.padding(horizontal = 20.dp).height(if (kompakt) 46.dp else 58.dp), contentAlignment = Alignment.Center) {
                 PassenderText(eingabe.ifEmpty { " " }, if (kompakt) 34.sp else 44.sp, Farben.Schullila, FontWeight.Black)
@@ -50,11 +54,11 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
         }
         Row(horizontalArrangement = Arrangement.spacedBy(abstand)) {
             Taste(groesse, Farben.LavendelHell, Farben.Lavendel, onClick = { aendern(eingabe.dropLast(1)) }) {
-                Icon(painterResource(R.drawable.symbol_backspace), contentDescription = "Löschen", tint = Farben.Schullila, modifier = Modifier.size(30.dp))
+                Icon(painterResource(R.drawable.symbol_backspace), contentDescription = stringResource(R.string.loeschen), tint = Farben.Schullila, modifier = Modifier.size(30.dp))
             }
             Taste(groesse, onClick = { aendern(zifferAnhaengen(eingabe, 0, zahlenraum)) }) { Ziffer("0") }
             Taste(groesse, Farben.Richtig, DunkelGruen, aktiv = eingabe.isNotEmpty(), onClick = fertig) {
-                Icon(painterResource(R.drawable.symbol_check), contentDescription = "Fertig", tint = Color.White, modifier = Modifier.size(34.dp))
+                Icon(painterResource(R.drawable.symbol_check), contentDescription = stringResource(R.string.fertig), tint = Color.White, modifier = Modifier.size(34.dp))
             }
         }
     }
@@ -75,10 +79,14 @@ private fun Taste(
     inhalt: @Composable () -> Unit,
 ) {
     val form = RoundedCornerShape(20.dp)
+    val haptik = LocalHapticFeedback.current
     Box(Modifier.size(groesse.width, groesse.height + 6.dp)) {
         Surface(shape = form, color = if (aktiv) sockel else Color.Transparent, modifier = Modifier.size(groesse.width, groesse.height + 6.dp)) {}
         Surface(
-            onClick = onClick,
+            onClick = {
+                haptik.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                onClick()
+            },
             enabled = aktiv,
             shape = form,
             color = if (aktiv) flaeche else flaeche.copy(alpha = 0.35f),

@@ -1,4 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Alle Texte der Oberfläche. Emojis am Anfang sind Schmuck; TalkBack liest Fragen ohne sie vor.
+  Texte in gespeicherten Dateien (Markdown) kommen nicht von hier, sondern aus dem Kern, damit das
+  Dateiformat nicht von der App-Sprache abhängt.
+-->
 <resources>
     <string name="app_name">Rechenmaus</string>
+
+    <!-- Allgemein -->
+    <string name="logo_beschreibung">Logo der KGS Mainzer Straße</string>
+    <string name="zurueck_zur_auswahl">Zurück zur Auswahl</string>
+    <string name="los">Los geht\'s</string>
+    <string name="fertig">Fertig</string>
+    <string name="loeschen">Löschen</string>
+
+    <!-- Anmeldung -->
+    <string name="hallo">Hallo! 🐭</string>
+    <string name="frage_name">✏️ Wie heißt du?</string>
+    <string name="frage_klasse">🎒 In welche Klasse gehst du?</string>
+    <!-- z. B. „1. Klasse, Ersti“ -->
+    <string name="klasse_beschreibung">%1$d. Klasse, %2$s</string>
+
+    <!-- Auswahl -->
+    <string name="hallo_name">Hallo %1$s! 🐭</string>
+    <string name="modus_ueben">Üben</string>
+    <string name="modus_test">Test</string>
+    <string name="frage_rechnen">🧮 Was möchtest du rechnen?</string>
+    <string name="hinweis_mehrere">Du kannst mehrere wählen.</string>
+    <string name="frage_zahlenraum">🔢 Bis zu welcher Zahl?</string>
+    <string name="bis">bis</string>
+    <string name="bis_zahl">bis %1$d</string>
+    <string name="frage_antworten">✍️ Wie möchtest du antworten?</string>
+    <string name="antwort_auswaehlen">Auswählen</string>
+    <string name="antwort_eintippen">Eintippen</string>
+    <string name="frage_anzahl">📋 Wie viele Aufgaben?</string>
+    <string name="aufgaben_kurz">Aufgaben</string>
+    <string name="frage_zeit">⏱️ Wie viel Zeit?</string>
+    <string name="minuten_kurz">Minuten</string>
+    <string name="meine_tests">📊 Meine Tests</string>
+
+    <plurals name="anzahl_aufgaben">
+        <item quantity="one">%d Aufgabe</item>
+        <item quantity="other">%d Aufgaben</item>
+    </plurals>
+    <plurals name="anzahl_minuten">
+        <item quantity="one">%d Minute</item>
+        <item quantity="other">%d Minuten</item>
+    </plurals>
+    <plurals name="anzahl_kaese">
+        <item quantity="one">%d Käsestück</item>
+        <item quantity="other">%d Käsestücke</item>
+    </plurals>
+
+    <!-- Rechenarten -->
+    <string name="rechenart_plus">Plus</string>
+    <string name="rechenart_minus">Minus</string>
+    <string name="rechenart_mal">Mal</string>
+    <string name="rechenart_geteilt">Geteilt</string>
+    <!-- Liste aus mehreren Rechenarten: „Plus, Minus und Mal“ -->
+    <string name="liste_und">%1$s und %2$s</string>
+    <string name="liste_komma">%1$s, %2$s</string>
+    <!-- z. B. „Plus und Minus bis 20“ -->
+    <string name="aufgaben_bis">%1$s bis %2$d</string>
+
+    <!-- Aufgabe vorlesen -->
+    <string name="vorlesen_plus">plus</string>
+    <string name="vorlesen_minus">minus</string>
+    <string name="vorlesen_mal">mal</string>
+    <string name="vorlesen_geteilt">geteilt durch</string>
+    <!-- z. B. „56 geteilt durch 8 gleich?“ -->
+    <string name="vorlesen_aufgabe">%1$d %2$s %3$d gleich?</string>
+
+    <!-- Üben -->
+    <string name="super_kaese">Super! 🧀</string>
+    <string name="noch_mal">Versuch es noch mal!</string>
+
+    <!-- Zahlenfeld -->
+    <string name="deine_antwort">Deine Antwort: %1$s</string>
+
+    <!-- Test -->
+    <string name="test_abbrechen">Test abbrechen</string>
+    <string name="test_abbrechen_frage">Test abbrechen?</string>
+    <string name="test_abbrechen_hinweis">Der Test wird nicht gespeichert.</string>
+    <string name="abbrechen">Abbrechen</string>
+    <string name="weiter_rechnen">Weiter rechnen</string>
+    <string name="aufgabe_von">Aufgabe %1$d von %2$d</string>
+    <string name="restzeit">Restzeit %1$s</string>
+    <string name="ansage_zeit_um">Die Zeit ist um</string>
+    <string name="ansage_10_sekunden">Noch 10 Sekunden</string>
+    <string name="ansage_30_sekunden">Noch 30 Sekunden</string>
+    <string name="ansage_1_minute">Noch 1 Minute</string>
+
+    <!-- Auswertung -->
+    <string name="zeit_um">⏰ Die Zeit ist um!</string>
+    <string name="geschafft">🎉 Geschafft!</string>
+    <string name="richtig_von">%1$d von %2$d richtig</string>
+    <string name="anzahl_richtig">%1$d richtig</string>
+    <string name="anzahl_falsch">%1$d falsch</string>
+    <string name="anzahl_offen">%1$d offen</string>
+    <string name="bewertung_richtig">richtig</string>
+    <string name="bewertung_falsch">falsch</string>
+    <string name="bewertung_offen">nicht beantwortet</string>
+    <string name="antwortart_auswahl">aus drei ausgewählt</string>
+    <string name="antwortart_eingabe">eingetippt</string>
+    <!-- z. B. „Zeit: 0:21 von 5:00 Minuten“ -->
+    <string name="zeit_von">Zeit: %1$s von %2$s Minuten</string>
+    <string name="spalte_nr">Nr.</string>
+    <string name="spalte_aufgabe">Aufgabe</string>
+    <string name="spalte_antwort">Antwort</string>
+
+    <!-- Meine Tests -->
+    <string name="noch_keine_tests">Noch keine Tests. 🐭</string>
+    <string name="richtig_kurz">%1$d / %2$d</string>
 </resources>

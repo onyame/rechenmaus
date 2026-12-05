@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -24,17 +25,16 @@ import de.rechenmaus.kern.Profil
 import de.rechenmaus.kern.Speicher
 import de.rechenmaus.kern.datumText
 import de.rechenmaus.kern.minutenText
-import de.rechenmaus.kern.rechenartenText
 
 @Composable
 fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modifier: Modifier = Modifier) {
     val tests = remember(profil.id) { speicher.testsLaden(profil.id) }
 
     Column(modifier = modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.fillMaxWidth()) { Zurueckknopf("Zurück zur Auswahl", zurueck) }
-        Text("📊 Meine Tests", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+        Row(Modifier.fillMaxWidth()) { Zurueckknopf(stringResource(R.string.zurueck_zur_auswahl), zurueck) }
+        Text(stringResource(R.string.meine_tests), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
         if (tests.isEmpty()) {
-            Text("Noch keine Tests. 🐭", fontSize = 22.sp, color = Farben.Schullila, modifier = Modifier.padding(top = 24.dp))
+            Text(stringResource(R.string.noch_keine_tests), fontSize = 22.sp, color = Farben.Schullila, modifier = Modifier.padding(top = 24.dp))
             return@Column
         }
         Surface(shape = RoundedCornerShape(28.dp), color = Farben.Karte, shadowElevation = 3.dp, modifier = Modifier.widthIn(max = 560.dp)) {
@@ -49,9 +49,9 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(datumText(t.beginn), fontSize = 16.sp, color = Farben.Text)
-                            Text("${rechenartenText(t.rechenarten)} bis ${t.zahlenraum}" + if (t.antwortart == Antwortart.EINGABE) " 🔢" else "", fontSize = 14.sp, color = Farben.Lavendel)
+                            Text(stringResource(R.string.aufgaben_bis, rechenartenAnzeige(t.rechenarten), t.zahlenraum) + if (t.antwortart == Antwortart.EINGABE) " 🔢" else "", fontSize = 14.sp, color = Farben.Lavendel)
                         }
-                        Text("${t.richtig} / ${t.aufgaben}", fontSize = 22.sp, fontWeight = FontWeight.Black, color = Farben.Schullila)
+                        Text(stringResource(R.string.richtig_kurz, t.richtig, t.aufgaben), fontSize = 22.sp, fontWeight = FontWeight.Black, color = Farben.Schullila)
                         SymbolText(R.drawable.symbol_timer, minutenText(t.dauerSekunden), Farben.Text, 18.dp)
                     }
                 }

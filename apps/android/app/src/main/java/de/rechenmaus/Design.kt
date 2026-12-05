@@ -31,6 +31,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
@@ -52,6 +53,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import de.rechenmaus.kern.Aufgabe
 
 /** Farben aus shared/design/farben.json, abgeleitet vom Logo der KGS Mainzer Straße. */
 object Farben {
@@ -320,7 +322,7 @@ fun Frage(text: String) {
         fontWeight = FontWeight.Bold,
         color = Farben.Schullila,
         textAlign = TextAlign.Center,
-        modifier = Modifier.semantics {
+        modifier = Modifier.clearAndSetSemantics {
             contentDescription = ohneSchmuck(text)
             heading()
         },
@@ -339,7 +341,7 @@ fun Kopf(text: String) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Image(painterResource(R.drawable.kgs_logo_weiss), contentDescription = "Logo der KGS Mainzer Straße", modifier = Modifier.size(64.dp))
+            Image(painterResource(R.drawable.kgs_logo_weiss), contentDescription = stringResource(R.string.logo_beschreibung), modifier = Modifier.size(64.dp))
             Text(text, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
         }
     }
@@ -348,5 +350,14 @@ fun Kopf(text: String) {
 /** Großes lila Schullogo für die Anmeldung. */
 @Composable
 fun GrossesLogo() {
-    Image(painterResource(R.drawable.kgs_logo_lila), contentDescription = "Logo der KGS Mainzer Straße", modifier = Modifier.size(180.dp))
+    Image(painterResource(R.drawable.kgs_logo_lila), contentDescription = stringResource(R.string.logo_beschreibung), modifier = Modifier.size(180.dp))
+}
+
+/** Große lila Aufgabe, z. B. „3 + 4 = ?“; passt sich der Breite an. TalkBack liest sie ausgesprochen vor. */
+@Composable
+fun Aufgabentext(aufgabe: Aufgabe) {
+    val vorgelesen = vorlesen(aufgabe)
+    Box(Modifier.clearAndSetSemantics { contentDescription = vorgelesen }) {
+        PassenderText(aufgabe.text, 56.sp, Farben.Schullila, FontWeight.Black, kleinste = 24.sp)
+    }
 }

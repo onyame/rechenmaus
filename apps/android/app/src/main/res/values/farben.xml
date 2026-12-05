@@ -2,4 +2,5 @@
 <resources>
     <!-- Schul-Lila aus shared/design/farben.json -->
     <color name="ic_launcher_hintergrund">#332565</color>
+    <color name="hintergrund_papier">#FFF8EC</color>
 </resources>

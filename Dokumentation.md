@@ -426,6 +426,51 @@ Geprüft auf dem Moto g6 plus:
 > [!note] Einstellungen auf dem Moto
 > Schriftgröße und Bildschirmdrehung wurden nach den Prüfungen auf die vorigen Werte zurückgesetzt. Liekes Tests sind unverändert.
 
+## Schritt 19 – Android: Startbildschirm, Bewegung, Texte in Ressourcen (2026-12-05)
+
+Umsetzung der Punkte 7 bis 9 aus [[Android-Design-Vorschlaege]].
+
+**Startbildschirm**
+- `core-splashscreen` 1.2.0 (funktioniert auch auf Android 9): Mäusekopf aus dem App-Symbol auf Schul-Lila, danach das Theme `Theme.Rechenmaus` mit Papier-Hintergrund. Das weiße Aufblitzen beim Kaltstart ist weg.
+- Themes in `res/values/themes.xml`, Farben in `res/values/farben.xml`.
+
+**Bewegung und Vibration**
+- Seitenwechsel: kurzes Einblenden mit leichtem Gleiten (220 ms). Bei „Animationen entfernen“ in den Systemeinstellungen sofort.
+- Üben: „Super!“ und „Versuch es noch mal!“ ploppen kurz auf. Der Käse-Zähler hüpft bei jedem neuen Käsestück.
+- Vibration: kurz und unterschiedlich bei richtig (`Confirm`) und falsch (`Reject`), leicht beim Tippen auf dem Zahlenfeld (`KeyboardTap`). Folgt der Systemeinstellung „Vibration bei Berührung“.
+
+**Texte in Ressourcen**
+- Alle Texte der Oberfläche und für TalkBack in `res/values/strings.xml`, mit Mehrzahlformen (`plurals`) für Aufgaben, Minuten und Käsestücke.
+- Neue Datei `Texte.kt`: Namen der Rechenarten, Aufzählungen („Plus, Minus und Mal“), Antwortart und das Vorlesen von Aufgaben aus Ressourcen.
+- Texte in den gespeicherten Markdown-Dateien kommen weiter aus dem Kern, damit das Dateiformat nicht von der App-Sprache abhängt.
+- `res/resources.properties` (`unqualifiedResLocale=de`) und `generateLocaleConfig`: Android 13+ kennt die Sprache der App.
+
+**Dabei gefunden und behoben**
+- TalkBack hätte Fragen, Aufgabe, Käse-Zähler, Nummer, Uhr und Eingabe **doppelt** vorgelesen (Text und Beschreibung). Diese Elemente nutzen jetzt `clearAndSetSemantics`.
+- Mit den Seitenübergängen ging der **Zustand nach dem Beenden der App verloren**. Der Schlüssel der Überblendung enthielt Aufzählungswerte, deren Hashwerte sich mit jedem Prozess ändern. Jetzt gibt es einen stabilen Text-Schlüssel (`seitenSchluessel`).
+- `werkzeuge/android_geraet.py` hat eine Suche mit Scrollen (`suche`).
+
+Geprüft auf dem Moto g6 plus:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Kaltstart | ✅ Startbildschirm in Lila mit Mäusekopf, kein Weiß |
+| Ansagen für TalkBack | ✅ jedes Element einmal („38 plus 18 gleich?“, „0 Käsestücke“) |
+| Üben richtig und falsch | ✅ Rückmeldung farbig, Käse-Zähler zählt |
+| App von Android beendet, Test läuft weiter | ✅ zweimal geprüft (gleiche Aufgabe und Nummer, Uhr weitergelaufen) |
+| Texte aus Ressourcen | ✅ Auswertung und „Meine Tests“, z. B. „Plus und Minus bis 100“ |
+| Vibration | ❓ ausgelöst, aber auf Screenshots nicht prüfbar |
+| Unit-Tests | ✅ 17 |
+
+![[bilder/android-startbildschirm.jpg]]
+
+![[bilder/android-rueckmeldung.jpg]]
+
+![[bilder/android-texte-auswertung.jpg]]
+
+> [!note] Daten auf dem Moto
+> Für die Prüfung wurde ein Test gemacht und die Datei danach gelöscht. Liekes 13 Tests sind unverändert.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -467,7 +512,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] Design auf die Apple Watch übertragen
 - [x] Android: Querformat, App-Symbol, Symbole statt Emojis (Punkte 1–3 aus [[Android-Design-Vorschlaege]])
 - [x] Android: Barrierefreiheit, Zurück-Geste, Zustand sichern (Punkte 4–5)
-- [ ] Android: Theme, Startbildschirm, Bewegung, Texte in Ressourcen (Punkte 6–9)
+- [x] Android: Startbildschirm, Bewegung, Texte in Ressourcen (Punkte 7–9)
+- [ ] Android: Material-3-Theme mit Farbrollen, Schrift und Formen (Punkt 6)
 - [ ] Android: Durchlauf mit TalkBack und Accessibility Scanner
 - [ ] Tablet-Layout im Emulator prüfen
 - [ ] App-IDs und Signatur festlegen

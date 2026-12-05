@@ -19,6 +19,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,11 +79,11 @@ fun Auswahl(
 
     val rechnenKarte: @Composable (Modifier) -> Unit = { karteModifier ->
         Karte(karteModifier) {
-            Frage("🧮 Was möchtest du rechnen?")
-            Text("Du kannst mehrere wählen.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Farben.Lavendel)
+            Frage(stringResource(R.string.frage_rechnen))
+            Text(stringResource(R.string.hinweis_mehrere), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Farben.Lavendel)
             Wahlreihe {
                 Rechenart.entries.forEach { r ->
-                    Wahlknopf(r.zeichen, r.bezeichnung, r in rechenarten, Modifier.weight(1f), beschreibung = r.bezeichnung, mehrfach = true) {
+                    Wahlknopf(r.zeichen, r.anzeigename(), r in rechenarten, Modifier.weight(1f), beschreibung = r.anzeigename(), mehrfach = true) {
                         // Mehrfachauswahl: an- und abwählen, mindestens eine Rechenart bleibt gewählt
                         rechenarten = when {
                             r !in rechenarten -> sortiereRechenarten(rechenarten + r)
@@ -91,27 +93,27 @@ fun Auswahl(
                     }
                 }
             }
-            Frage("🔢 Bis zu welcher Zahl?")
+            Frage(stringResource(R.string.frage_zahlenraum))
             Wahlreihe {
-                ZAHLENRAEUME.forEach { n -> Wahlknopf("$n", "bis", n == zahlenraum, Modifier.weight(1f), beschreibung = "bis $n") { zahlenraum = n } }
+                ZAHLENRAEUME.forEach { n -> Wahlknopf("$n", stringResource(R.string.bis), n == zahlenraum, Modifier.weight(1f), beschreibung = stringResource(R.string.bis_zahl, n)) { zahlenraum = n } }
             }
-            Frage("✍️ Wie möchtest du antworten?")
+            Frage(stringResource(R.string.frage_antworten))
             Wahlreihe {
-                Wahlknopf("👆", "Auswählen", antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp), beschreibung = "Auswählen") { antwortart = Antwortart.AUSWAHL }
-                Wahlknopf("🔢", "Eintippen", antwortart == Antwortart.EINGABE, Modifier.width(96.dp), beschreibung = "Eintippen") { antwortart = Antwortart.EINGABE }
+                Wahlknopf("👆", stringResource(R.string.antwort_auswaehlen), antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp), beschreibung = stringResource(R.string.antwort_auswaehlen)) { antwortart = Antwortart.AUSWAHL }
+                Wahlknopf("🔢", stringResource(R.string.antwort_eintippen), antwortart == Antwortart.EINGABE, Modifier.width(96.dp), beschreibung = stringResource(R.string.antwort_eintippen)) { antwortart = Antwortart.EINGABE }
             }
         }
     }
 
     val testKarte: @Composable (Modifier) -> Unit = { karteModifier ->
         Karte(karteModifier) {
-            Frage("📋 Wie viele Aufgaben?")
+            Frage(stringResource(R.string.frage_anzahl))
             Wahlreihe {
-                ANZAHLEN.forEach { n -> Wahlknopf("$n", "Aufgaben", n == anzahl, Modifier.weight(1f), beschreibung = "$n Aufgaben") { anzahl = n } }
+                ANZAHLEN.forEach { n -> Wahlknopf("$n", stringResource(R.string.aufgaben_kurz), n == anzahl, Modifier.weight(1f), beschreibung = pluralStringResource(R.plurals.anzahl_aufgaben, n, n)) { anzahl = n } }
             }
-            Frage("⏱️ Wie viel Zeit?")
+            Frage(stringResource(R.string.frage_zeit))
             Wahlreihe {
-                ZEITEN_MINUTEN.forEach { m -> Wahlknopf("$m", "Minuten", m == minuten, Modifier.weight(1f), beschreibung = if (m == 1) "1 Minute" else "$m Minuten") { minuten = m } }
+                ZEITEN_MINUTEN.forEach { m -> Wahlknopf("$m", stringResource(R.string.minuten_kurz), m == minuten, Modifier.weight(1f), beschreibung = pluralStringResource(R.plurals.anzahl_minuten, m, m)) { minuten = m } }
             }
         }
     }
@@ -124,10 +126,10 @@ fun Auswahl(
             verticalArrangement = Arrangement.spacedBy(14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Kopf("Hallo ${profil.anzeigename}! 🐭")
+            Kopf(stringResource(R.string.hallo_name, profil.anzeigename))
             Wahlreihe {
-                Wahlknopf("🏋️", "Üben", modus == Modus.UEBEN, Modifier.width(96.dp), beschreibung = "Üben") { modus = Modus.UEBEN }
-                Wahlknopf("📝", "Test", modus == Modus.TEST, Modifier.width(96.dp), beschreibung = "Test") { modus = Modus.TEST }
+                Wahlknopf("🏋️", stringResource(R.string.modus_ueben), modus == Modus.UEBEN, Modifier.width(96.dp), beschreibung = stringResource(R.string.modus_ueben)) { modus = Modus.UEBEN }
+                Wahlknopf("📝", stringResource(R.string.modus_test), modus == Modus.TEST, Modifier.width(96.dp), beschreibung = stringResource(R.string.modus_test)) { modus = Modus.TEST }
             }
             if (nebeneinander) {
                 Row(Modifier.widthIn(max = 1060.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -138,8 +140,8 @@ fun Auswahl(
                 rechnenKarte(Modifier)
                 if (modus == Modus.TEST) testKarte(Modifier)
             }
-            Hauptknopf("Los geht's", R.drawable.symbol_play_arrow) { los(Einstellung(modus, rechenarten, zahlenraum, antwortart, anzahl, minuten)) }
-            Nebenknopf("📊 Meine Tests", meineTests)
+            Hauptknopf(stringResource(R.string.los), R.drawable.symbol_play_arrow) { los(Einstellung(modus, rechenarten, zahlenraum, antwortart, anzahl, minuten)) }
+            Nebenknopf(stringResource(R.string.meine_tests), meineTests)
         }
     }
 }

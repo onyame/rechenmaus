@@ -69,3 +69,17 @@ def drehen(quer: bool) -> tuple[str, str]:
 def zuruecksetzen(vorher: tuple[str, str]) -> None:
     adb("shell", "settings", "put", "system", "user_rotation", vorher[1])
     adb("shell", "settings", "put", "system", "accelerometer_rotation", vorher[0])
+
+
+def suche(text: str, genau: bool = False, versuche: int = 6) -> bool:
+    """Scrollt nach unten, bis der Text sichtbar ist, und tippt ihn an."""
+    for _ in range(versuche):
+        if any((t == text) if genau else (text in t) for t, _, _ in elemente()):
+            return tippe(text, genau)
+        breite, hoehe = map(int, re.search(r"(\d+)x(\d+)", adb("shell", "wm", "size")).groups())
+        if adb("shell", "dumpsys", "input").find("SurfaceOrientation: 1") >= 0:
+            breite, hoehe = hoehe, breite
+        adb("shell", "input", "swipe", str(breite // 2), str(hoehe * 3 // 4), str(breite // 2), str(hoehe // 3), "300")
+        time.sleep(0.7)
+    print("nicht gefunden:", text)
+    return False

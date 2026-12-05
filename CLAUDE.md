@@ -40,6 +40,9 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 - Android-Bedienelemente mit Material Symbols (`res/drawable/symbol_*.xml`), keine Emojis. Emojis nur als Schmuck.
 - Compose: Breitengrenzen als `widthIn(max = …).fillMaxWidth()`, nicht umgekehrt.
 - Android-Barrierefreiheit: `Wahlknopf` immer mit `beschreibung`; Mehrfachauswahl mit `mehrfach = true` (Ankreuzfeld). Zahlen in Knöpfen fester Größe mit `PassenderText`.
+- Android-Texte nur aus `res/values/strings.xml` (`stringResource`, `pluralStringResource`, Helfer in `Texte.kt`). Texte in gespeicherten Dateien kommen aus dem Kern.
+- Android-TalkBack: Elemente mit Text und eigener Beschreibung nutzen `clearAndSetSemantics`, sonst wird doppelt vorgelesen.
+- `AnimatedContent` mit `contentKey` als stabilem Text; keine Aufzählungswerte im Schlüssel (Hashwerte ändern sich je Prozess).
 - Android-Zustand mit `rememberSaveable`; eigene Typen über die Textform in `kern/Zustand.kt` bzw. `Einstellung.alsText()`.
 - Textfarben brauchen mindestens 4,5 : 1 Kontrast.
 
