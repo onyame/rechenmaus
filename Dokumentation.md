@@ -512,7 +512,7 @@ Geprüft:
 | Kern-Tests (`swift test`) | ✅ 15 |
 | Build für Geräte mit Watch-App | ✅ |
 | Auf echtem iPhone/iPad | ❌ kein Zertifikat zum Signieren vorhanden |
-| Apple Watch im Simulator | siehe Schritt 21 |
+| Apple Watch im Simulator | ✅ siehe Schritt 21 |
 
 ![[bilder/ios-iphone-rundgang.jpg]]
 
@@ -529,6 +529,22 @@ Geprüft:
 > - Zustand sichern, wenn iOS die App im Hintergrund beendet (Android: `rememberSaveable`)
 > - Texte in einem String-Katalog
 > Die SwiftUI-Texte sind schon lokalisierbare Schlüssel; der Katalog folgt, wenn eine zweite Sprache dazukommt.
+
+## Schritt 21 – Apple Watch im Simulator (2026-12-05)
+
+- watchOS-27.2-Simulator nachgeladen (`xcodebuild -downloadPlatform watchOS`, 3,9 GB).
+- Watch-App für „Apple Watch SE 3 (44 mm)“ gebaut, installiert und gestartet: Plus-Aufgabe bis 10, drei gelbe Antwortknöpfe, Käse-Zähler in Schul-Lila.
+
+![[bilder/watch-simulator.jpg]]
+
+| Prüfung | Ergebnis |
+|---|---|
+| Build und Start im Watch-Simulator | ✅ |
+| Antippen, richtig und falsch | ❌ nicht automatisiert (kein UI-Test-Ziel für watchOS). Die Logik ist dieselbe wie auf dem iPhone und durch die Kern-Tests abgedeckt |
+| Auf echter Apple Watch | ❌ kein Zertifikat zum Signieren |
+
+> [!note] Watch-App noch eingeschränkt
+> Die Watch kennt nur Üben mit Plus bis 10. Name, Klasse und Auswahl sollen später vom iPhone kommen (US-005, US-011).
 
 ## Offene Fragen
 
