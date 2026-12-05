@@ -15,6 +15,8 @@ struct Testuebersicht: View {
                 Spacer()
             }
             Text("📊 Meine Tests")
+                .accessibilityLabel("Meine Tests")
+                .accessibilityAddTraits(.isHeader)
                 .font(.system(size: 34, weight: .heavy, design: .rounded))
                 .foregroundStyle(Farben.schullila)
             if tests.isEmpty {
@@ -39,7 +41,7 @@ struct Testuebersicht: View {
                                 Text("\(t.richtig) / \(t.aufgaben)")
                                     .font(.system(size: 24, weight: .black, design: .rounded))
                                     .foregroundStyle(Farben.schullila)
-                                Text("⏱️ \(Markdown.minutenText(t.dauerSekunden))")
+                                Label(Markdown.minutenText(t.dauerSekunden), systemImage: "timer")
                                     .monospacedDigit()
                                     .foregroundStyle(Farben.text)
                             }

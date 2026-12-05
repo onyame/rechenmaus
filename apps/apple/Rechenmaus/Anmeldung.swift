@@ -40,7 +40,7 @@ struct Anmeldung: View {
             Frage("🎒 In welche Klasse gehst du?")
             HStack(spacing: 6) {
                 ForEach(Array(Profil.jahrgangsstufen), id: \.self) { s in
-                    Wahlknopf(oben: "\(s)", unten: Profil.jahrgangsname(s), gewaehlt: s == stufe) { stufe = s }
+                    Wahlknopf(oben: "\(s)", unten: Profil.jahrgangsname(s), gewaehlt: s == stufe, beschreibung: "\(s). Klasse, \(Profil.jahrgangsname(s))") { stufe = s }
                 }
             }
 

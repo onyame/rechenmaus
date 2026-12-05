@@ -32,57 +32,28 @@ struct Auswahl: View {
         ))
     }
 
+    @Environment(\.horizontalSizeClass) private var breite
+
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
                 Kopf(text: "Hallo \(profil.anzeigename)! 🐭")
 
                 HStack(spacing: 6) {
-                    Wahlknopf(oben: "🏋️", unten: "Üben", gewaehlt: e.modus == .ueben) { e.modus = .ueben }
-                    Wahlknopf(oben: "📝", unten: "Test", gewaehlt: e.modus == .test) { e.modus = .test }
+                    Wahlknopf(oben: "🏋️", unten: "Üben", gewaehlt: e.modus == .ueben, beschreibung: "Üben") { e.modus = .ueben }
+                    Wahlknopf(oben: "📝", unten: "Test", gewaehlt: e.modus == .test, beschreibung: "Test") { e.modus = .test }
                 }
 
-                Karte {
-                Frage("🧮 Was möchtest du rechnen?")
-                Text("Du kannst mehrere wählen.")
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(Farben.lavendel)
-                HStack(spacing: 6) {
-                    ForEach(Rechenart.allCases, id: \.self) { r in
-                        Wahlknopf(oben: r.zeichen, unten: r.name, gewaehlt: e.rechenarten.contains(r)) { umschalten(r) }
+                // iPad im Testmodus: Rechnen- und Test-Karte nebeneinander
+                if e.modus == .test && breite == .regular {
+                    HStack(alignment: .top, spacing: 16) {
+                        rechnenKarte
+                        testKarte
                     }
-                }
-
-                Frage("🔢 Bis zu welcher Zahl?")
-                HStack(spacing: 6) {
-                    ForEach(Zahlenraum.alle, id: \.self) { n in
-                        Wahlknopf(oben: "\(n)", unten: "bis", gewaehlt: n == e.zahlenraum) { e.zahlenraum = n }
-                    }
-                }
-
-                Frage("✍️ Wie möchtest du antworten?")
-                HStack(spacing: 6) {
-                    Wahlknopf(oben: "👆", unten: "Auswählen", gewaehlt: e.antwortart == .auswahl) { e.antwortart = .auswahl }
-                    Wahlknopf(oben: "🔢", unten: "Eintippen", gewaehlt: e.antwortart == .eingabe) { e.antwortart = .eingabe }
-                }
-
-                }
-
-                if e.modus == .test {
-                    Karte {
-                    Frage("📋 Wie viele Aufgaben?")
-                    HStack(spacing: 6) {
-                        ForEach(Testoptionen.anzahlen, id: \.self) { n in
-                            Wahlknopf(oben: "\(n)", unten: "Aufgaben", gewaehlt: n == e.anzahl) { e.anzahl = n }
-                        }
-                    }
-                    Frage("⏱️ Wie viel Zeit?")
-                    HStack(spacing: 6) {
-                        ForEach(Testoptionen.zeitenMinuten, id: \.self) { m in
-                            Wahlknopf(oben: "\(m)", unten: "Minuten", gewaehlt: m == e.minuten) { e.minuten = m }
-                        }
-                    }
-                    }
+                    .frame(maxWidth: 1060)
+                } else {
+                    rechnenKarte
+                    if e.modus == .test { testKarte }
                 }
 
                 Losknopf { los(e) }
@@ -90,6 +61,50 @@ struct Auswahl: View {
             }
             .padding()
             .frame(maxWidth: .infinity)
+        }
+    }
+
+    private var rechnenKarte: some View {
+        Karte {
+            Frage("🧮 Was möchtest du rechnen?")
+            Text("Du kannst mehrere wählen.")
+                .font(.system(size: 15, weight: .semibold, design: .rounded))
+                .foregroundStyle(Farben.lavendel)
+            HStack(spacing: 6) {
+                ForEach(Rechenart.allCases, id: \.self) { r in
+                    Wahlknopf(oben: r.zeichen, unten: r.name, gewaehlt: e.rechenarten.contains(r), beschreibung: r.name, mehrfach: true) { umschalten(r) }
+                }
+            }
+
+            Frage("🔢 Bis zu welcher Zahl?")
+            HStack(spacing: 6) {
+                ForEach(Zahlenraum.alle, id: \.self) { n in
+                    Wahlknopf(oben: "\(n)", unten: "bis", gewaehlt: n == e.zahlenraum, beschreibung: "bis \(n)") { e.zahlenraum = n }
+                }
+            }
+
+            Frage("✍️ Wie möchtest du antworten?")
+            HStack(spacing: 6) {
+                Wahlknopf(oben: "👆", unten: "Auswählen", gewaehlt: e.antwortart == .auswahl, beschreibung: "Auswählen") { e.antwortart = .auswahl }
+                Wahlknopf(oben: "🔢", unten: "Eintippen", gewaehlt: e.antwortart == .eingabe, beschreibung: "Eintippen") { e.antwortart = .eingabe }
+            }
+        }
+    }
+
+    private var testKarte: some View {
+        Karte {
+            Frage("📋 Wie viele Aufgaben?")
+            HStack(spacing: 6) {
+                ForEach(Testoptionen.anzahlen, id: \.self) { n in
+                    Wahlknopf(oben: "\(n)", unten: "Aufgaben", gewaehlt: n == e.anzahl, beschreibung: anzahl(n, "Aufgabe", "Aufgaben")) { e.anzahl = n }
+                }
+            }
+            Frage("⏱️ Wie viel Zeit?")
+            HStack(spacing: 6) {
+                ForEach(Testoptionen.zeitenMinuten, id: \.self) { m in
+                    Wahlknopf(oben: "\(m)", unten: "Minuten", gewaehlt: m == e.minuten, beschreibung: anzahl(m, "Minute", "Minuten")) { e.minuten = m }
+                }
+            }
         }
     }
 }

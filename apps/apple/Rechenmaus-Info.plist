@@ -5,5 +5,13 @@
 	<!-- Dokumente-Ordner in der Dateien-App zeigen (Markdown-Daten, siehe docs/Datenspeicherung.md) -->
 	<key>UIFileSharingEnabled</key>
 	<true/>
+	<!-- Startbildschirm: Mäusekopf auf Schul-Lila (wie Android) -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>Startfarbe</string>
+		<key>UIImageName</key>
+		<string>Startmaus</string>
+	</dict>
 </dict>
 </plist>

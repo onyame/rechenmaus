@@ -60,6 +60,13 @@ Schrift: abgerundete Systemschrift (iOS: SF Rounded; Web: `ui-rounded` mit Ersat
 - **Bedienelemente** nutzen Material Symbols Rounded (gefüllt) als Vektorgrafiken in `apps/android/app/src/main/res/drawable/symbol_*.xml`: Zurück, Löschen, Fertig, Los, Uhr, richtig, falsch, offen. Zurück und Löschen spiegeln sich bei Rechts-nach-links-Sprachen.
 - **Emojis** nur als Schmuck (🐭, 🧀, 🎉) und auf den bunten Wahlknöpfen. Für TalkBack haben Käse-Reihe und Zähler eine Beschreibung („4 Käsestücke“).
 
+## Symbole und App-Symbol (Apple)
+
+- Bedienelemente mit SF Symbols: `chevron.backward`, `delete.backward.fill`, `checkmark`, `play.fill`, `timer`, `checkmark.circle.fill`, `xmark.circle.fill`, `clock.fill`.
+- App-Symbol für iOS (hell, dunkel, getönt) und watchOS sowie das Startbild erzeugt `werkzeuge/apple_symbole.py` aus denselben Maßen wie das Android-Symbol.
+
+![[bilder/ios-app-symbol.jpg]]
+
 ## App-Symbol (Android)
 
 Adaptives Symbol: weißer Mäusekopf mit gelben Innenohren, gelber Nase und lila Schnurrhaaren auf Schul-Lila, dazu eine einfarbige Fassung für themenfarbige Symbole ab Android 13. Alle Teile liegen im sicheren Bereich (Kreis mit Radius 33 um die Mitte von 108 × 108).

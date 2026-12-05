@@ -15,6 +15,7 @@ struct Testlauf: View {
     @State private var aufgabeSeit = Date.now
     @State private var beendet = false
     @State private var eingabe = ""
+    @State private var abbrechenFragen = false
 
     init(profil: Profil, einstellung: Einstellung, fertig: @escaping (Testergebnis) -> Void, abbrechen: @escaping () -> Void) {
         self.profil = profil
@@ -32,39 +33,53 @@ struct Testlauf: View {
     var body: some View {
         TimelineView(.periodic(from: start, by: 0.25)) { kontext in
             let rest = max(0, zeitSekunden - Int(kontext.date.timeIntervalSince(start)))
-            VStack {
-                HStack {
-                    Zurueckknopf(beschreibung: "Test abbrechen", aktion: abbrechen)
-                    Spacer()
-                    Pille(text: "\(min(eintraege.count + 1, einstellung.anzahl)) / \(einstellung.anzahl)")
-                    Spacer()
-                    Pille(text: "⏱️ \(Markdown.minutenText(rest))", farbe: rest <= 10 ? Farben.falsch : Farben.schullila)
-                }
+            Aufgabenseite {
+                Zurueckknopf(beschreibung: "Test abbrechen") { abbrechenFragen = true }
                 Spacer()
+                let nummer = min(eintraege.count + 1, einstellung.anzahl)
+                Pille(text: "\(nummer) / \(einstellung.anzahl)", beschreibung: "Aufgabe \(nummer) von \(einstellung.anzahl)")
+                Spacer()
+                Pille(
+                    text: Markdown.minutenText(rest),
+                    farbe: rest <= 10 ? Farben.falsch : Farben.schullila,
+                    symbol: "timer",
+                    beschreibung: "Restzeit \(Markdown.minutenText(rest))"
+                )
+            } aufgabe: {
+                if eintraege.count < aufgaben.count {
+                    Aufgabentext(aufgabe: aufgaben[eintraege.count].aufgabe)
+                }
+            } antworten: { kompakt in
                 if eintraege.count < aufgaben.count {
                     let aktuell = aufgaben[eintraege.count]
-                    VStack(spacing: einstellung.antwortart == .eingabe ? 14 : 24) {
-                        Aufgabentext(text: aktuell.aufgabe.text)
-                        if einstellung.antwortart == .eingabe {
-                            Zahlenfeld(eingabe: $eingabe, zahlenraum: einstellung.zahlenraum) {
-                                waehle(Int(eingabe) ?? -1, fuer: aktuell.aufgabe)
-                            }
-                        } else {
-                            HStack(spacing: 14) {
-                                ForEach(aktuell.antworten, id: \.self) { antwort in
-                                    Antwortknopf(antwort: antwort) { waehle(antwort, fuer: aktuell.aufgabe) }
-                                }
+                    if einstellung.antwortart == .eingabe {
+                        Zahlenfeld(eingabe: $eingabe, zahlenraum: einstellung.zahlenraum, kompakt: kompakt) {
+                            waehle(Int(eingabe) ?? -1, fuer: aktuell.aufgabe)
+                        }
+                    } else {
+                        HStack(spacing: 14) {
+                            ForEach(aktuell.antworten, id: \.self) { antwort in
+                                Antwortknopf(antwort: antwort) { waehle(antwort, fuer: aktuell.aufgabe) }
                             }
                         }
                     }
                 }
-                Spacer()
             }
             .onChange(of: rest) {
                 if rest == 0 { beenden() }
+                // VoiceOver sagt die Restzeit nur bei 1 Minute, 30 und 10 Sekunden an
+                if let ansage = [60: "Noch 1 Minute", 30: "Noch 30 Sekunden", 10: "Noch 10 Sekunden"][rest] {
+                    AccessibilityNotification.Announcement(ansage).post()
+                }
             }
         }
-        .padding()
+        .alert("Test abbrechen?", isPresented: $abbrechenFragen) {
+            Button("Weiter rechnen", role: .cancel) {}
+            Button("Abbrechen", role: .destructive, action: abbrechen)
+        } message: {
+            Text("Der Test wird nicht gespeichert.")
+        }
+        .sensoryFeedback(.selection, trigger: eintraege.count)
     }
 
     private func waehle(_ antwort: Int, fuer aufgabe: Aufgabe) {

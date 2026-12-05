@@ -471,6 +471,65 @@ Geprüft auf dem Moto g6 plus:
 > [!note] Daten auf dem Moto
 > Für die Prüfung wurde ein Test gemacht und die Datei danach gelöscht. Liekes 13 Tests sind unverändert.
 
+## Schritt 20 – Apple-Apps: im Simulator gestartet und auf Android-Stand gebracht (2026-12-05)
+
+Die iPhone/iPad-App lief bisher nur als Build ohne Signatur. Jetzt sind auf dem Mac mini iOS-Simulatoren installiert. Die App wurde gestartet, durchgeklickt und auf den Stand der Android-App gebracht.
+
+**Wie bei Android (Schritte 17 bis 19)**
+- **App-Symbol** mit Mäusekopf auf Schul-Lila, für iOS 18 zusätzlich dunkle und getönte Fassung. **Startbildschirm** in Lila mit Mäusekopf (`UILaunchScreen` in `Rechenmaus-Info.plist`). Erzeugt von `werkzeuge/apple_symbole.py`.
+- **SF Symbols statt Emojis** für Zurück (`chevron.backward`), Löschen, Fertig, Los, Uhr, richtig, falsch, offen.
+- **Querformat und iPad:** Seitenvorlage `Aufgabenseite` (zweispaltig bei wenig Höhe, kompaktes Zahlenfeld). Auswertung quer zweispaltig. Auf dem iPad (regular width) stehen im Testmodus Rechnen- und Test-Karte nebeneinander.
+- **VoiceOver:**
+  - Wahlknöpfe mit Beschreibung („bis 100“, „5 Aufgaben“, „1. Klasse, Ersti“).
+  - Rechenarten als Schalter (ein/aus).
+  - Fragen als Überschriften ohne Emoji, Aufgaben ausgesprochen („38 plus 18 gleich?“).
+  - Rückmeldung und Restzeit (1 Minute, 30 und 10 Sekunden) werden angesagt.
+- **Rückfrage** vor dem Abbrechen eines Tests („Test abbrechen?“, „Weiter rechnen“ / „Abbrechen“).
+- **Bewegung und Vibration:**
+  - Seitenwechsel mit Überblenden (bei „Bewegung reduzieren“ nur Blenden).
+  - Rückmeldung ploppt auf, Käse-Zähler hüpft.
+  - `sensoryFeedback` bei richtig, falsch, Auswahl und Zahlenfeld.
+- **Große Schrift:** Fragen nutzen Textstile (Dynamic Type). Zahlen in festen Knöpfen verkleinern sich (`minimumScaleFactor`).
+
+**Apple Watch:** Design in Schulfarben, gelbe Antwortknöpfe, Käse-Zähler, Vibration am Handgelenk, Aufgabe für VoiceOver ausgesprochen, App-Symbol.
+
+**UI-Test „Rundgang“:** Neues Test-Ziel `RechenmausUITests` mit gemeinsamem Schema. Der Test geht die App einmal durch und speichert Screenshots:
+- Anmeldung
+- Üben mit Auswahl, falsch und richtig
+- Zahlenfeld hochkant und quer
+- Test mit 5 Aufgaben
+- Auswertung „4 von 5 richtig“
+- „Meine Tests“
+- Rückfrage beim Abbrechen
+
+Geprüft:
+
+| Prüfung | Ergebnis |
+|---|---|
+| UI-Test auf iPhone 17 Pro (Simulator) | ✅ bestanden |
+| UI-Test auf iPad (A16) (Simulator) | ✅ bestanden, Karten im Testmodus nebeneinander |
+| App-Symbol und Startbildschirm | ✅ |
+| Kern-Tests (`swift test`) | ✅ 15 |
+| Build für Geräte mit Watch-App | ✅ |
+| Auf echtem iPhone/iPad | ❌ kein Zertifikat zum Signieren vorhanden |
+| Apple Watch im Simulator | siehe Schritt 21 |
+
+![[bilder/ios-iphone-rundgang.jpg]]
+
+![[bilder/ios-iphone-quer.jpg]]
+
+![[bilder/ios-ipad.jpg]]
+
+![[bilder/ios-start.jpg]]
+
+> [!warning] Signieren fehlt
+> Für echte Geräte braucht Xcode ein Apple-Developer-Team (Xcode → Settings → Accounts). Ohne Team lassen sich die Apps nur im Simulator starten.
+
+> [!note] Noch nicht wie bei Android
+> - Zustand sichern, wenn iOS die App im Hintergrund beendet (Android: `rememberSaveable`)
+> - Texte in einem String-Katalog
+> Die SwiftUI-Texte sind schon lokalisierbare Schlüssel; der Katalog folgt, wenn eine zweite Sprache dazukommt.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -508,8 +567,10 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [x] Technik festlegen
 - [x] Mindestversionen festlegen
 - [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
-- [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten (Design auf iPhone und iPad prüfen)
-- [ ] Design auf die Apple Watch übertragen
+- [x] iOS-Simulatoren: App auf iPhone und iPad gestartet und geprüft
+- [ ] Apple-Developer-Team einrichten, Apps auf echtem iPhone/iPad installieren
+- [ ] iOS: Zustand sichern, String-Katalog
+- [x] Design auf die Apple Watch übertragen
 - [x] Android: Querformat, App-Symbol, Symbole statt Emojis (Punkte 1–3 aus [[Android-Design-Vorschlaege]])
 - [x] Android: Barrierefreiheit, Zurück-Geste, Zustand sichern (Punkte 4–5)
 - [x] Android: Startbildschirm, Bewegung, Texte in Ressourcen (Punkte 7–9)

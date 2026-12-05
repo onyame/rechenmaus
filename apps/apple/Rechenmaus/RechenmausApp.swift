@@ -24,7 +24,10 @@ struct RechenmausApp: App {
             ZStack {
                 Farben.hintergrund.ignoresSafeArea()
                 if let profil {
+                    // Seitenwechsel weich überblenden (bei „Bewegung reduzieren“ nur Überblenden)
                     inhalt(profil)
+                        .id(seitenSchluessel)
+                        .transition(bewegungReduzieren ? .opacity : .opacity.combined(with: .offset(x: 24)))
                 } else {
                     Anmeldung { neu in
                         try? speicher.profilSpeichern(neu)
@@ -32,8 +35,20 @@ struct RechenmausApp: App {
                     }
                 }
             }
+            .animation(.easeOut(duration: 0.22), value: seitenSchluessel)
             .foregroundStyle(Farben.text)
             .tint(Farben.schullila)
+        }
+    }
+
+    @Environment(\.accessibilityReduceMotion) private var bewegungReduzieren
+
+    private var seitenSchluessel: String {
+        switch seite {
+        case .auswahl: "auswahl"
+        case .laeuft: "laeuft"
+        case .auswertung: "auswertung"
+        case .meineTests: "tests"
         }
     }
 

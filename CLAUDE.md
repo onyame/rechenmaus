@@ -51,6 +51,7 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 - Web (`apps/web/`): `npm run build`, `npm test`, `npm run lint`
 - Android (`apps/android/`): `./gradlew assembleDebug testDebugUnitTest`
 - Apple (`apps/apple/`): `(cd RechenmausKern && swift test)` und `xcodebuild -project Rechenmaus.xcodeproj -scheme Rechenmaus -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build`
+- Apple im Simulator: UI-Test `Rundgang` mit `TEST_RUNNER_FOTOS=<ordner> xcodebuild … -destination 'platform=iOS Simulator,id=<ID>' test` (App vorher mit `xcrun simctl uninstall` entfernen)
 
 Mindestversionen: iOS 18, watchOS 11, Android 8 (API 26).
 
