@@ -32,3 +32,15 @@ xcrun simctl uninstall $SIM de.rechenmaus      # frischer Start ohne Profil
 TEST_RUNNER_FOTOS=/tmp/fotos xcodebuild -project Rechenmaus.xcodeproj -scheme Rechenmaus \
   -destination "platform=iOS Simulator,id=$SIM" test
 ```
+
+### Auf einem echten iPhone
+
+Einmalig am iPhone: Entwicklermodus einschalten (*Einstellungen → Datenschutz & Sicherheit*) und nach der ersten Installation das Entwicklerzertifikat vertrauen (*Allgemein → VPN & Geräteverwaltung*).
+
+```sh
+GERAET=<UDID aus `xcrun devicectl list devices`>
+TEAM=<Team-ID aus Xcode → Settings → Accounts>
+xcodebuild -project Rechenmaus.xcodeproj -scheme Rechenmaus -destination "id=$GERAET" \
+  -allowProvisioningUpdates DEVELOPMENT_TEAM=$TEAM -resultBundlePath /tmp/rundgang.xcresult test
+xcrun xcresulttool export attachments --path /tmp/rundgang.xcresult --output-path /tmp/rundgang-fotos
+```

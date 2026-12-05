@@ -511,7 +511,7 @@ Geprüft:
 | App-Symbol und Startbildschirm | ✅ |
 | Kern-Tests (`swift test`) | ✅ 15 |
 | Build für Geräte mit Watch-App | ✅ |
-| Auf echtem iPhone/iPad | ❌ kein Zertifikat zum Signieren vorhanden |
+| Auf echtem iPhone/iPad | ✅ siehe Schritt 22 |
 | Apple Watch im Simulator | ✅ siehe Schritt 21 |
 
 ![[bilder/ios-iphone-rundgang.jpg]]
@@ -545,6 +545,22 @@ Geprüft:
 
 > [!note] Watch-App noch eingeschränkt
 > Die Watch kennt nur Üben mit Plus bis 10. Name, Klasse und Auswahl sollen später vom iPhone kommen (US-005, US-011).
+
+## Schritt 22 – Auf echtem iPhone getestet (2026-12-05)
+
+- Gerät: „Appel 17“, **iPhone 17 Pro Max**, per USB.
+- Signiert mit dem kostenlosen **Personal Team** (Andreas Schreiber). Xcode hat mit `-allowProvisioningUpdates` das Entwicklerzertifikat und die Profile angelegt. Die Team-ID wird nur beim Bauen übergeben (`DEVELOPMENT_TEAM=…`) und steht nicht im Projekt.
+- Am iPhone nötig (einmalig, vom Nutzer erledigt): Entwicklermodus einschalten, Entwicklerzertifikat unter *Allgemein → VPN & Geräteverwaltung* vertrauen.
+- Der UI-Test „Rundgang“ hängt Screenshots jetzt als Anhang an das Testergebnis, weil ein echtes Gerät keine Dateien auf den Mac schreiben kann. Export mit `xcrun xcresulttool export attachments`.
+- **Ergebnis: Rundgang auf dem iPhone bestanden** (Anmeldung, Üben, Zahlenfeld hochkant und quer, Test, Auswertung, Meine Tests, Rückfrage).
+- Danach aufgeräumt: Test-Programm entfernt, Rechenmaus frisch installiert (ohne Probeprofil).
+
+![[bilder/ios-iphone-geraet.jpg]]
+
+![[bilder/ios-iphone-geraet-quer.jpg]]
+
+> [!warning] Kostenloses Konto
+> Mit dem Personal Team installierte Apps laufen **7 Tage**, danach neu installieren. Höchstens **3 eigene Apps** gleichzeitig auf dem Gerät. Für länger laufende Installationen oder TestFlight braucht es das Apple Developer Program (99 € pro Jahr).
 
 ## Offene Fragen
 
@@ -584,7 +600,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [x] Mindestversionen festlegen
 - [x] Projekte anlegen: Vite-Projekt (Web), Android-Studio-Projekt, Xcode-Projekt mit iOS, watchOS und `RechenmausKern`
 - [x] iOS-Simulatoren: App auf iPhone und iPad gestartet und geprüft
-- [ ] Apple-Developer-Team einrichten, Apps auf echtem iPhone/iPad installieren
+- [x] App auf echtem iPhone installiert und getestet (Personal Team)
+- [ ] Apple Developer Program für TestFlight und länger laufende Installationen
 - [ ] iOS: Zustand sichern, String-Katalog
 - [x] Design auf die Apple Watch übertragen
 - [x] Android: Querformat, App-Symbol, Symbole statt Emojis (Punkte 1–3 aus [[Android-Design-Vorschlaege]])

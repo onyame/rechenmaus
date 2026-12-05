@@ -1,17 +1,23 @@
 import XCTest
 
 /// Geht einmal durch die ganze App und speichert Screenshots (für Prüfungen von Hand).
-/// Ordner für die Bilder: Umgebungsvariable FOTOS (beim Start mit TEST_RUNNER_FOTOS=… setzen).
+/// Screenshots hängen am Testergebnis (.xcresult); im Simulator zusätzlich als Dateien im Ordner FOTOS
+/// (beim Start mit TEST_RUNNER_FOTOS=… setzen).
 /// Erwartet eine frisch installierte App (ohne Profil).
 @MainActor
 final class Rundgang: XCTestCase {
     private let app = XCUIApplication()
 
+    /// Screenshot als Anhang im Testergebnis (auch auf echten Geräten) und, falls FOTOS gesetzt ist, als Datei.
     private func foto(_ name: String) {
         Thread.sleep(forTimeInterval: 0.6)
+        let bild = XCUIScreen.main.screenshot()
+        let anhang = XCTAttachment(screenshot: bild)
+        anhang.name = name
+        anhang.lifetime = .keepAlways
+        add(anhang)
         guard let ordner = ProcessInfo.processInfo.environment["FOTOS"] else { return }
-        let ziel = URL(filePath: ordner).appending(path: "\(name).png")
-        try? XCUIScreen.main.screenshot().pngRepresentation.write(to: ziel)
+        try? bild.pngRepresentation.write(to: URL(filePath: ordner).appending(path: "\(name).png"))
     }
 
     private func knopf(_ name: String) -> XCUIElement {
