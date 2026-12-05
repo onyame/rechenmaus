@@ -59,7 +59,7 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
             Frage("🎒 In welche Klasse gehst du?")
             Wahlreihe {
                 JAHRGANGSSTUFEN.forEach { s ->
-                    Wahlknopf("$s", jahrgangsname(s), s == stufe, Modifier.weight(1f)) { stufe = s }
+                    Wahlknopf("$s", jahrgangsname(s), s == stufe, Modifier.weight(1f), beschreibung = "$s. Klasse, ${jahrgangsname(s)}") { stufe = s }
                 }
             }
         }

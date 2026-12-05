@@ -40,7 +40,24 @@ data class Einstellung(
     val antwortart: Antwortart,
     val anzahl: Int,
     val minuten: Int,
-)
+) {
+    /** Textform zum Aufbewahren, z. B. `TEST;plus,minus;100;eingabe;10;5` */
+    fun alsText(): String = listOf(modus.name, rechenarten.joinToString(",") { it.id }, zahlenraum, antwortart.id, anzahl, minuten).joinToString(";")
+
+    companion object {
+        fun ausText(text: String): Einstellung {
+            val t = text.split(";")
+            return Einstellung(
+                Modus.valueOf(t[0]),
+                t[1].split(",").map { Rechenart.ausId(it) },
+                t[2].toInt(),
+                Antwortart.entries.first { it.id == t[3] },
+                t[4].toInt(),
+                t[5].toInt(),
+            )
+        }
+    }
+}
 
 @Composable
 fun Auswahl(
@@ -64,7 +81,7 @@ fun Auswahl(
             Text("Du kannst mehrere wählen.", fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = Farben.Lavendel)
             Wahlreihe {
                 Rechenart.entries.forEach { r ->
-                    Wahlknopf(r.zeichen, r.bezeichnung, r in rechenarten, Modifier.weight(1f)) {
+                    Wahlknopf(r.zeichen, r.bezeichnung, r in rechenarten, Modifier.weight(1f), beschreibung = r.bezeichnung, mehrfach = true) {
                         // Mehrfachauswahl: an- und abwählen, mindestens eine Rechenart bleibt gewählt
                         rechenarten = when {
                             r !in rechenarten -> sortiereRechenarten(rechenarten + r)
@@ -76,12 +93,12 @@ fun Auswahl(
             }
             Frage("🔢 Bis zu welcher Zahl?")
             Wahlreihe {
-                ZAHLENRAEUME.forEach { n -> Wahlknopf("$n", "bis", n == zahlenraum, Modifier.weight(1f)) { zahlenraum = n } }
+                ZAHLENRAEUME.forEach { n -> Wahlknopf("$n", "bis", n == zahlenraum, Modifier.weight(1f), beschreibung = "bis $n") { zahlenraum = n } }
             }
             Frage("✍️ Wie möchtest du antworten?")
             Wahlreihe {
-                Wahlknopf("👆", "Auswählen", antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp)) { antwortart = Antwortart.AUSWAHL }
-                Wahlknopf("🔢", "Eintippen", antwortart == Antwortart.EINGABE, Modifier.width(96.dp)) { antwortart = Antwortart.EINGABE }
+                Wahlknopf("👆", "Auswählen", antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp), beschreibung = "Auswählen") { antwortart = Antwortart.AUSWAHL }
+                Wahlknopf("🔢", "Eintippen", antwortart == Antwortart.EINGABE, Modifier.width(96.dp), beschreibung = "Eintippen") { antwortart = Antwortart.EINGABE }
             }
         }
     }
@@ -90,11 +107,11 @@ fun Auswahl(
         Karte(karteModifier) {
             Frage("📋 Wie viele Aufgaben?")
             Wahlreihe {
-                ANZAHLEN.forEach { n -> Wahlknopf("$n", "Aufgaben", n == anzahl, Modifier.weight(1f)) { anzahl = n } }
+                ANZAHLEN.forEach { n -> Wahlknopf("$n", "Aufgaben", n == anzahl, Modifier.weight(1f), beschreibung = "$n Aufgaben") { anzahl = n } }
             }
             Frage("⏱️ Wie viel Zeit?")
             Wahlreihe {
-                ZEITEN_MINUTEN.forEach { m -> Wahlknopf("$m", "Minuten", m == minuten, Modifier.weight(1f)) { minuten = m } }
+                ZEITEN_MINUTEN.forEach { m -> Wahlknopf("$m", "Minuten", m == minuten, Modifier.weight(1f), beschreibung = if (m == 1) "1 Minute" else "$m Minuten") { minuten = m } }
             }
         }
     }
@@ -109,8 +126,8 @@ fun Auswahl(
         ) {
             Kopf("Hallo ${profil.anzeigename}! 🐭")
             Wahlreihe {
-                Wahlknopf("🏋️", "Üben", modus == Modus.UEBEN, Modifier.width(96.dp)) { modus = Modus.UEBEN }
-                Wahlknopf("📝", "Test", modus == Modus.TEST, Modifier.width(96.dp)) { modus = Modus.TEST }
+                Wahlknopf("🏋️", "Üben", modus == Modus.UEBEN, Modifier.width(96.dp), beschreibung = "Üben") { modus = Modus.UEBEN }
+                Wahlknopf("📝", "Test", modus == Modus.TEST, Modifier.width(96.dp), beschreibung = "Test") { modus = Modus.TEST }
             }
             if (nebeneinander) {
                 Row(Modifier.widthIn(max = 1060.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {

@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – Vorschläge für Android-Design
 created: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - projekt/rechenmaus
   - design
@@ -45,7 +45,10 @@ Abgleich der Android-App von [[README|Rechenmaus]] mit den Richtlinien unter [de
 - **Problem:** Emojis sehen je nach Android-Version unterschiedlich aus. Auf Android 9 war ✅ nur ein blasser grauer Haken. ⬅️ und ⌫ sind als Emoji klein und uneinheitlich.
 - **Vorschlag:** Für Bedienelemente Material Symbols nutzen (Zurück-Pfeil `ArrowBack` gespiegelt für Rechts-nach-links, Löschen `Backspace`, Fertig `Check`, Richtig/Falsch `CheckCircle`/`Cancel`, Uhr `Timer`). Emojis nur als Schmuck (🐭, 🧀) und dann ohne Bedeutung für die Bedienung.
 
-### 4. Barrierefreiheit
+### 4. Barrierefreiheit ✅
+
+> [!tip] Umgesetzt in Schritt 18
+> Siehe [[Dokumentation]]. Ein Durchlauf mit eingeschaltetem TalkBack und dem Accessibility Scanner steht noch aus.
 
 - **Mehrfachauswahl richtig auszeichnen:** Die Rechenart-Knöpfe sind als `RadioButton` ausgezeichnet, sind aber an- und abwählbar. Besser `toggleable` mit Rolle `Checkbox`. TalkBack sagt dann „angekreuzt / nicht angekreuzt“.
 - **Uhr ansagen:** Die Restzeit als Live-Region nur in sinnvollen Abständen ansagen (z. B. „noch 1 Minute“, „noch 10 Sekunden“), nicht jede Sekunde.
@@ -53,7 +56,10 @@ Abgleich der Android-App von [[README|Rechenmaus]] mit den Richtlinien unter [de
 - **Beschreibungen:** Das große Logo hat eine Beschreibung. Dekorative Emojis (🧀-Reihe) für TalkBack ausblenden oder zusammenfassen („4 Käsestücke“).
 - **Prüfen:** mit TalkBack und dem Accessibility Scanner.
 
-### 5. Zurück-Navigation und Zustand
+### 5. Zurück-Navigation und Zustand ✅
+
+> [!tip] Umgesetzt in Schritt 18
+> Siehe [[Dokumentation]]. Die Vorschau der Zurück-Geste lässt sich erst ab Android 13 sehen, nicht auf dem Moto (Android 9).
 
 - **Predictive Back:** `android:enableOnBackInvokedCallback="true"` im Manifest setzen, damit die Zurück-Geste die Vorschau zeigt. Im Test vor dem Abbrechen nachfragen („Test wirklich abbrechen?“), weil sonst eine versehentliche Wischgeste den Test verwirft.
 - **Zustand sichern:** Bisher verhindert `configChanges` das Neustarten beim Drehen. Robuster sind `rememberSaveable` bzw. ein `ViewModel` mit `SavedStateHandle`. Dann übersteht ein laufender Test auch, wenn Android die App im Hintergrund beendet.

@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – Dokumentation
 created: 2026-11-29
-updated: 2026-12-04
+updated: 2026-12-05
 tags:
   - projekt/rechenmaus
   - dokumentation
@@ -387,6 +387,45 @@ Geprüft auf dem Moto g6 plus (Android 9, Dichte 3,0, im Querformat etwa 670 × 
 > [!note] Daten auf dem Moto
 > Für die Prüfung der Auswertung wurde ein kurzer Test gemacht und die entstandene Datei danach gezielt gelöscht. Liekes 13 Tests sind unverändert. Die Bildschirmdrehung wurde nach jeder Prüfung auf die vorige Einstellung zurückgesetzt.
 
+## Schritt 18 – Android: Barrierefreiheit, Zurück-Geste, Zustand sichern (2026-12-05)
+
+Umsetzung der Punkte 4 und 5 aus [[Android-Design-Vorschlaege]].
+
+**Barrierefreiheit**
+- `Wahlknopf` hat jetzt eine eigene Beschreibung für TalkBack: „bis 100“, „5 Aufgaben“, „1 Minute“, „1. Klasse, Ersti“, „Plus“ statt „+ Plus“ oder „100 bis“.
+- Die Rechenarten sind **Ankreuzfelder** (`Role.Checkbox`, angekreuzt / nicht angekreuzt), alle anderen Wahlknöpfe Optionsfelder.
+- Fragen werden ohne Schmuck-Emoji vorgelesen und sind als Überschrift markiert.
+- Die Restzeit wird nur bei 1 Minute, 30 und 10 Sekunden sowie bei Ablauf angesagt (Live-Region).
+- Aufgaben werden ausgesprochen vorgelesen („mal“, „geteilt durch“, „minus“, „gleich?“).
+- **Große Schrift:** Neuer Baustein `PassenderText` (Compose `TextAutoSize`). Zahlen und Beschriftungen in Knöpfen fester Größe, die Aufgabe und die Eingabeanzeige verkleinern sich, statt abgeschnitten zu werden.
+
+**Zurück-Geste und Zustand**
+- `android:enableOnBackInvokedCallback="true"`: Ab Android 13 zeigt die Zurück-Geste eine Vorschau.
+- Im Test fragt Zurück (Geste, Taste oder ⬅️) erst nach: „Test abbrechen? Der Test wird nicht gespeichert.“ mit „Weiter rechnen“ und „Abbrechen“.
+- **Zustand sichern** mit `rememberSaveable`: Seite, letzte Auswahl, laufende Übung und laufender Test (Aufgaben, Antworten, Startzeit, Eingabe) überstehen, wenn Android die App im Hintergrund beendet. Die Textform steht in `kern/Zustand.kt` (mit Unit-Tests), die Einstellung in `Einstellung.alsText()`. Nach einem Neustart auf der Auswertung zeigt die App „Meine Tests“, weil der Test schon gespeichert ist.
+
+Geprüft auf dem Moto g6 plus:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Bedienungshilfe-Struktur der Auswahlseite | ✅ Beschreibungen stimmen, Rechenarten ankreuzbar mit Zustand |
+| Systemschrift 200 % | ✅ alles lesbar, nichts abgeschnitten, danach wieder 100 % |
+| App im Hintergrund von Android beendet (`am kill`) | ✅ Test läuft danach an derselben Stelle weiter („2 / 5“, gleiche Aufgabe, Uhr weitergelaufen) |
+| Zurück im Test | ✅ Rückfrage. „Weiter rechnen“ bleibt bei der Aufgabe, „Abbrechen“ führt zur Auswahl, keine Datei gespeichert |
+| Vorschau der Zurück-Geste | ❌ erst ab Android 13, Moto hat Android 9 |
+| Durchlauf mit TalkBack und Accessibility Scanner | ❌ noch nicht gemacht |
+| Unit-Tests | ✅ 17 |
+
+![[bilder/android-schrift-200.jpg]]
+
+![[bilder/android-test-neustart-rueckfrage.jpg]]
+
+> [!warning] Weißes Aufblitzen beim Start
+> Beim Kaltstart ist kurz eine weiße Fläche zu sehen (zweites Bild oben). Das behebt Punkt 7 (Startbildschirm) aus [[Android-Design-Vorschlaege]].
+
+> [!note] Einstellungen auf dem Moto
+> Schriftgröße und Bildschirmdrehung wurden nach den Prüfungen auf die vorigen Werte zurückgesetzt. Liekes Tests sind unverändert.
+
 ## Offene Fragen
 
 > [!question] Technik
@@ -427,7 +466,9 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] Simulatoren für iOS und watchOS in Xcode installieren und die Apps dort starten (Design auf iPhone und iPad prüfen)
 - [ ] Design auf die Apple Watch übertragen
 - [x] Android: Querformat, App-Symbol, Symbole statt Emojis (Punkte 1–3 aus [[Android-Design-Vorschlaege]])
-- [ ] Android: Barrierefreiheit, Predictive Back, Theme, Startbildschirm (Punkte 4–9)
+- [x] Android: Barrierefreiheit, Zurück-Geste, Zustand sichern (Punkte 4–5)
+- [ ] Android: Theme, Startbildschirm, Bewegung, Texte in Ressourcen (Punkte 6–9)
+- [ ] Android: Durchlauf mit TalkBack und Accessibility Scanner
 - [ ] Tablet-Layout im Emulator prüfen
 - [ ] App-IDs und Signatur festlegen
 - [ ] User Stories prüfen und ergänzen, Stories für Eltern und Lehrkräfte schreiben

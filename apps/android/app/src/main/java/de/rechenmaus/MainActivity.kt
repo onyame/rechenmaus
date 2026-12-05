@@ -12,6 +12,8 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
@@ -24,6 +26,32 @@ private sealed interface Seite {
     data class Ergebnis(val test: Testergebnis) : Seite
     data object MeineTests : Seite
 }
+
+/**
+ * Bewahrt die Seite auf, wenn Android die App im Hintergrund beendet. Die Auswertung ist schon
+ * gespeichert; nach einem Neustart zeigt die App stattdessen „Meine Tests“.
+ */
+private val SeitenSpeicher = Saver<Seite, String>(
+    save = {
+        when (it) {
+            Seite.Auswahl -> "auswahl"
+            is Seite.Laeuft -> "laeuft:" + it.einstellung.alsText()
+            is Seite.Ergebnis, Seite.MeineTests -> "tests"
+        }
+    },
+    restore = {
+        when {
+            it.startsWith("laeuft:") -> Seite.Laeuft(Einstellung.ausText(it.removePrefix("laeuft:")))
+            it == "tests" -> Seite.MeineTests
+            else -> Seite.Auswahl
+        }
+    },
+)
+
+private val EinstellungsSpeicher = Saver<Einstellung?, String>(
+    save = { it?.alsText() ?: "" },
+    restore = { if (it.isEmpty()) null else Einstellung.ausText(it) },
+)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -39,8 +67,8 @@ class MainActivity : ComponentActivity() {
             RechenmausTheme {
                 Scaffold(containerColor = Farben.Hintergrund) { innen ->
                     var profil by remember { mutableStateOf(speicher.profilLaden()) }
-                    var seite by remember { mutableStateOf<Seite>(Seite.Auswahl) }
-                    var letzte by remember { mutableStateOf<Einstellung?>(null) }
+                    var seite by rememberSaveable(stateSaver = SeitenSpeicher) { mutableStateOf<Seite>(Seite.Auswahl) }
+                    var letzte by rememberSaveable(stateSaver = EinstellungsSpeicher) { mutableStateOf<Einstellung?>(null) }
                     val zurAuswahl = { seite = Seite.Auswahl }
                     val modifier = Modifier.fillMaxSize().padding(innen)
                     val p = profil

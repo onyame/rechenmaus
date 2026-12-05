@@ -39,6 +39,8 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 - Bausteine wiederverwenden: Wahlknopf, Antwortknopf, Hauptknopf, Nebenknopf, Pille, Karte, Kopf; Android zusätzlich `Aufgabenseite` (hochkant/quer) und `SymbolText`.
 - Android-Bedienelemente mit Material Symbols (`res/drawable/symbol_*.xml`), keine Emojis. Emojis nur als Schmuck.
 - Compose: Breitengrenzen als `widthIn(max = …).fillMaxWidth()`, nicht umgekehrt.
+- Android-Barrierefreiheit: `Wahlknopf` immer mit `beschreibung`; Mehrfachauswahl mit `mehrfach = true` (Ankreuzfeld). Zahlen in Knöpfen fester Größe mit `PassenderText`.
+- Android-Zustand mit `rememberSaveable`; eigene Typen über die Textform in `kern/Zustand.kt` bzw. `Einstellung.alsText()`.
 - Textfarben brauchen mindestens 4,5 : 1 Kontrast.
 
 ## Befehle

@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -35,6 +35,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.TextUnit
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -87,9 +96,34 @@ private fun MitSockel(sockel: Color, hoehe: Dp, modifier: Modifier = Modifier, i
     Box(modifier.background(sockel, EckenKnopf).padding(bottom = hoehe)) { inhalt() }
 }
 
-/** Auswahlknopf mit großer Hauptzeile und kleiner Beschriftung. Gewählt: lila mit gelbem Ring. */
+/**
+ * Text in einer Zeile, der bei großer Systemschrift kleiner wird statt abgeschnitten zu werden
+ * (für Zahlen in Knöpfen mit fester Größe).
+ */
 @Composable
-fun Wahlknopf(oben: String, unten: String, gewaehlt: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
+fun PassenderText(text: String, groesste: TextUnit, farbe: Color, gewicht: FontWeight = FontWeight.ExtraBold, kleinste: TextUnit = 10.sp) {
+    BasicText(
+        text,
+        style = TextStyle(color = farbe, fontWeight = gewicht, textAlign = TextAlign.Center),
+        maxLines = 1,
+        autoSize = TextAutoSize.StepBased(minFontSize = kleinste, maxFontSize = groesste),
+    )
+}
+
+/**
+ * Auswahlknopf mit großer Hauptzeile und kleiner Beschriftung. Gewählt: lila mit gelbem Ring.
+ * `beschreibung` liest TalkBack vor (statt „oben unten“). `mehrfach`: Ankreuzfeld statt Optionsfeld.
+ */
+@Composable
+fun Wahlknopf(
+    oben: String,
+    unten: String,
+    gewaehlt: Boolean,
+    modifier: Modifier = Modifier,
+    beschreibung: String = "$oben $unten",
+    mehrfach: Boolean = false,
+    onClick: () -> Unit,
+) {
     val ring = if (gewaehlt) Modifier.background(Farben.Kaese, RoundedCornerShape(24.dp)).padding(3.dp) else Modifier.padding(3.dp)
     Box(modifier.then(ring)) {
         MitSockel(if (gewaehlt) Farben.SchullilaDunkel else Farben.LavendelHell, 4.dp) {
@@ -99,18 +133,25 @@ fun Wahlknopf(oben: String, unten: String, gewaehlt: Boolean, modifier: Modifier
                 color = if (gewaehlt) Farben.Schullila else Farben.Karte,
                 contentColor = if (gewaehlt) Color.White else Farben.Schullila,
                 border = BorderStroke(3.dp, if (gewaehlt) Farben.Schullila else Farben.Lavendel),
-                modifier = Modifier.fillMaxWidth().heightIn(min = 76.dp).semantics {
-                    selected = gewaehlt
-                    role = Role.RadioButton
+                modifier = Modifier.fillMaxWidth().height(76.dp).semantics {
+                    contentDescription = beschreibung
+                    if (mehrfach) {
+                        role = Role.Checkbox
+                        toggleableState = ToggleableState(gewaehlt)
+                    } else {
+                        role = Role.RadioButton
+                        selected = gewaehlt
+                    }
                 },
             ) {
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center,
-                    modifier = Modifier.padding(vertical = 6.dp, horizontal = 2.dp),
+                    modifier = Modifier.padding(vertical = 6.dp, horizontal = 4.dp).clearAndSetSemantics {},
                 ) {
-                    Text(oben, fontSize = if (oben.length > 3) 22.sp else 28.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
-                    Text(unten, fontSize = 12.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                    val farbe = if (gewaehlt) Color.White else Farben.Schullila
+                    PassenderText(oben, if (oben.length > 3) 22.sp else 28.sp, farbe)
+                    PassenderText(unten, 12.sp, farbe, FontWeight.Bold, kleinste = 8.sp)
                 }
             }
         }
@@ -138,8 +179,8 @@ fun Antwortknopf(antwort: Int, onClick: () -> Unit) {
             contentColor = Farben.Schullila,
             modifier = Modifier.size(width = 100.dp, height = 88.dp),
         ) {
-            Box(contentAlignment = Alignment.Center) {
-                Text("$antwort", fontSize = if (antwort >= 1000) 26.sp else 34.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+            Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 6.dp)) {
+                PassenderText("$antwort", if (antwort >= 1000) 26.sp else 34.sp, Farben.Schullila)
             }
         }
     }
@@ -270,11 +311,24 @@ fun Karte(modifier: Modifier = Modifier, inhalt: @Composable ColumnScope.() -> U
     }
 }
 
-/** Frage über einer Knopfreihe. */
+/** Frage über einer Knopfreihe. TalkBack liest sie ohne das Schmuck-Emoji am Anfang vor. */
 @Composable
 fun Frage(text: String) {
-    Text(text, fontSize = 22.sp, fontWeight = FontWeight.Bold, color = Farben.Schullila, textAlign = TextAlign.Center)
+    Text(
+        text,
+        fontSize = 22.sp,
+        fontWeight = FontWeight.Bold,
+        color = Farben.Schullila,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.semantics {
+            contentDescription = ohneSchmuck(text)
+            heading()
+        },
+    )
 }
+
+/** Entfernt Emojis und Zeichen vor dem ersten Buchstaben, z. B. „🧮 Was …“ → „Was …“. */
+fun ohneSchmuck(text: String): String = text.dropWhile { !it.isLetterOrDigit() }
 
 /** Lila Kopfleiste mit weißem Schullogo und Begrüßung. */
 @Composable

@@ -5,13 +5,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -39,13 +39,9 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
             border = BorderStroke(4.dp, Farben.Kaese),
             modifier = Modifier.widthIn(min = 150.dp).semantics { contentDescription = "Deine Antwort: $eingabe" },
         ) {
-            Text(
-                eingabe.ifEmpty { " " },
-                fontSize = if (kompakt) 34.sp else 44.sp,
-                fontWeight = FontWeight.Black,
-                color = Farben.Schullila,
-                modifier = Modifier.padding(horizontal = 20.dp),
-            )
+            Box(Modifier.padding(horizontal = 20.dp).height(if (kompakt) 46.dp else 58.dp), contentAlignment = Alignment.Center) {
+                PassenderText(eingabe.ifEmpty { " " }, if (kompakt) 34.sp else 44.sp, Farben.Schullila, FontWeight.Black)
+            }
         }
         listOf(listOf(1, 2, 3), listOf(4, 5, 6), listOf(7, 8, 9)).forEach { reihe ->
             Row(horizontalArrangement = Arrangement.spacedBy(abstand)) {
@@ -66,7 +62,7 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
 
 @Composable
 private fun Ziffer(text: String) {
-    Text(text, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+    PassenderText(text, 30.sp, Farben.Schullila)
 }
 
 @Composable

@@ -1,6 +1,7 @@
 package de.rechenmaus
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Text
@@ -9,7 +10,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -22,9 +24,12 @@ import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Aufgabe
 import de.rechenmaus.kern.Rechenart
+import de.rechenmaus.kern.Zustand
 import kotlinx.coroutines.delay
 
 private const val PAUSE_NACH_RICHTIG_MS = 1200L
+
+internal val RundenSpeicher = Saver<Pair<Aufgabe, List<Int>>, String>(save = { Zustand.runde(it) }, restore = { Zustand.runde(it) })
 
 @Composable
 fun Ueben(
@@ -34,12 +39,15 @@ fun Ueben(
     zurueck: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var aufgabe by remember { mutableStateOf(Aufgabe.erzeugenGemischt(rechenarten, zahlenraum)) }
-    val antworten = remember(aufgabe) { aufgabe.antwortmoeglichkeiten(zahlenraum) }
-    var rueckmeldung by remember { mutableStateOf("") }
-    var geloest by remember { mutableStateOf(false) }
-    var kaese by remember { mutableIntStateOf(0) }
-    var eingabe by remember { mutableStateOf("") }
+    // rememberSaveable: Die Übung übersteht, wenn Android die App im Hintergrund beendet
+    var runde by rememberSaveable(stateSaver = RundenSpeicher) {
+        mutableStateOf(Aufgabe.erzeugenGemischt(rechenarten, zahlenraum).let { it to it.antwortmoeglichkeiten(zahlenraum) })
+    }
+    val (aufgabe, antworten) = runde
+    var rueckmeldung by rememberSaveable { mutableStateOf("") }
+    var geloest by rememberSaveable { mutableStateOf(false) }
+    var kaese by rememberSaveable { mutableIntStateOf(0) }
+    var eingabe by rememberSaveable { mutableStateOf("") }
 
     fun antworten(antwort: Int) {
         if (geloest) return
@@ -56,7 +64,7 @@ fun Ueben(
     LaunchedEffect(geloest) {
         if (geloest) {
             delay(PAUSE_NACH_RICHTIG_MS)
-            aufgabe = Aufgabe.erzeugenGemischt(rechenarten, zahlenraum)
+            runde = Aufgabe.erzeugenGemischt(rechenarten, zahlenraum).let { it to it.antwortmoeglichkeiten(zahlenraum) }
             rueckmeldung = ""
             eingabe = ""
             geloest = false
@@ -94,5 +102,8 @@ fun Ueben(
 /** Große lila Aufgabe, z. B. „3 + 4 = ?“. */
 @Composable
 fun Aufgabentext(text: String) {
-    Text(text, fontSize = 56.sp, fontWeight = FontWeight.Black, color = Farben.Schullila, maxLines = 1)
+    // passt sich der Breite an, z. B. „1000 − 999 = ?“ bei großer Systemschrift
+    Box(Modifier.semantics { contentDescription = text.replace("= ?", "gleich?").replace("·", "mal").replace(":", "geteilt durch").replace("−", "minus") }) {
+        PassenderText(text, 56.sp, Farben.Schullila, FontWeight.Black, kleinste = 24.sp)
+    }
 }
