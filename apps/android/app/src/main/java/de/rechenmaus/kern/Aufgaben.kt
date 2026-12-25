@@ -110,6 +110,7 @@ fun zifferAnhaengen(eingabe: String, ziffer: Int, n: Int): String {
 
 /** Vorgewählter Zahlenraum je Jahrgang. */
 fun zahlenraumFuer(stufe: Int): Int = when (stufe) {
+    0 -> 10
     1 -> 20
     2 -> 100
     else -> 1000

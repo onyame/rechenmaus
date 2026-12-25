@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – Dokumentation
 created: 2026-11-29
-updated: 2026-12-05
+updated: 2026-12-25
 tags:
   - projekt/rechenmaus
   - dokumentation
@@ -562,7 +562,31 @@ Geprüft:
 > [!warning] Kostenloses Konto
 > Mit dem Personal Team installierte Apps laufen **7 Tage**, danach neu installieren. Höchstens **3 eigene Apps** gleichzeitig auf dem Gerät. Für länger laufende Installationen oder TestFlight braucht es das Apple Developer Program (99 € pro Jahr).
 
+## Schritt 23 – Android auf Pixel und Samsung, Kita (2026-12-25)
+
+- Debug-Version von Android auf zwei Geräten per `adb` installiert und gestartet:
+  - Pixel 10a (`6B071JEA302030`): Startbildschirm mit Üben, Test und Meine Tests (Foto geprüft).
+  - Samsung SM-A057F (`R7AX20DL0AR`): Anmeldung mit Klassenwahl (Foto geprüft).
+- Beim ersten Installieren ist die Kita-Version auch auf dem Pixel gelandet, obwohl nur das Samsung gemeint war. Die alte Version gibt es nicht mehr, daher ließ sich das nicht zurücknehmen. Das Pixel wurde nicht gestartet und nichts gelöscht.
+- Das Samsung verschwand während der Installation mehrfach aus `adb devices` und reagierte nicht mehr. Nach dem Neuverbinden lief die Installation durch.
+- Neue Stufe **Kita** (Stufe 0) auf dem Anmeldebildschirm, nur Android:
+  - `JAHRGANGSSTUFEN` ist jetzt `0..4`, `jahrgangsname(0)` ist „Kita“.
+  - Vorgewählter Zahlenraum für Kita: 10.
+  - Gespeicherte Datei: „… gehört zur Kita.“
+- Android-Unit-Tests: 17 Tests, keine Fehler.
+
+> [!warning] Kita ist noch nicht in den gemeinsamen Testfällen
+> `shared/inhalte/testfaelle/profil.json` kennt Stufe 0 nicht. Web und Apple können eine Kita-Datei deshalb nicht einlesen. Das widerspricht CLAUDE.md, wonach neue Dateiformate zuerst als gemeinsame Testfälle festgelegt werden. Solange das offen ist, bleibt Kita nur in Android.
+
+> [!note] Keine User Story für Kita
+> Die Anforderung ist noch nicht in `docs/User-Stories.md` festgehalten.
+
 ## Offene Fragen
+
+> [!question] Kita
+> - Soll Kita auch auf Web, iOS und watchOS kommen? Dafür müssten die gemeinsamen Testfälle zuerst Stufe 0 festlegen.
+> - Ist 10 der richtige Zahlenraum für Kita, und welche Rechenarten gibt es dort?
+> - Passt der Text „gehört zur Kita“ in der gespeicherten Datei?
 
 > [!question] Technik
 > - App-ID und Bundle-IDs sind vorläufig `de.rechenmaus`. Für die Stores sollte die ID zu einer eigenen Domain passen. Welche Domain wird es?
@@ -595,6 +619,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 
 ## Nächste Schritte
 
+- [ ] Kita: Stufe 0 in `shared/inhalte/testfaelle/profil.json` festlegen und Web und Apple nachziehen
+- [ ] Kita als User Story in `docs/User-Stories.md` aufnehmen
 - [ ] Namen prüfen (App Store, Google Play, Markenregister, Domain)
 - [x] Technik festlegen
 - [x] Mindestversionen festlegen

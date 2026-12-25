@@ -60,7 +60,9 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
             Frage(stringResource(R.string.frage_klasse))
             Wahlreihe {
                 JAHRGANGSSTUFEN.forEach { s ->
-                    Wahlknopf("$s", jahrgangsname(s), s == stufe, Modifier.weight(1f), beschreibung = stringResource(R.string.klasse_beschreibung, s, jahrgangsname(s))) { stufe = s }
+                    val beschreibung = if (s == 0) stringResource(R.string.kita_beschreibung)
+                        else stringResource(R.string.klasse_beschreibung, s, jahrgangsname(s))
+                    Wahlknopf("$s", jahrgangsname(s), s == stufe, Modifier.weight(1f), beschreibung = beschreibung) { stufe = s }
                 }
             }
         }

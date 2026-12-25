@@ -20,6 +20,7 @@
     <string name="frage_klasse">🎒 In welche Klasse gehst du?</string>
     <!-- z. B. „1. Klasse, Ersti“ -->
     <string name="klasse_beschreibung">%1$d. Klasse, %2$s</string>
+    <string name="kita_beschreibung">Kita</string>
 
     <!-- Auswahl -->
     <string name="hallo_name">Hallo %1$s! 🐭</string>

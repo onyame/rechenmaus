@@ -3,7 +3,8 @@ package de.rechenmaus.kern
 import java.text.Normalizer
 
 const val MAX_NAMENSLAENGE = 20
-val JAHRGANGSSTUFEN = 1..4
+/** 0 ist die Kita, 1 bis 4 sind die Klassen. */
+val JAHRGANGSSTUFEN = 0..4
 
 data class Profil(
     val id: String,
@@ -31,7 +32,10 @@ data class Profil(
             add("")
             add("# 🐭 $anzeigename")
             add("")
-            add("$anzeigename gehört zu den ${jahrgangsname}s ($jahrgangsstufe. Klasse).")
+            add(
+                if (jahrgangsstufe == 0) "$anzeigename gehört zur Kita."
+                else "$anzeigename gehört zu den ${jahrgangsname}s ($jahrgangsstufe. Klasse).",
+            )
         }
         return zeilen.joinToString("\n") + "\n"
     }
@@ -76,6 +80,7 @@ fun idAusName(name: String): String {
 
 /** Bezeichnungen der Jahrgänge wie an der KGS Mainzer Straße. */
 fun jahrgangsname(stufe: Int): String = when (stufe) {
+    0 -> "Kita"
     1 -> "Ersti"
     2 -> "Zweiti"
     3 -> "Dritti"
