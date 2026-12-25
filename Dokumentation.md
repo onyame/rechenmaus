@@ -653,7 +653,7 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] Erklärung: „1 Punkt“ statt „1 Punkte“ (Pluralunterscheidung)
 - [ ] Erklärung: Geteilt auf dem Gerät prüfen
 - [ ] Erklärung: auf Web und Apple übertragen, Texte in die gemeinsamen Testfälle
-- [ ] Test-Profil „Test“ auf dem Samsung löschen
+- [x] Test-Profil „Test“ auf dem Samsung löschen (Schritt 26)
 - [ ] Namen prüfen (App Store, Google Play, Markenregister, Domain)
 - [x] Technik festlegen
 - [x] Mindestversionen festlegen
@@ -690,3 +690,13 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 
 > [!note] Offen
 > Eine App-ID ändert sich nicht bei bestehenden Installationen: Eine auf dem Samsung installierte Version mit `de.rechenmaus` bleibt daneben bestehen und muss deinstalliert werden.
+
+## Schritt 26 – Testprofil auf dem Samsung gelöscht (2026-12-25)
+
+- Das Profil „Test“ (Ersti, Kinder-ID `test`) war das Testprofil aus Schritt 24. Es lag auf dem Samsung unter `Android/data/de.rechenmaus/files/Kinder/test/Profil.md`. Einheiten gab es dazu keine.
+- Gelöscht wurde nur der Ordner `Kinder/test` über `adb shell rm -r`. Die App selbst kennt kein Löschen von Profilen; das ist offen (siehe unten).
+- Geprüft: Nach dem Neustart zeigt die App auf dem Samsung wieder die Anmeldung „Hallo! Wie heißt du?“ ohne Profil.
+- Das Samsung war zwischendurch nicht in `adb devices` zu sehen. Erst nach dem erneuten Anschließen durch den Nutzer wurde es erkannt.
+
+> [!question] Profil löschen in der App
+> Es gibt noch keine Funktion, mit der ein Kind in der App gelöscht werden kann. Bisher geht das nur über die Dateien. Soll das in die App (z. B. unter den Einstellungen mit Bestätigung)? Das wäre als User Story festzuhalten.
