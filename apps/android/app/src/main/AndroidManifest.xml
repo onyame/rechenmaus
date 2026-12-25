@@ -9,7 +9,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Rechenmaus.Start">
         <activity
-            android:name=".MainActivity"
+            android:name="de.rechenmaus.MainActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|density|uiMode"
             android:exported="true">
             <intent-filter>

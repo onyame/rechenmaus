@@ -1,5 +1,6 @@
 package de.rechenmaus
 
+import net.andreas_schreiber.rechenmaus.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size

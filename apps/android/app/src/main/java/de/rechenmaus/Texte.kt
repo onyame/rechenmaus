@@ -1,5 +1,6 @@
 package de.rechenmaus
 
+import net.andreas_schreiber.rechenmaus.R
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import de.rechenmaus.kern.Antwortart

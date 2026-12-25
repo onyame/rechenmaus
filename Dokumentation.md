@@ -680,3 +680,13 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - [ ] Markdown-Format aus [[Datenspeicherung]] prüfen und in allen Apps umsetzen (US-006)
 - [ ] Lerninhalte der 1. Klasse in `shared/inhalte/` beschreiben
 - [ ] Maskottchen und Farben in `shared/design/` entwerfen
+
+## Schritt 25 – Android: Namespace und App-ID (2026-12-25)
+
+- Android-Namespace auf `net.andreas_schreiber.rechenmaus` gesetzt, App-ID (`applicationId`) auf `net.andreas_schreiber.rechenmaus` (Domain andreas-schreiber.net umgekehrt, Bindestrich zu Unterstrich) (`apps/android/app/build.gradle.kts`).
+- Die Kotlin-Quellen bleiben im Ordner `de/rechenmaus`. Der Namespace legt nur fest, wo die `R`-Klasse liegt; dafür kommt in neun Dateien `import net.andreas_schreiber.rechenmaus.R` hinzu.
+- In `AndroidManifest.xml` steht die Startaktivität jetzt voll qualifiziert als `de.rechenmaus.MainActivity`, weil `.MainActivity` sich über den Namespace auflösen würde.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (21 Tests grün). Die APK trägt die App-ID `net.andreas_schreiber.rechenmaus`.
+
+> [!note] Offen
+> Eine App-ID ändert sich nicht bei bestehenden Installationen: Eine auf dem Samsung installierte Version mit `de.rechenmaus` bleibt daneben bestehen und muss deinstalliert werden.

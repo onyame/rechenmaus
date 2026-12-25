@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "de.rechenmaus"
+    namespace = "net.andreas_schreiber.rechenmaus"
     compileSdk {
         version = release(37) {
             minorApiLevel = 2
@@ -12,7 +12,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "de.rechenmaus"
+        applicationId = "net.andreas_schreiber.rechenmaus"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
