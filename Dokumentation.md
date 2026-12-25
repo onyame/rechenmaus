@@ -581,6 +581,34 @@ Geprüft:
 > [!note] Keine User Story für Kita
 > Die Anforderung ist noch nicht in `docs/User-Stories.md` festgehalten.
 
+## Schritt 24 – Erklärung bei falscher Antwort (2026-12-25)
+
+- Beim Üben erscheint nach jeder falschen Antwort eine kurze Erklärung statt „Versuch es noch mal!“ (nur Android):
+  - Oben steht „Du hast X geschrieben. Richtig ist Y.“ in Rot.
+  - Darunter der Satz zur Rechnung, z. B. „Lege 6 Punkte und 13 Punkte zusammen. Das sind 19 Punkte.“
+  - Dann das Mengenbild: Mengen in Rahmen, dazwischen „+“, „−“, „=“. Zehner als Stangen, Einer als Punkte, Gruppen bei Mal und Geteilt.
+  - Bei Minus sind die weggenommenen Punkte hohl und rot.
+  - Der Knopf „Nochmal rechnen“ setzt die Aufgabe zurück.
+- Kern: `kern/Erklaerung.kt` mit `Mengenbild` (Zusammenlegen, Wegnehmen, Gruppen) und `Aufgabe.mengenbild()`. Anzeige in `Mengendarstellung.kt`, Texte in `strings.xml`.
+- Ein Mengenbild ist nur Darstellung; die Logik dahinter ist im Kern und durch vier Unit-Tests abgedeckt (21 Tests insgesamt, alle grün).
+- Auf dem Samsung geprüft: Plus (6 + 13), Mal (3 · 5 als drei Gruppen zu fünf), Minus mit 16 − 0 und mit 12 − 11 (hohle Punkte), „Nochmal rechnen“.
+- Eine Null wird als „0“ gezeigt statt als leerer Rahmen.
+- Geteilt ist im Code wie Mal umgesetzt, aber auf dem Gerät nicht geprüft.
+
+> [!warning] Nur Android
+> Web und Apple haben die Erklärung noch nicht. Die Texte liegen in Android-`strings.xml`, nicht im Kern. Für Web und Apple müssten sie in die gemeinsamen Testfälle wandern.
+
+> [!bug] Grammatik „1 Punkte“
+> Bei einem Punkt steht „1 Punkte“ statt „1 Punkt“. Das braucht eine Pluralunterscheidung in den Erklärungstexten.
+
+> [!note] Test-Profil auf dem Samsung
+> Zum Prüfen habe ich auf dem Samsung das Profil „Test“ (Ersti) angelegt. Es muss noch gelöscht werden.
+
+> [!note] Gerät verbindet sich unzuverlässig
+> Das Samsung war während der Arbeit mehrfach nicht in `adb devices`, obwohl es am Mac angezeigt wurde. Nach dem Entsperren und Freigeben des USB-Debuggings hat es wieder funktioniert.
+
+Noch nicht committet.
+
 ## Offene Fragen
 
 > [!question] Kita
@@ -621,6 +649,11 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 
 - [ ] Kita: Stufe 0 in `shared/inhalte/testfaelle/profil.json` festlegen und Web und Apple nachziehen
 - [ ] Kita als User Story in `docs/User-Stories.md` aufnehmen
+- [ ] Erklärung bei falscher Antwort als User Story aufnehmen (Vorschlag US-017, Akzeptanzkriterien aus US-002 ergänzen)
+- [ ] Erklärung: „1 Punkt“ statt „1 Punkte“ (Pluralunterscheidung)
+- [ ] Erklärung: Geteilt auf dem Gerät prüfen
+- [ ] Erklärung: auf Web und Apple übertragen, Texte in die gemeinsamen Testfälle
+- [ ] Test-Profil „Test“ auf dem Samsung löschen
 - [ ] Namen prüfen (App Store, Google Play, Markenregister, Domain)
 - [x] Technik festlegen
 - [x] Mindestversionen festlegen

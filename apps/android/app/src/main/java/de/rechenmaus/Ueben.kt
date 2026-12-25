@@ -1,8 +1,12 @@
 package de.rechenmaus
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material3.Text
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
@@ -40,6 +44,7 @@ import de.rechenmaus.kern.Antwortart
 import de.rechenmaus.kern.Aufgabe
 import de.rechenmaus.kern.Rechenart
 import de.rechenmaus.kern.Zustand
+import de.rechenmaus.kern.mengenbild
 import kotlinx.coroutines.delay
 
 private const val PAUSE_NACH_RICHTIG_MS = 1200L
@@ -50,6 +55,40 @@ private const val SUPER = 1
 private const val NOCH_MAL = 2
 
 internal val RundenSpeicher = Saver<Pair<Aufgabe, List<Int>>, String>(save = { Zustand.runde(it) }, restore = { Zustand.runde(it) })
+
+/** Erklärung nach einer falschen Antwort: Satz, Punkte und der Knopf zum Weiterrechnen. */
+@Composable
+private fun Erklaerungsansicht(aufgabe: Aufgabe, falsch: Int, nochMal: () -> Unit) {
+    val satz = when (aufgabe.rechenart) {
+        Rechenart.PLUS -> stringResource(R.string.erklaerung_plus, aufgabe.a, aufgabe.b, aufgabe.ergebnis)
+        Rechenart.MINUS -> stringResource(R.string.erklaerung_minus, aufgabe.a, aufgabe.b, aufgabe.ergebnis)
+        Rechenart.MAL -> stringResource(R.string.erklaerung_mal, aufgabe.a, aufgabe.b, aufgabe.ergebnis)
+        Rechenart.GETEILT -> stringResource(R.string.erklaerung_geteilt, aufgabe.a, aufgabe.b, aufgabe.ergebnis)
+    }
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            stringResource(R.string.falsch_geschrieben, falsch, aufgabe.ergebnis),
+            fontSize = 20.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = Farben.Falsch,
+            textAlign = TextAlign.Center,
+        )
+        Text(
+            satz,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            color = Farben.Text,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        Mengendarstellung(aufgabe.mengenbild())
+        Hauptknopf(stringResource(R.string.nochmal_rechnen), onClick = nochMal)
+    }
+}
 
 @Composable
 fun Ueben(
@@ -65,6 +104,8 @@ fun Ueben(
     }
     val (aufgabe, antworten) = runde
     var rueckmeldung by rememberSaveable { mutableIntStateOf(KEINE) }
+    // die falsche Antwort des Kindes, damit die Erklärung sie nennen kann; -1 = keine
+    var falsch by rememberSaveable { mutableIntStateOf(-1) }
     var geloest by rememberSaveable { mutableStateOf(false) }
     var kaese by rememberSaveable { mutableIntStateOf(0) }
     var eingabe by rememberSaveable { mutableStateOf("") }
@@ -89,6 +130,7 @@ fun Ueben(
             geloest = true
         } else {
             rueckmeldung = NOCH_MAL
+            falsch = antwort
             eingabe = ""
         }
     }
@@ -120,7 +162,12 @@ fun Ueben(
         },
         aufgabe = { Aufgabentext(aufgabe) },
         antworten = { kompakt ->
-            if (antwortart == Antwortart.EINGABE) {
+            if (rueckmeldung == NOCH_MAL) {
+                Erklaerungsansicht(aufgabe, falsch) {
+                    rueckmeldung = KEINE
+                    eingabe = ""
+                }
+            } else if (antwortart == Antwortart.EINGABE) {
                 Zahlenfeld(eingabe, { eingabe = it }, { antworten(eingabe.toInt()) }, zahlenraum, kompakt)
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
@@ -136,14 +183,10 @@ fun Ueben(
                 label = "Rückmeldung",
             ) { art ->
                 Text(
-                    when (art) {
-                        SUPER -> stringResource(R.string.super_kaese)
-                        NOCH_MAL -> stringResource(R.string.noch_mal)
-                        else -> ""
-                    },
+                    if (art == SUPER) stringResource(R.string.super_kaese) else "",
                     fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold,
-                    color = if (art == SUPER) Farben.Richtig else Farben.Falsch,
+                    color = Farben.Richtig,
                     modifier = Modifier.heightIn(min = 36.dp).semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
