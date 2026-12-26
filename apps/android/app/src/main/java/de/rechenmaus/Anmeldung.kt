@@ -47,10 +47,11 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
         GrossesLogo()
         Text(stringResource(R.string.hallo), fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
         Karte {
-            Frage(stringResource(R.string.frage_name))
+            // Die Frage ist das Label des Feldes: TalkBack liest den Namen als Feldbeschriftung vor
             OutlinedTextField(
                 value = name,
                 onValueChange = { if (it.length <= MAX_NAMENSLAENGE) name = it },
+                label = { Text(ohneSchmuck(stringResource(R.string.frage_name)), fontSize = 18.sp, fontWeight = FontWeight.Bold) },
                 singleLine = true,
                 textStyle = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.Bold, textAlign = TextAlign.Center, color = Farben.Schullila),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),

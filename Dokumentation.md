@@ -700,3 +700,10 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 
 > [!question] Profil löschen in der App
 > Es gibt noch keine Funktion, mit der ein Kind in der App gelöscht werden kann. Bisher geht das nur über die Dateien. Soll das in die App (z. B. unter den Einstellungen mit Bestätigung)? Das wäre als User Story festzuhalten.
+
+## Schritt 27 – UX-Prüfung Android: Namensfeld mit Label (2026-12-26)
+
+- Die UX-Prüfung gegen Material 3 und die Projektregeln ergab neun Punkte. Umgesetzt wurde Punkt 1: Das Namensfeld auf der Anmeldung hatte kein Label, TalkBack las nur „Textfeld“ vor.
+- Die Frage „Wie heißt du?“ ist jetzt das Label des Feldes (`Anmeldung.kt`). Der Text kommt aus `strings.xml` und wird über `ohneSchmuck` vom Schmuck-Emoji befreit.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch. Nicht geprüft: TalkBack auf einem Gerät und das Aussehen auf dem Samsung.
+- Offen aus der Prüfung: Emojis als Bedienelemente auf der Auswahlseite (Punkt 2), die fremde Farbe `DunkelGruen` (Punkt 3), die fehlende Dark-Theme-Entscheidung (Punkt 4) und die Aufräumarbeiten (Punkte 5 bis 8).
