@@ -737,3 +737,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Das Dialpad-Emoji hinter „Meine Tests“ ist durch das Symbol `symbol_dialpad` ersetzt, mit der Beschreibung „Eintippen“ für TalkBack. Es steht nicht mehr als Text im Code.
 - Bewusst unverändert: Die Markdown-Texte in `kern/Test.kt` und `kern/Profil.kt` (z. B. „# 🐭 Name“) kommen aus dem Kern, wie es die Projektregel für gespeicherte Dateien verlangt.
 - Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`). Nicht geprüft: das Aussehen auf dem Gerät.
+
+## Schritt 32 – Ungenutzter Text entfernt (2026-12-26)
+
+- Punkt 7 der UX-Prüfung: Der Text `noch_mal` („Versuch es noch mal!“) war seit Schritt 24 nicht mehr in Gebrauch und ist aus `strings.xml` entfernt. Eine Suche im Android-Code findet keine Verweise mehr.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`).
