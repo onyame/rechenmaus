@@ -17,8 +17,10 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.ui.semantics.heading
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,7 +79,12 @@ fun Auswertung(test: Testergebnis, fertig: () -> Unit, modifier: Modifier = Modi
 @Composable
 private fun ColumnScope.Zusammenfassung(test: Testergebnis) {
     val z = test.zusammenfassung
-    Text(stringResource(if (z.offen > 0) R.string.zeit_um else R.string.geschafft), fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+    Text(
+        stringResource(if (z.offen > 0) R.string.zeit_um else R.string.geschafft),
+        style = MaterialTheme.typography.headlineSmall,
+        color = Farben.Schullila,
+        modifier = Modifier.semantics { heading() },
+    )
     Text(stringResource(R.string.richtig_von, z.richtig, z.aufgaben), fontSize = 40.sp, fontWeight = FontWeight.Black, color = Farben.Schullila, textAlign = TextAlign.Center)
     val kaeseText = pluralStringResource(R.plurals.anzahl_kaese, z.richtig, z.richtig)
     Text(

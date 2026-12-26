@@ -11,12 +11,15 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -33,7 +36,12 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
 
     Column(modifier = modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(Modifier.fillMaxWidth()) { Zurueckknopf(stringResource(R.string.zurueck_zur_auswahl), zurueck) }
-        Text(stringResource(R.string.meine_tests), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+        Text(
+            stringResource(R.string.meine_tests),
+            style = MaterialTheme.typography.headlineMedium,
+            color = Farben.Schullila,
+            modifier = Modifier.semantics { heading() },
+        )
         if (tests.isEmpty()) {
             Text(stringResource(R.string.noch_keine_tests), fontSize = 22.sp, color = Farben.Schullila, modifier = Modifier.padding(top = 24.dp))
             return@Column

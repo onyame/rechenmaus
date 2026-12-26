@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -75,6 +76,18 @@ object Farben {
 private val EckenKnopf = RoundedCornerShape(20.dp)
 private val EckenKarte = RoundedCornerShape(28.dp)
 
+/**
+ * Schriftrollen der App. Größen stehen nur hier; Bausteine nutzen `MaterialTheme.typography`.
+ * Die Farbe setzt jeder Aufruf selbst, damit Überschriften auf Lila und auf Weiß passen.
+ */
+private val Schriften = Typography(
+    headlineLarge = TextStyle(fontSize = 36.sp, fontWeight = FontWeight.ExtraBold),   // „Hallo!“
+    headlineMedium = TextStyle(fontSize = 32.sp, fontWeight = FontWeight.ExtraBold),  // „Meine Tests“
+    headlineSmall = TextStyle(fontSize = 28.sp, fontWeight = FontWeight.ExtraBold),   // Kopfzeile, Ergebnis
+    titleLarge = TextStyle(fontSize = 22.sp, fontWeight = FontWeight.Bold),           // Fragen über Knopfreihen
+    titleMedium = TextStyle(fontSize = 18.sp, fontWeight = FontWeight.Bold),          // Erklärungssatz
+)
+
 @Composable
 fun RechenmausTheme(content: @Composable () -> Unit) {
     MaterialTheme(
@@ -89,6 +102,7 @@ fun RechenmausTheme(content: @Composable () -> Unit) {
             onSurface = Farben.Text,
             error = Farben.Falsch,
         ),
+        typography = Schriften,
         content = content,
     )
 }
@@ -325,8 +339,7 @@ fun Karte(modifier: Modifier = Modifier, inhalt: @Composable ColumnScope.() -> U
 fun Frage(text: String) {
     Text(
         text,
-        fontSize = 22.sp,
-        fontWeight = FontWeight.Bold,
+        style = MaterialTheme.typography.titleLarge,
         color = Farben.Schullila,
         textAlign = TextAlign.Center,
         modifier = Modifier.clearAndSetSemantics {
@@ -349,7 +362,7 @@ fun Kopf(text: String) {
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Image(painterResource(R.drawable.kgs_logo_weiss), contentDescription = stringResource(R.string.logo_beschreibung), modifier = Modifier.size(64.dp))
-            Text(text, color = Color.White, fontSize = 28.sp, fontWeight = FontWeight.ExtraBold)
+            Text(text, color = Color.White, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
         }
     }
 }

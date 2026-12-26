@@ -715,3 +715,11 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`).
 - Nicht geprüft: das Aussehen auf dem Gerät.
 - Offen: Die Emojis in der Textliste „Meine Tests“ (🔢 hinter dem Eintrag) und in der Pille „🧀 n“ sind Anzeige, keine Bedienelemente. Sie bleiben vorerst.
+
+## Schritt 29 – Typografie-Rollen im Theme (2026-12-26)
+
+- Punkt 5 der UX-Prüfung: Die Schriftgrößen standen direkt in den Bausteinen. Jetzt legt `RechenmausTheme` in `Design.kt` die Rollen `headlineLarge` (36 sp), `headlineMedium` (32 sp), `headlineSmall` (28 sp), `titleLarge` (22 sp) und `titleMedium` (18 sp) fest.
+- Umgestellt: „Hallo!“ (Anmeldung), „Meine Tests“, die Kopfzeile, die Frage über den Knopfreihen und die Ergebnis-Überschrift („Geschafft!“ bzw. „Zeit um“).
+- Die Überschriften sind jetzt als `heading()` markiert, damit TalkBack sie als Überschrift erkennt.
+- Die Schriftgröße der Knöpfe, Zahlen und Erklärungstexte bleibt wie bisher direkt gesetzt. Das ist Absicht, sie sind keine Textrollen.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`). Nicht geprüft: das Aussehen auf dem Gerät.

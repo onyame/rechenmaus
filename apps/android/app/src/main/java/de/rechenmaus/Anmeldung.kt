@@ -10,8 +10,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -45,7 +48,12 @@ fun Anmeldung(fertig: (Profil) -> Unit, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         GrossesLogo()
-        Text(stringResource(R.string.hallo), fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = Farben.Schullila)
+        Text(
+            stringResource(R.string.hallo),
+            style = MaterialTheme.typography.headlineLarge,
+            color = Farben.Schullila,
+            modifier = Modifier.semantics { heading() },
+        )
         Karte {
             // Die Frage ist das Label des Feldes: TalkBack liest den Namen als Feldbeschriftung vor
             OutlinedTextField(
