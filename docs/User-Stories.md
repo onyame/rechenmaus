@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – User Stories
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 tags:
   - projekt/rechenmaus
   - user-stories
@@ -60,6 +60,7 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 | [[#US-014 – Test mit Aufgabenzahl und Zeit\|US-014]] | Test mit Aufgabenzahl und Zeit | Kind | Muss | In Arbeit |
 | [[#US-015 – Testergebnisse speichern und auswerten\|US-015]] | Testergebnisse speichern und auswerten | Kind, Eltern | Muss | In Arbeit |
 | [[#US-016 – Ergebnis eintippen\|US-016]] | Ergebnis eintippen | Kind | Muss | In Arbeit |
+| [[#US-017 – Knobelei: verliebte Zahlen\|US-017]] | Knobelei: verliebte Zahlen | Kind | Kann | Entwurf |
 
 ## Stories
 
@@ -307,6 +308,20 @@ Anforderungen an [[README|Rechenmaus]] aus Sicht der Nutzerinnen und Nutzer. Ums
 - [x] Gespeicherte Tests enthalten die Antwortart (`antwortart`).
 - [x] Die Auswahlseite merkt sich die zuletzt gewählten Einstellungen.
 - [ ] Apple Watch: Eintippen (passt nur eingeschränkt auf das kleine Display).
+
+### US-017 – Knobelei: verliebte Zahlen
+
+| Rolle | Priorität | Status | Plattformen |
+|---|---|---|---|
+| Kind | Kann | Entwurf | Web, Android, iOS, watchOS |
+
+**Als** Kind **möchte ich** auf einer Karte erklärt bekommen, was verliebte Zahlen sind, und ein Beispielpaar sehen (220 und 284), **damit** ich selbst nach weiteren Paaren suchen kann.
+
+**Akzeptanzkriterien**
+- [ ] Eine Karte erklärt verliebte Zahlen mit dem Beispiel 220 und 284.
+- [ ] Die Erklärung zeigt die echten Teiler beider Zahlen und ihre Summen.
+- [ ] Die Karte liegt auf einem Bildschirm, der noch festzulegen ist (noch offen).
+- [ ] Texte stehen in den Ressourcen der jeweiligen Plattform bzw. in den gemeinsamen Testfällen.
 
 ## Ideen und offene Punkte
 
