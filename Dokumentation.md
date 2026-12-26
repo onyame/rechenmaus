@@ -766,3 +766,8 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Nicht geprüft: Ergebnis und Testlauf im Dunkelmodus, TalkBack, Kontrast der Platzhalter-Schrift im Namensfeld.
 - Hinweis: Die Hintergrundfarben stehen in `MainActivity.kt` als Hex-Werte, weil `onCreate` vor dem Theme läuft. Sie müssen mit `farben.json` übereinstimmen.
 - Offen: Web (`apps/web/src/index.css`) und Apple (`Design.swift`) haben noch keinen dunklen Modus.
+
+## Schritt 35 – Android Style Guidelines in CLAUDE.md (2026-12-26)
+
+- In `CLAUDE.md` unter „Design“ steht: Für Android immer die Android Style Guidelines (Material Design 3, Android-Bedienmuster) einhalten. Abweichungen nur mit Begründung in `docs/Design.md` oder `Dokumentation.md`.
+- Zusätzlich ist `Leiste` in der Liste der wiederverwendeten Bausteine genannt.

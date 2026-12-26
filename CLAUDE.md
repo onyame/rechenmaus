@@ -36,7 +36,8 @@ Android und Apple werden nativ entwickelt, ohne gemeinsame Codebasis. Details in
 ## Design
 
 - Farben nur aus `shared/design/farben.json` (Schul-Lila `#332565`, Käse-Gelb, Signalfarben). Je Plattform: `index.css` (CSS-Variablen), `Design.kt` (`Farben`), `Design.swift` (`Farben`).
-- Bausteine wiederverwenden: Wahlknopf, Antwortknopf, Hauptknopf, Nebenknopf, Pille, Karte, Kopf; Android zusätzlich `Aufgabenseite` (hochkant/quer) und `SymbolText`.
+- Bausteine wiederverwenden: Wahlknopf, Antwortknopf, Hauptknopf, Nebenknopf, Pille, Karte, Kopf; Android zusätzlich `Aufgabenseite` (hochkant/quer), `SymbolText` und `Leiste`.
+- Android: Immer die Android Style Guidelines (Material Design 3 und Android-Bedienmuster) einhalten, also Material-Komponenten und Systemverhalten nutzen, wo sie passen. Abweichungen nur mit Begründung in `docs/Design.md` oder `Dokumentation.md`.
 - Android-Bedienelemente mit Material Symbols (`res/drawable/symbol_*.xml`), keine Emojis. Emojis nur als Schmuck.
 - Compose: Breitengrenzen als `widthIn(max = …).fillMaxWidth()`, nicht umgekehrt.
 - Android-Barrierefreiheit: `Wahlknopf` immer mit `beschreibung`; Mehrfachauswahl mit `mehrfach = true` (Ankreuzfeld). Zahlen in Knöpfen fester Größe mit `PassenderText`.
