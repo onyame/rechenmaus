@@ -152,7 +152,7 @@ fun Ueben(
             Zurueckknopf(stringResource(R.string.zurueck_zur_auswahl), zurueck)
             val kaeseText = pluralStringResource(R.plurals.anzahl_kaese, kaese, kaese)
             Pille(
-                "🧀 $kaese",
+                stringResource(R.string.kaese_pille, kaese),
                 modifier = Modifier
                     .graphicsLayer {
                         scaleX = kaeseGroesse.value

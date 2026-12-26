@@ -730,3 +730,10 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Ergänzt: `richtigDunkel` (`#0F4D29`) in `shared/design/farben.json`, dazu `Farben.RichtigDunkel` in `Design.kt`. `Zahlenfeld.kt` nutzt jetzt diesen Wert.
 - Offen: Web (`apps/web/src/index.css`, Zeile 358) und Apple (`apps/apple/Rechenmaus/Zahlenfeld.swift`, Zeile 41) haben denselben Wert weiterhin fest eingetragen. Sie sollen auf den neuen Schlüssel umgestellt werden, wenn diese Plattformen angefasst werden.
 - Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`). Nicht geprüft: das Aussehen auf dem Gerät.
+
+## Schritt 31 – Emoji-Texte aus dem Code in strings.xml (2026-12-26)
+
+- Punkt 6 der UX-Prüfung: Texte mit Emojis standen im Code. Jetzt in `strings.xml`: `kaese_pille` („🧀 %1$d“ für den Käse-Zähler in der Übung), `kaese_schmuck` („🧀“) und `maus_schmuck` („🐭“) für die Auswertung.
+- Das Dialpad-Emoji hinter „Meine Tests“ ist durch das Symbol `symbol_dialpad` ersetzt, mit der Beschreibung „Eintippen“ für TalkBack. Es steht nicht mehr als Text im Code.
+- Bewusst unverändert: Die Markdown-Texte in `kern/Test.kt` und `kern/Profil.kt` (z. B. „# 🐭 Name“) kommen aus dem Kern, wie es die Projektregel für gespeicherte Dateien verlangt.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`). Nicht geprüft: das Aussehen auf dem Gerät.

@@ -11,8 +11,11 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.ui.res.painterResource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -58,7 +61,17 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(datumText(t.beginn), fontSize = 16.sp, color = Farben.Text)
-                            Text(stringResource(R.string.aufgaben_bis, rechenartenAnzeige(t.rechenarten), t.zahlenraum) + if (t.antwortart == Antwortart.EINGABE) " 🔢" else "", fontSize = 14.sp, color = Farben.Lavendel)
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Text(stringResource(R.string.aufgaben_bis, rechenartenAnzeige(t.rechenarten), t.zahlenraum), fontSize = 14.sp, color = Farben.Lavendel)
+                                if (t.antwortart == Antwortart.EINGABE) {
+                                    Icon(
+                                        painterResource(R.drawable.symbol_dialpad),
+                                        contentDescription = stringResource(R.string.antwort_eintippen),
+                                        tint = Farben.Lavendel,
+                                        modifier = Modifier.padding(start = 4.dp).size(16.dp),
+                                    )
+                                }
+                            }
                         }
                         Text(stringResource(R.string.richtig_kurz, t.richtig, t.aufgaben), fontSize = 22.sp, fontWeight = FontWeight.Black, color = Farben.Schullila)
                         SymbolText(R.drawable.symbol_timer, minutenText(t.dauerSekunden), Farben.Text, 18.dp)

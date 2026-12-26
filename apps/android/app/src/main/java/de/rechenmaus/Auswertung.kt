@@ -88,7 +88,7 @@ private fun ColumnScope.Zusammenfassung(test: Testergebnis) {
     Text(stringResource(R.string.richtig_von, z.richtig, z.aufgaben), fontSize = 40.sp, fontWeight = FontWeight.Black, color = Farben.Schullila, textAlign = TextAlign.Center)
     val kaeseText = pluralStringResource(R.plurals.anzahl_kaese, z.richtig, z.richtig)
     Text(
-        "🧀".repeat(z.richtig).ifEmpty { "🐭" },
+        stringResource(R.string.kaese_schmuck).repeat(z.richtig).ifEmpty { stringResource(R.string.maus_schmuck) },
         fontSize = 26.sp,
         textAlign = TextAlign.Center,
         modifier = Modifier.clearAndSetSemantics { contentDescription = kaeseText },
