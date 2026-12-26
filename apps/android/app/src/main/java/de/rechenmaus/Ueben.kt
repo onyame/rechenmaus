@@ -3,6 +3,7 @@ package de.rechenmaus
 import net.andreas_schreiber.rechenmaus.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -146,22 +147,28 @@ fun Ueben(
         }
     }
 
-    Aufgabenseite(
-        modifier = modifier,
-        kopfzeile = {
-            Zurueckknopf(stringResource(R.string.zurueck_zur_auswahl), zurueck)
-            val kaeseText = pluralStringResource(R.plurals.anzahl_kaese, kaese, kaese)
-            Pille(
-                stringResource(R.string.kaese_pille, kaese),
-                modifier = Modifier
-                    .graphicsLayer {
-                        scaleX = kaeseGroesse.value
-                        scaleY = kaeseGroesse.value
-                    }
-                    .clearAndSetSemantics { contentDescription = kaeseText },
-            )
-        },
-        aufgabe = { Aufgabentext(aufgabe) },
+    Column(modifier) {
+        Leiste(
+            titel = stringResource(R.string.modus_ueben),
+            zurueck = zurueck,
+            zurueckBeschreibung = stringResource(R.string.zurueck_zur_auswahl),
+            aktionen = {
+                val kaeseText = pluralStringResource(R.plurals.anzahl_kaese, kaese, kaese)
+                Pille(
+                    stringResource(R.string.kaese_pille, kaese),
+                    modifier = Modifier
+                        .graphicsLayer {
+                            scaleX = kaeseGroesse.value
+                            scaleY = kaeseGroesse.value
+                        }
+                        .clearAndSetSemantics { contentDescription = kaeseText },
+                )
+            },
+        )
+        Aufgabenseite(
+            modifier = Modifier.weight(1f),
+            kopfzeile = {},
+            aufgabe = { Aufgabentext(aufgabe) },
         antworten = { kompakt ->
             if (rueckmeldung == NOCH_MAL) {
                 Erklaerungsansicht(aufgabe, falsch) {
@@ -193,4 +200,5 @@ fun Ueben(
             }
         },
     )
+    }
 }

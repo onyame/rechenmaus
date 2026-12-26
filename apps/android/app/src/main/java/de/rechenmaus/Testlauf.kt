@@ -2,6 +2,8 @@ package de.rechenmaus
 
 import net.andreas_schreiber.rechenmaus.R
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.ui.Alignment
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Row
@@ -137,29 +139,37 @@ fun Testlauf(
         if (eintraege.size == anzahl) beenden()
     }
 
-    Aufgabenseite(
-        modifier = modifier,
-        kopfzeile = {
-            Zurueckknopf(stringResource(R.string.test_abbrechen)) { abbrechenFragen = true }
-            val nummer = stringResource(R.string.aufgabe_von, nr + 1, anzahl)
-            Pille("${nr + 1} / $anzahl", modifier = Modifier.clearAndSetSemantics { contentDescription = nummer })
-            val restzeit = stringResource(R.string.restzeit, minutenText(restSekunden))
-            val ansage = zeitansage(restSekunden)
-            Box {
-                Pille(
-                    minutenText(restSekunden),
-                    if (restSekunden <= 10) Farben.Falsch else Farben.Schullila,
-                    symbol = R.drawable.symbol_timer,
-                    modifier = Modifier.clearAndSetSemantics { contentDescription = restzeit },
-                )
-                // TalkBack sagt die Restzeit nur bei 1 Minute, 30 und 10 Sekunden an, nicht jede Sekunde
-                Box(Modifier.size(1.dp).semantics {
-                    liveRegion = LiveRegionMode.Polite
-                    contentDescription = ansage
-                })
-            }
-        },
-        aufgabe = { Aufgabentext(aufgabe) },
+    Column(modifier) {
+        Leiste(
+            titel = stringResource(R.string.modus_test),
+            zurueck = { abbrechenFragen = true },
+            zurueckBeschreibung = stringResource(R.string.test_abbrechen),
+            aktionen = {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                val nummer = stringResource(R.string.aufgabe_von, nr + 1, anzahl)
+                Pille("${nr + 1} / $anzahl", modifier = Modifier.clearAndSetSemantics { contentDescription = nummer })
+                val restzeit = stringResource(R.string.restzeit, minutenText(restSekunden))
+                val ansage = zeitansage(restSekunden)
+                Box {
+                    Pille(
+                        minutenText(restSekunden),
+                        if (restSekunden <= 10) Farben.Falsch else Farben.Schullila,
+                        symbol = R.drawable.symbol_timer,
+                        modifier = Modifier.clearAndSetSemantics { contentDescription = restzeit },
+                    )
+                    // TalkBack sagt die Restzeit nur bei 1 Minute, 30 und 10 Sekunden an, nicht jede Sekunde
+                    Box(Modifier.size(1.dp).semantics {
+                        liveRegion = LiveRegionMode.Polite
+                        contentDescription = ansage
+                    })
+                }
+                }
+            },
+        )
+        Aufgabenseite(
+            modifier = Modifier.weight(1f),
+            kopfzeile = {},
+            aufgabe = { Aufgabentext(aufgabe) },
         antworten = { kompakt ->
             if (antwortart == Antwortart.EINGABE) {
                 Zahlenfeld(eingabe, { eingabe = it }, { waehle(eingabe.toInt()) }, zahlenraum, kompakt)
@@ -170,4 +180,5 @@ fun Testlauf(
             }
         },
     )
+    }
 }

@@ -48,7 +48,9 @@ private fun anzeige(b: Bewertung): Triple<Int, Color, Int> = when (b) {
 
 @Composable
 fun Auswertung(test: Testergebnis, fertig: () -> Unit, modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier) {
+    Column(modifier) {
+        Leiste(titel = stringResource(R.string.ergebnis_titel), zurueck = fertig, zurueckBeschreibung = stringResource(R.string.zurueck_zur_auswahl))
+    BoxWithConstraints(Modifier.weight(1f)) {
         // Querformat: links die Zusammenfassung, rechts die Aufgabenliste
         if (maxWidth > maxHeight && maxHeight < 600.dp) {
             Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -73,6 +75,7 @@ fun Auswertung(test: Testergebnis, fertig: () -> Unit, modifier: Modifier = Modi
                 Hauptknopf(stringResource(R.string.fertig), R.drawable.symbol_check, onClick = fertig)
             }
         }
+    }
     }
 }
 

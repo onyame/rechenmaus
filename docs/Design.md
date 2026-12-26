@@ -48,7 +48,8 @@ Festgelegt in `shared/design/farben.json`. Alle Plattformen nutzen genau diese W
 | Antwortknopf | Käse-Gelb mit großer lila Zahl, Sockel in dunklem Gelb |
 | Hauptknopf („Los geht's!“, „Fertig“) | lila Kapsel mit weißer Schrift |
 | Nebenknopf („Meine Tests“) | weiße Kapsel mit lila Rand |
-| Kopfleiste | lila Fläche mit **weißem Schullogo** und „Hallo Mia! 🐭“ |
+| Kopfleiste | lila Fläche mit **weißem Schullogo** und „Hallo Mia! 🐭“. Nur auf der Startseite (Auswahl). |
+| Leiste (Android) | Material-Top-App-Bar auf allen Unterseiten (Üben, Test, Meine Tests, Ergebnis): Titel links, Zurück-Pfeil am Anfang, Käse- und Zeit-Pillen rechts. Hintergrund Papier, Schrift Schullila. |
 | Pille | lila Kapsel für 🧀-Zähler, „3 / 10“ und Uhr (rot in den letzten 10 Sekunden) |
 | Karte | weiße Fläche mit runden Ecken (28) und leichtem Schatten |
 | Tabelle | lila Kopfzeile, Zeilen abwechselnd weiß und Lavendel hell |

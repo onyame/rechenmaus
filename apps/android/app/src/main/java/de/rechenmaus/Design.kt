@@ -27,6 +27,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.IconButton
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
@@ -236,20 +241,41 @@ fun Nebenknopf(text: String, onClick: () -> Unit) {
     }
 }
 
-/** Runder Zurück-Knopf. */
+/**
+ * Material-Top-App-Bar für Unterseiten: Titel, Zurück-Pfeil links, Aktionen rechts.
+ * Die Seite liegt schon im Innenabstand des Scaffold, deshalb keine eigenen Systemleisten-Abstände.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Zurueckknopf(beschreibung: String, onClick: () -> Unit) {
-    Surface(
-        onClick = onClick,
-        shape = CircleShape,
-        color = Farben.Karte,
-        border = BorderStroke(3.dp, Farben.Lavendel),
-        modifier = Modifier.size(56.dp).semantics { role = Role.Button },
-    ) {
-        Box(contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.symbol_arrow_back), contentDescription = beschreibung, tint = Farben.Schullila, modifier = Modifier.size(30.dp))
-        }
-    }
+fun Leiste(
+    titel: String,
+    zurueck: (() -> Unit)?,
+    zurueckBeschreibung: String = "",
+    aktionen: @Composable RowScope.() -> Unit = {},
+) {
+    TopAppBar(
+        title = {
+            Text(titel, style = MaterialTheme.typography.titleLarge, color = Farben.Schullila, modifier = Modifier.semantics { heading() })
+        },
+        navigationIcon = {
+            if (zurueck != null) {
+                IconButton(onClick = zurueck) {
+                    Icon(painterResource(R.drawable.symbol_arrow_back), contentDescription = zurueckBeschreibung, tint = Farben.Schullila, modifier = Modifier.size(30.dp))
+                }
+            }
+        },
+        actions = {
+            Row(Modifier.padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) { aktionen() }
+        },
+        colors = TopAppBarDefaults.topAppBarColors(
+            containerColor = Farben.Hintergrund,
+            scrolledContainerColor = Farben.Hintergrund,
+            titleContentColor = Farben.Schullila,
+            navigationIconContentColor = Farben.Schullila,
+            actionIconContentColor = Farben.Schullila,
+        ),
+        windowInsets = WindowInsets(0),
+    )
 }
 
 /** Lila Kapsel für Zähler und Uhr, optional mit Symbol davor. */

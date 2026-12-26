@@ -104,6 +104,7 @@
     <!-- Auswertung -->
     <string name="zeit_um">⏰ Die Zeit ist um!</string>
     <string name="geschafft">🎉 Geschafft!</string>
+    <string name="ergebnis_titel">Ergebnis</string>
     <string name="richtig_von">%1$d von %2$d richtig</string>
     <string name="anzahl_richtig">%1$d richtig</string>
     <string name="anzahl_falsch">%1$d falsch</string>

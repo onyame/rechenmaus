@@ -742,3 +742,13 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 
 - Punkt 7 der UX-Prüfung: Der Text `noch_mal` („Versuch es noch mal!“) war seit Schritt 24 nicht mehr in Gebrauch und ist aus `strings.xml` entfernt. Eine Suche im Android-Code findet keine Verweise mehr.
 - Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`).
+
+## Schritt 33 – Material-Leiste auf den Unterseiten (2026-12-26)
+
+- Punkt 8 der UX-Prüfung, auf Wunsch umgesetzt: `Leiste` in `Design.kt` ist eine Material-Top-App-Bar mit Titel, Zurück-Pfeil links und Aktionen rechts. Sie ersetzt den runden Zurück-Knopf (`Zurueckknopf`, entfernt).
+- Umgestellt: Üben (Titel „Üben“, Käse-Zähler rechts), Test (Titel „Test“, Aufgabenzähler und Zeit rechts, Zurück fragt nach), Meine Tests und das Ergebnis (Titel „Ergebnis“, neuer Text `ergebnis_titel`).
+- Bewusst ohne Leiste: Anmeldung und Auswahl. Die Auswahl hat die Kopfleiste mit dem Schullogo als Markenfläche, die Anmeldung ist die Startseite. `docs/Design.md` beschreibt beide Fälle.
+- Die Leiste hat keine eigenen Systemleisten-Abstände (`WindowInsets(0)`), weil die Seite schon im Innenabstand des Scaffold liegt.
+- Geprüft auf dem Samsung: Üben, Test (Zeitablauf nach einer Minute), Ergebnis und Meine Tests. Die Rückkehr zur Auswahl funktioniert in allen vier Fällen.
+- Nicht geprüft: Querformat mit der neuen Leiste (die Leiste nimmt dort Höhe weg) und TalkBack.
+- Offen: Auf dem Samsung liegt das Profil „Flake“ (Klasse 1), das ich nicht angelegt habe. Es ist noch da.

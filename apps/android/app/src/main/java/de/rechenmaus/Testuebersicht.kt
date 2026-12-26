@@ -37,14 +37,13 @@ import de.rechenmaus.kern.minutenText
 fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modifier: Modifier = Modifier) {
     val tests = remember(profil.id) { speicher.testsLaden(profil.id) }
 
-    Column(modifier = modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.fillMaxWidth()) { Zurueckknopf(stringResource(R.string.zurueck_zur_auswahl), zurueck) }
-        Text(
-            stringResource(R.string.meine_tests),
-            style = MaterialTheme.typography.headlineMedium,
-            color = Farben.Schullila,
-            modifier = Modifier.semantics { heading() },
-        )
+    Column(modifier) {
+        Leiste(titel = ohneSchmuck(stringResource(R.string.meine_tests)), zurueck = zurueck, zurueckBeschreibung = stringResource(R.string.zurueck_zur_auswahl))
+        Column(
+            Modifier.weight(1f).padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
         if (tests.isEmpty()) {
             Text(stringResource(R.string.noch_keine_tests), fontSize = 22.sp, color = Farben.Schullila, modifier = Modifier.padding(top = 24.dp))
             return@Column
@@ -79,5 +78,6 @@ fun Testuebersicht(profil: Profil, speicher: Speicher, zurueck: () -> Unit, modi
                 }
             }
         }
+    }
     }
 }
