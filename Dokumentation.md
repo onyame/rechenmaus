@@ -778,21 +778,12 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 > Der Keystore und `keystore.properties` gehören nur auf den eigenen Rechner. Beide sind in `.gitignore`. Ohne Schlüssel und Passwörter lässt sich eine Version später nicht mehr aktualisieren. Passwörter in einem Passwortmanager ablegen und den Keystore sichern.
 
 - `app/build.gradle.kts` signiert den Release-Build, wenn `apps/android/keystore.properties` existiert. Fehlt sie, bleibt der Release-Build unsigniert (Build bricht nicht ab).
-- Schlüssel anlegen (einmalig, lokal):
+- Schlüssel anlegen (einmalig, lokal): `werkzeuge/make_keystore.sh` fragt das Passwort verdeckt ab, legt `~/.android-keys/rechenmaus-release.jks` an und schreibt `apps/android/keystore.properties`. Ein vorhandener Schlüssel wird nie überschrieben.
 
 ```bash
-keytool -genkeypair -v -keystore ~/Schluessel/rechenmaus-release.jks -alias rechenmaus -keyalg RSA -keysize 2048 -validity 10000
-```
-
-- Datei `apps/android/keystore.properties` mit diesen Schlüsseln:
-
-```properties
-storeFile=/Users/onyame/Schluessel/rechenmaus-release.jks
-storePassword=<Store-Passwort>
-keyAlias=rechenmaus
-keyPassword=<Schlüssel-Passwort>
+werkzeuge/make_keystore.sh
 ```
 
 - Danach: `cd apps/android && ./gradlew assembleRelease`. Ergebnis: `app/build/outputs/apk/release/app-release.apk`.
 - Bis dahin wurde die Release-APK nur mit dem lokalen Debug-Schlüssel signiert, damit sie sich auf dem Samsung installieren ließ. Diese Version ist nicht für die Veröffentlichung geeignet.
-- Offen: Der Keystore ist noch nicht angelegt. Das macht der Eigentümer der App selbst.
+- Offen: Der Keystore ist noch nicht angelegt. Das macht der Eigentümer der App selbst, mit dem Skript.
