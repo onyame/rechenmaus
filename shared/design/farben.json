@@ -11,6 +11,7 @@
     "karte": { "wert": "#FFFFFF", "einsatz": "Karten und Eingabefelder" },
     "text": { "wert": "#2A2140", "einsatz": "Fließtext" },
     "richtig": { "wert": "#1A7A43", "einsatz": "Richtig ✅" },
+    "richtigDunkel": { "wert": "#0F4D29", "einsatz": "Sockel unter dem grünen Prüfknopf im Zahlenfeld" },
     "falsch": { "wert": "#C42F36", "einsatz": "Falsch ❌, Uhr in den letzten 10 Sekunden" },
     "offen": { "wert": "#A85607", "einsatz": "Offen ⏰" }
   },

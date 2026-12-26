@@ -723,3 +723,10 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Die Überschriften sind jetzt als `heading()` markiert, damit TalkBack sie als Überschrift erkennt.
 - Die Schriftgröße der Knöpfe, Zahlen und Erklärungstexte bleibt wie bisher direkt gesetzt. Das ist Absicht, sie sind keine Textrollen.
 - Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`). Nicht geprüft: das Aussehen auf dem Gerät.
+
+## Schritt 30 – Fremde Farbe im Zahlenfeld (2026-12-26)
+
+- Punkt 3 der UX-Prüfung: Der Sockel des grünen Prüfknopfs im Zahlenfeld war im Android-Code fest verdrahtet (`#0F4D29`). Die Projektregel verlangt, dass alle Farben aus `shared/design/farben.json` stammen.
+- Ergänzt: `richtigDunkel` (`#0F4D29`) in `shared/design/farben.json`, dazu `Farben.RichtigDunkel` in `Design.kt`. `Zahlenfeld.kt` nutzt jetzt diesen Wert.
+- Offen: Web (`apps/web/src/index.css`, Zeile 358) und Apple (`apps/apple/Rechenmaus/Zahlenfeld.swift`, Zeile 41) haben denselben Wert weiterhin fest eingetragen. Sie sollen auf den neuen Schlüssel umgestellt werden, wenn diese Plattformen angefasst werden.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`). Nicht geprüft: das Aussehen auf dem Gerät.

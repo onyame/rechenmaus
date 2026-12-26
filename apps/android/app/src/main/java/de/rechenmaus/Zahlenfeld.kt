@@ -29,8 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.zifferAnhaengen
 
-private val DunkelGruen = Color(0xFF0F4D29)
-
 /** Großes Zahlenfeld zum Eintippen des Ergebnisses. `kompakt`: kleinere Tasten bei wenig Höhe. */
 @Composable
 fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, zahlenraum: Int, kompakt: Boolean = false) {
@@ -58,7 +56,7 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
                 Icon(painterResource(R.drawable.symbol_backspace), contentDescription = stringResource(R.string.loeschen), tint = Farben.Schullila, modifier = Modifier.size(30.dp))
             }
             Taste(groesse, onClick = { aendern(zifferAnhaengen(eingabe, 0, zahlenraum)) }) { Ziffer("0") }
-            Taste(groesse, Farben.Richtig, DunkelGruen, aktiv = eingabe.isNotEmpty(), onClick = fertig) {
+            Taste(groesse, Farben.Richtig, Farben.RichtigDunkel, aktiv = eingabe.isNotEmpty(), onClick = fertig) {
                 Icon(painterResource(R.drawable.symbol_check), contentDescription = stringResource(R.string.fertig), tint = Color.White, modifier = Modifier.size(34.dp))
             }
         }

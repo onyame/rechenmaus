@@ -69,6 +69,7 @@ object Farben {
     val Karte = Color(0xFFFFFFFF)
     val Text = Color(0xFF2A2140)
     val Richtig = Color(0xFF1A7A43)
+    val RichtigDunkel = Color(0xFF0F4D29)
     val Falsch = Color(0xFFC42F36)
     val Offen = Color(0xFFA85607)
 }
