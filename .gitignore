@@ -13,6 +13,10 @@ build/
 local.properties
 *.apk
 *.aab
+# Signierschlüssel niemals committen
+keystore.properties
+*.jks
+*.keystore
 
 # Apple
 DerivedData/

@@ -1,3 +1,12 @@
+import java.util.Properties
+
+// Release-Schlüssel aus keystore.properties (nicht versioniert, siehe Dokumentation Schritt 36).
+// Fehlt die Datei, bleibt der Release-Build unsigniert.
+val keystoreEigenschaften = Properties().apply {
+    val datei = rootProject.file("keystore.properties")
+    if (datei.exists()) datei.inputStream().use { load(it) }
+}
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -17,6 +26,25 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+    }
+
+    signingConfigs {
+        if (keystoreEigenschaften.isNotEmpty()) {
+            create("veroeffentlichung") {
+                storeFile = rootProject.file(keystoreEigenschaften.getProperty("storeFile"))
+                storePassword = keystoreEigenschaften.getProperty("storePassword")
+                keyAlias = keystoreEigenschaften.getProperty("keyAlias")
+                keyPassword = keystoreEigenschaften.getProperty("keyPassword")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            if (keystoreEigenschaften.isNotEmpty()) {
+                signingConfig = signingConfigs.getByName("veroeffentlichung")
+            }
+        }
     }
 
     buildFeatures {
