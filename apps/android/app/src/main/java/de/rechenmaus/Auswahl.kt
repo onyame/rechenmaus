@@ -100,8 +100,8 @@ fun Auswahl(
             }
             Frage(stringResource(R.string.frage_antworten))
             Wahlreihe {
-                Wahlknopf("👆", stringResource(R.string.antwort_auswaehlen), antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp), beschreibung = stringResource(R.string.antwort_auswaehlen)) { antwortart = Antwortart.AUSWAHL }
-                Wahlknopf("🔢", stringResource(R.string.antwort_eintippen), antwortart == Antwortart.EINGABE, Modifier.width(96.dp), beschreibung = stringResource(R.string.antwort_eintippen)) { antwortart = Antwortart.EINGABE }
+                Wahlknopf("", stringResource(R.string.antwort_auswaehlen), antwortart == Antwortart.AUSWAHL, Modifier.width(96.dp), beschreibung = stringResource(R.string.antwort_auswaehlen), symbol = R.drawable.symbol_touch_app) { antwortart = Antwortart.AUSWAHL }
+                Wahlknopf("", stringResource(R.string.antwort_eintippen), antwortart == Antwortart.EINGABE, Modifier.width(96.dp), beschreibung = stringResource(R.string.antwort_eintippen), symbol = R.drawable.symbol_dialpad) { antwortart = Antwortart.EINGABE }
             }
         }
     }
@@ -129,8 +129,8 @@ fun Auswahl(
         ) {
             Kopf(stringResource(R.string.hallo_name, profil.anzeigename))
             Wahlreihe {
-                Wahlknopf("🏋️", stringResource(R.string.modus_ueben), modus == Modus.UEBEN, Modifier.width(96.dp), beschreibung = stringResource(R.string.modus_ueben)) { modus = Modus.UEBEN }
-                Wahlknopf("📝", stringResource(R.string.modus_test), modus == Modus.TEST, Modifier.width(96.dp), beschreibung = stringResource(R.string.modus_test)) { modus = Modus.TEST }
+                Wahlknopf("", stringResource(R.string.modus_ueben), modus == Modus.UEBEN, Modifier.width(96.dp), beschreibung = stringResource(R.string.modus_ueben), symbol = R.drawable.symbol_fitness_center) { modus = Modus.UEBEN }
+                Wahlknopf("", stringResource(R.string.modus_test), modus == Modus.TEST, Modifier.width(96.dp), beschreibung = stringResource(R.string.modus_test), symbol = R.drawable.symbol_edit_note) { modus = Modus.TEST }
             }
             if (nebeneinander) {
                 Row(Modifier.widthIn(max = 1060.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {

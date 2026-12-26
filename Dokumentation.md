@@ -707,3 +707,11 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Die Frage „Wie heißt du?“ ist jetzt das Label des Feldes (`Anmeldung.kt`). Der Text kommt aus `strings.xml` und wird über `ohneSchmuck` vom Schmuck-Emoji befreit.
 - Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch. Nicht geprüft: TalkBack auf einem Gerät und das Aussehen auf dem Samsung.
 - Offen aus der Prüfung: Emojis als Bedienelemente auf der Auswahlseite (Punkt 2), die fremde Farbe `DunkelGruen` (Punkt 3), die fehlende Dark-Theme-Entscheidung (Punkt 4) und die Aufräumarbeiten (Punkte 5 bis 8).
+
+## Schritt 28 – Emojis als Bedienelemente durch Symbole ersetzt (2026-12-26)
+
+- Die vier Auswahlknöpfe nutzen jetzt Material Symbols statt Emojis: Üben (`symbol_fitness_center`), Test (`symbol_edit_note`), Auswählen (`symbol_touch_app`) und Eintippen (`symbol_dialpad`). Die Symbole stammen aus `google/material-design-icons` (Rounded, gefüllt, 24 px) und liegen wie die übrigen in `res/drawable/`.
+- `Wahlknopf` (`Design.kt`) bekommt den optionalen Parameter `symbol`. Ist er gesetzt, ersetzt er die große Zeile. Der Text bleibt die Beschriftung und die TalkBack-Beschreibung.
+- Geprüft: `assembleDebug` und `testDebugUnitTest` laufen durch (mit `--rerun-tasks`).
+- Nicht geprüft: das Aussehen auf dem Gerät.
+- Offen: Die Emojis in der Textliste „Meine Tests“ (🔢 hinter dem Eintrag) und in der Pille „🧀 n“ sind Anzeige, keine Bedienelemente. Sie bleiben vorerst.

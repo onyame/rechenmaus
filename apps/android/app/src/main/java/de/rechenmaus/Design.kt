@@ -115,6 +115,7 @@ fun PassenderText(text: String, groesste: TextUnit, farbe: Color, gewicht: FontW
 
 /**
  * Auswahlknopf mit großer Hauptzeile und kleiner Beschriftung. Gewählt: lila mit gelbem Ring.
+ * `symbol` ersetzt die Hauptzeile durch ein Material-Symbol (dann ist `oben` leer).
  * `beschreibung` liest TalkBack vor (statt „oben unten“). `mehrfach`: Ankreuzfeld statt Optionsfeld.
  */
 @Composable
@@ -125,6 +126,7 @@ fun Wahlknopf(
     modifier: Modifier = Modifier,
     beschreibung: String = "$oben $unten",
     mehrfach: Boolean = false,
+    symbol: Int? = null,
     onClick: () -> Unit,
 ) {
     val ring = if (gewaehlt) Modifier.background(Farben.Kaese, RoundedCornerShape(24.dp)).padding(3.dp) else Modifier.padding(3.dp)
@@ -153,7 +155,11 @@ fun Wahlknopf(
                     modifier = Modifier.padding(vertical = 6.dp, horizontal = 4.dp).clearAndSetSemantics {},
                 ) {
                     val farbe = if (gewaehlt) Color.White else Farben.Schullila
-                    PassenderText(oben, if (oben.length > 3) 22.sp else 28.sp, farbe)
+                    if (symbol != null) {
+                        Icon(painterResource(symbol), contentDescription = null, tint = farbe, modifier = Modifier.size(36.dp))
+                    } else {
+                        PassenderText(oben, if (oben.length > 3) 22.sp else 28.sp, farbe)
+                    }
                     PassenderText(unten, 12.sp, farbe, FontWeight.Bold, kleinste = 8.sp)
                 }
             }
