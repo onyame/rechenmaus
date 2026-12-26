@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – Dokumentation
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 tags:
   - projekt/rechenmaus
   - dokumentation
@@ -752,3 +752,17 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Geprüft auf dem Samsung: Üben, Test (Zeitablauf nach einer Minute), Ergebnis und Meine Tests. Die Rückkehr zur Auswahl funktioniert in allen vier Fällen.
 - Nicht geprüft: Querformat mit der neuen Leiste (die Leiste nimmt dort Höhe weg) und TalkBack.
 - Auf dem Samsung lag danach das Profil „Flake“ (Kita, mit einer Übungseinheit vom Testlauf um 11:43 Uhr). Es stammte aus meinem Test und ist gelöscht (nur der Ordner `Kinder/flake`).
+
+## Schritt 34 – Dunkler Modus (Android, 2026-12-26)
+
+> [!info] Auf Wunsch umgesetzt
+> Punkt 4 der UX-Prüfung (Dark Theme). Die Entscheidung dafür kam im Gespräch. Umgesetzt nur für Android, Apple und Web folgen.
+
+- Dunkle Werte in `shared/design/farben.json` unter „dunkel“, dazu die Farben für Schrift auf Gelb (`aufKaese`), auf Grün (`aufRichtig`) und die Füllung mit weißer Schrift (`fuellung`).
+- `Farben` in `Design.kt` liefert je nach Modus die passende Farbe. `RechenmausTheme` liest `isSystemInDarkTheme()`. Der Zustand ist beobachtbar, damit ein Wechsel im laufenden Betrieb die Seite neu zeichnet.
+- Textfarben und Füllungen sind getrennt: Die Zahl auf dem Antwortknopf und die Ziffern im Eingabefeld stehen auf Gelb (`AufKaese`), der Haken auf Grün (`AufRichtig`). Gewählte Knöpfe nutzen `Fuellung`, nicht mehr die Textfarbe.
+- Fenster- und Systemleisten-Hintergrund: `res/values-night/farben.xml` (Hintergrund `#1B1433`), `MainActivity` setzt die Symbole je nach Modus.
+- Geprüft auf dem Samsung im Dunkelmodus: Anmeldung, Auswahl, Üben mit Antwortknöpfen, Eingabefeld mit Ziffern. Wechsel hell/dunkel im laufenden Betrieb: Anmeldung zeichnet neu.
+- Nicht geprüft: Ergebnis und Testlauf im Dunkelmodus, TalkBack, Kontrast der Platzhalter-Schrift im Namensfeld.
+- Hinweis: Die Hintergrundfarben stehen in `MainActivity.kt` als Hex-Werte, weil `onCreate` vor dem Theme läuft. Sie müssen mit `farben.json` übereinstimmen.
+- Offen: Web (`apps/web/src/index.css`) und Apple (`Design.swift`) haben noch keinen dunklen Modus.

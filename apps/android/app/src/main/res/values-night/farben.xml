@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dunkler Modus, aus shared/design/farben.json („dunkel“) -->
+    <color name="hintergrund_papier">#1B1433</color>
+</resources>

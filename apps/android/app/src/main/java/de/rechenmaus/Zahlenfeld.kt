@@ -57,7 +57,7 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
             }
             Taste(groesse, onClick = { aendern(zifferAnhaengen(eingabe, 0, zahlenraum)) }) { Ziffer("0") }
             Taste(groesse, Farben.Richtig, Farben.RichtigDunkel, aktiv = eingabe.isNotEmpty(), onClick = fertig) {
-                Icon(painterResource(R.drawable.symbol_check), contentDescription = stringResource(R.string.fertig), tint = Color.White, modifier = Modifier.size(34.dp))
+                Icon(painterResource(R.drawable.symbol_check), contentDescription = stringResource(R.string.fertig), tint = Farben.AufRichtig, modifier = Modifier.size(34.dp))
             }
         }
     }
@@ -65,7 +65,7 @@ fun Zahlenfeld(eingabe: String, aendern: (String) -> Unit, fertig: () -> Unit, z
 
 @Composable
 private fun Ziffer(text: String) {
-    PassenderText(text, 30.sp, Farben.Schullila)
+    PassenderText(text, 30.sp, Farben.AufKaese)
 }
 
 @Composable

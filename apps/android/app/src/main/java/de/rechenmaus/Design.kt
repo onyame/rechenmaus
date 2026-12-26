@@ -3,6 +3,8 @@ package de.rechenmaus
 import net.andreas_schreiber.rechenmaus.R
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,11 +38,15 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.Typography
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -62,21 +68,34 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import de.rechenmaus.kern.Aufgabe
 
-/** Farben aus shared/design/farben.json, abgeleitet vom Logo der KGS Mainzer Straße. */
+/**
+ * Farben aus shared/design/farben.json. Der dunkle Modus nutzt die Werte unter „dunkel“ und
+ * wird in [RechenmausTheme] aus der Systemeinstellung übernommen.
+ */
 object Farben {
-    val Schullila = Color(0xFF332565)
-    val SchullilaDunkel = Color(0xFF1F1640)
-    val Lavendel = Color(0xFF6A5BB0)
-    val LavendelHell = Color(0xFFECE8F7)
-    val Kaese = Color(0xFFFFC233)
-    val KaeseDunkel = Color(0xFFD99A00)
-    val Hintergrund = Color(0xFFFFF8EC)
-    val Karte = Color(0xFFFFFFFF)
-    val Text = Color(0xFF2A2140)
-    val Richtig = Color(0xFF1A7A43)
-    val RichtigDunkel = Color(0xFF0F4D29)
-    val Falsch = Color(0xFFC42F36)
-    val Offen = Color(0xFFA85607)
+    /** Dunkler Modus an oder aus; setzt RechenmausTheme. Als Compose-Zustand, damit die Bausteine beim Wechsel neu zeichnen. */
+    var dunkel: Boolean by mutableStateOf(false)
+
+    /** Schrift und Linien auf hellen Flächen. */
+    val Schullila: Color get() = if (dunkel) Color(0xFFCDBFFF) else Color(0xFF332565)
+    /** Flächen mit weißer Schrift (gewählte Knöpfe, Hauptknopf, Kopfzeile). */
+    val Fuellung: Color get() = if (dunkel) Color(0xFF5B4AA8) else Color(0xFF332565)
+    val SchullilaDunkel: Color get() = if (dunkel) Color(0xFF0E0A1F) else Color(0xFF1F1640)
+    val Lavendel: Color get() = if (dunkel) Color(0xFFA99CE0) else Color(0xFF6A5BB0)
+    val LavendelHell: Color get() = if (dunkel) Color(0xFF3A2E60) else Color(0xFFECE8F7)
+    val Kaese: Color = Color(0xFFFFC233)
+    val KaeseDunkel: Color = Color(0xFFD99A00)
+    /** Schrift auf Käse-Gelb. */
+    val AufKaese: Color get() = if (dunkel) Color(0xFF1B1433) else Color(0xFF332565)
+    val Hintergrund: Color get() = if (dunkel) Color(0xFF1B1433) else Color(0xFFFFF8EC)
+    val Karte: Color get() = if (dunkel) Color(0xFF2A2048) else Color(0xFFFFFFFF)
+    val Text: Color get() = if (dunkel) Color(0xFFF2EEFF) else Color(0xFF2A2140)
+    val Richtig: Color get() = if (dunkel) Color(0xFF5FD08E) else Color(0xFF1A7A43)
+    val RichtigDunkel: Color get() = if (dunkel) Color(0xFF1F5C38) else Color(0xFF0F4D29)
+    val Falsch: Color get() = if (dunkel) Color(0xFFFF8A8F) else Color(0xFFC42F36)
+    val Offen: Color get() = if (dunkel) Color(0xFFFFB347) else Color(0xFFA85607)
+    /** Haken auf Grün. */
+    val AufRichtig: Color get() = if (dunkel) Color(0xFF1B1433) else Color(0xFFFFFFFF)
 }
 
 private val EckenKnopf = RoundedCornerShape(20.dp)
@@ -96,21 +115,34 @@ private val Schriften = Typography(
 
 @Composable
 fun RechenmausTheme(content: @Composable () -> Unit) {
-    MaterialTheme(
-        colorScheme = lightColorScheme(
-            primary = Farben.Schullila,
+    // Dunkler Modus folgt der Systemeinstellung; beim Wechsel startet Android die Aktivität neu
+    Farben.dunkel = isSystemInDarkTheme()
+    val schema = if (Farben.dunkel) {
+        darkColorScheme(
+            primary = Farben.Fuellung,
             onPrimary = Color.White,
             secondary = Farben.Kaese,
-            onSecondary = Farben.Schullila,
+            onSecondary = Farben.AufKaese,
             background = Farben.Hintergrund,
             onBackground = Farben.Text,
             surface = Farben.Karte,
             onSurface = Farben.Text,
             error = Farben.Falsch,
-        ),
-        typography = Schriften,
-        content = content,
-    )
+        )
+    } else {
+        lightColorScheme(
+            primary = Farben.Fuellung,
+            onPrimary = Color.White,
+            secondary = Farben.Kaese,
+            onSecondary = Farben.AufKaese,
+            background = Farben.Hintergrund,
+            onBackground = Farben.Text,
+            surface = Farben.Karte,
+            onSurface = Farben.Text,
+            error = Farben.Falsch,
+        )
+    }
+    MaterialTheme(colorScheme = schema, typography = Schriften, content = content)
 }
 
 /** Fläche mit farbigem „Sockel“ darunter, damit Knöpfe wie zum Drücken aussehen. */
@@ -155,9 +187,9 @@ fun Wahlknopf(
             Surface(
                 onClick = onClick,
                 shape = EckenKnopf,
-                color = if (gewaehlt) Farben.Schullila else Farben.Karte,
+                color = if (gewaehlt) Farben.Fuellung else Farben.Karte,
                 contentColor = if (gewaehlt) Color.White else Farben.Schullila,
-                border = BorderStroke(3.dp, if (gewaehlt) Farben.Schullila else Farben.Lavendel),
+                border = BorderStroke(3.dp, if (gewaehlt) Farben.Fuellung else Farben.Lavendel),
                 modifier = Modifier.fillMaxWidth().height(76.dp).semantics {
                     contentDescription = beschreibung
                     if (mehrfach) {
@@ -205,11 +237,11 @@ fun Antwortknopf(antwort: Int, onClick: () -> Unit) {
             onClick = onClick,
             shape = EckenKnopf,
             color = Farben.Kaese,
-            contentColor = Farben.Schullila,
+            contentColor = Farben.AufKaese,
             modifier = Modifier.size(width = 100.dp, height = 88.dp),
         ) {
             Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(horizontal = 6.dp)) {
-                PassenderText("$antwort", if (antwort >= 1000) 26.sp else 34.sp, Farben.Schullila)
+                PassenderText("$antwort", if (antwort >= 1000) 26.sp else 34.sp, Farben.AufKaese)
             }
         }
     }
@@ -224,7 +256,7 @@ fun Hauptknopf(text: String, symbol: Int? = null, enabled: Boolean = true, onCli
             enabled = enabled,
             shape = CircleShape,
             contentPadding = PaddingValues(horizontal = 32.dp, vertical = 14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Farben.Schullila, disabledContainerColor = Farben.Schullila.copy(alpha = 0.35f), disabledContentColor = Color.White),
+            colors = ButtonDefaults.buttonColors(containerColor = Farben.Fuellung, disabledContainerColor = Farben.Fuellung.copy(alpha = 0.35f), disabledContentColor = Color.White),
         ) {
             Text(text, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
             if (symbol != null) {
@@ -280,7 +312,7 @@ fun Leiste(
 
 /** Lila Kapsel für Zähler und Uhr, optional mit Symbol davor. */
 @Composable
-fun Pille(text: String, farbe: Color = Farben.Schullila, symbol: Int? = null, modifier: Modifier = Modifier) {
+fun Pille(text: String, farbe: Color = Farben.Fuellung, symbol: Int? = null, modifier: Modifier = Modifier) {
     Row(
         modifier = modifier.clip(CircleShape).background(farbe).padding(horizontal = 14.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -384,7 +416,7 @@ fun ohneSchmuck(text: String): String = text.dropWhile { !it.isLetterOrDigit() }
 fun Kopf(text: String) {
     MitSockel(Farben.SchullilaDunkel, 6.dp, Modifier.widthIn(max = 520.dp).fillMaxWidth()) {
         Row(
-            modifier = Modifier.fillMaxWidth().background(Farben.Schullila, EckenKnopf).padding(horizontal = 16.dp, vertical = 10.dp),
+            modifier = Modifier.fillMaxWidth().background(Farben.Fuellung, EckenKnopf).padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -394,10 +426,18 @@ fun Kopf(text: String) {
     }
 }
 
-/** Großes lila Schullogo für die Anmeldung. */
+/**
+ * Großes lila Schullogo für die Anmeldung. Im dunklen Modus wird es in Hell eingefärbt,
+ * sonst ist es auf dunklem Papier nicht zu sehen.
+ */
 @Composable
 fun GrossesLogo() {
-    Image(painterResource(R.drawable.kgs_logo_lila), contentDescription = stringResource(R.string.logo_beschreibung), modifier = Modifier.size(180.dp))
+    Image(
+        painterResource(R.drawable.kgs_logo_lila),
+        contentDescription = stringResource(R.string.logo_beschreibung),
+        modifier = Modifier.size(180.dp),
+        colorFilter = if (Farben.dunkel) ColorFilter.tint(Farben.Schullila) else null,
+    )
 }
 
 /** Große lila Aufgabe, z. B. „3 + 4 = ?“; passt sich der Breite an. TalkBack liest sie ausgesprochen vor. */

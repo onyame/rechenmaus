@@ -13,7 +13,27 @@
     "richtig": { "wert": "#1A7A43", "einsatz": "Richtig ✅" },
     "richtigDunkel": { "wert": "#0F4D29", "einsatz": "Sockel unter dem grünen Prüfknopf im Zahlenfeld" },
     "falsch": { "wert": "#C42F36", "einsatz": "Falsch ❌, Uhr in den letzten 10 Sekunden" },
-    "offen": { "wert": "#A85607", "einsatz": "Offen ⏰" }
+    "offen": { "wert": "#A85607", "einsatz": "Offen ⏰" },
+    "fuellung": { "wert": "#332565", "einsatz": "Flächen mit weißer Schrift (gewählte Knöpfe, Hauptknopf, Pille)" },
+    "aufKaese": { "wert": "#332565", "einsatz": "Schrift auf Käse-Gelb" },
+    "aufRichtig": { "wert": "#FFFFFF", "einsatz": "Haken auf Grün" }
+  },
+  "dunkel": {
+    "beschreibung": "Werte für den dunklen Modus (Systemeinstellung). Gleiche Namen wie oben; fehlt ein Name, gilt der helle Wert.",
+    "hintergrund": "#1B1433",
+    "karte": "#2A2048",
+    "text": "#F2EEFF",
+    "schullila": "#CDBFFF",
+    "fuellung": "#5B4AA8",
+    "schullilaDunkel": "#0E0A1F",
+    "lavendel": "#A99CE0",
+    "lavendelHell": "#3A2E60",
+    "aufKaese": "#1B1433",
+    "aufRichtig": "#1B1433",
+    "richtig": "#5FD08E",
+    "richtigDunkel": "#1F5C38",
+    "falsch": "#FF8A8F",
+    "offen": "#FFB347"
   },
   "formen": {
     "eckenKnopf": 20,

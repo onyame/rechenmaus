@@ -127,7 +127,7 @@ private val Spalten = listOf(0.6f, 2.2f, 1.2f, 0.6f)
 
 @Composable
 fun Tabellenkopf(vararg titel: String) {
-    Row(Modifier.fillMaxWidth().background(Farben.Schullila).padding(horizontal = 14.dp, vertical = 10.dp)) {
+    Row(Modifier.fillMaxWidth().background(Farben.Fuellung).padding(horizontal = 14.dp, vertical = 10.dp)) {
         titel.forEachIndexed { i, t ->
             Text(t, color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp, modifier = Modifier.weight(Spalten[i]))
         }

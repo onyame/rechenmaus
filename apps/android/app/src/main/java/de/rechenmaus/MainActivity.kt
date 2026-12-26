@@ -23,6 +23,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import de.rechenmaus.kern.Testergebnis
 import de.rechenmaus.kern.Speicher
@@ -71,11 +72,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        // Helle Seiten: dunkle Symbole in Status- und Navigationsleiste
-        val hell = Farben.Hintergrund.toArgb()
+        // Symbole in Status- und Navigationsleiste passen zum Systemmodus (hell oder dunkel)
+        val hell = Color(0xFFFFF8EC).toArgb()
+        val dunkel = Color(0xFF1B1433).toArgb()
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.light(hell, hell),
-            navigationBarStyle = SystemBarStyle.light(hell, hell),
+            statusBarStyle = SystemBarStyle.auto(hell, dunkel),
+            navigationBarStyle = SystemBarStyle.auto(hell, dunkel),
         )
         val speicher = Speicher(getExternalFilesDir(null) ?: filesDir)
         setContent {

@@ -1,7 +1,7 @@
 ---
 title: Rechenmaus – Design
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 tags:
   - projekt/rechenmaus
   - design
@@ -39,6 +39,13 @@ Festgelegt in `shared/design/farben.json`. Alle Plattformen nutzen genau diese W
 | Richtig | `#1A7A43` | ✅, „Super!“ | 5,4 : 1 auf Weiß |
 | Falsch | `#C42F36` | ❌, „Versuch es noch mal!“, Uhr in den letzten 10 Sekunden | 4,5 : 1 auf Weiß |
 | Offen | `#A85607` | ⏰ | 5,3 : 1 auf Weiß |
+
+### Dunkler Modus
+
+> [!info] Android folgt der Systemeinstellung
+> Die Werte für den dunklen Modus stehen in `shared/design/farben.json` unter „dunkel“. Android wählt sie über `isSystemInDarkTheme()`, Apple und Web folgen noch.
+
+Auf dunklem Grund ist die Schrift Hell-Lila (`#CDBFFF`), die gewählten Knöpfe und der Hauptknopf sind Mittel-Lila (`#5B4AA8`) mit weißer Schrift (7,0 : 1). Auf Käse-Gelb steht dunkle Schrift (`#1B1433`), weil helle Schrift dort nicht lesbar ist. Der Haken auf Grün ist ebenfalls dunkel. Das Logo wird im dunklen Modus hell eingefärbt.
 
 ## Bausteine
 
