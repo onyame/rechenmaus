@@ -751,4 +751,4 @@ Diese Fragen werden geklärt, wenn die Grundfunktionen der App fertig sind (sieh
 - Die Leiste hat keine eigenen Systemleisten-Abstände (`WindowInsets(0)`), weil die Seite schon im Innenabstand des Scaffold liegt.
 - Geprüft auf dem Samsung: Üben, Test (Zeitablauf nach einer Minute), Ergebnis und Meine Tests. Die Rückkehr zur Auswahl funktioniert in allen vier Fällen.
 - Nicht geprüft: Querformat mit der neuen Leiste (die Leiste nimmt dort Höhe weg) und TalkBack.
-- Offen: Auf dem Samsung liegt das Profil „Flake“ (Klasse 1), das ich nicht angelegt habe. Es ist noch da.
+- Auf dem Samsung lag danach das Profil „Flake“ (Kita, mit einer Übungseinheit vom Testlauf um 11:43 Uhr). Es stammte aus meinem Test und ist gelöscht (nur der Ordner `Kinder/flake`).
